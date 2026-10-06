@@ -1,6 +1,23 @@
-id,name,team,points,wins,podiums
-1,Max Verstappen,Red Bull Racing,575,19,21
-2,Sergio Perez,Red Bull Racing,285,2,9
-3,Lewis Hamilton,Mercedes,234,1,6
-4,Fernando Alonso,Aston Martin,206,0,8
-5,Charles Leclerc,Ferrari,206,3,6
+number,name,team,nationality,season_points,season_wins,season_podiums,world_championships
+63,George Russell,Mercedes,British,236,3,8,0
+12,Kimi Antonelli,Mercedes,Italian,320,8,13,0
+16,Charles Leclerc,Ferrari,Monegasque,191,1,4,0
+44,Lewis Hamilton,Ferrari,British,214,1,6,7
+1,Lando Norris,McLaren,British,188,2,5,1
+81,Oscar Piastri,McLaren,Australian,128,0,2,0
+3,Max Verstappen,Red Bull Racing,Dutch,188,1,8,4
+6,Isack Hadjar,Red Bull Racing,French,96,0,2,0
+30,Liam Lawson,Racing Bulls,New Zealander,65,0,0,0
+41,Arvid Lindblad,Racing Bulls,British,38,0,0,0
+10,Pierre Gasly,Alpine,French,41,0,0,0
+43,Franco Colapinto,Alpine,Argentinian,27,0,0,0
+31,Esteban Ocon,Haas F1 Team,French,7,0,0,0
+87,Oliver Bearman,Haas F1 Team,British,20,0,0,0
+27,Nico Hulkenberg,Audi,German,7,0,0,0
+5,Gabriel Bortoleto,Audi,Brazilian,10,0,0,0
+55,Carlos Sainz,Williams,Spanish,7,0,0,0
+23,Alexander Albon,Williams,Thai,5,0,0,0
+14,Fernando Alonso,Aston Martin,Spanish,7,0,0,2
+18,Lance Stroll,Aston Martin,Canadian,0,0,0,0
+11,Sergio Perez,Cadillac,Mexican,0,0,0,0
+77,Valtteri Bottas,Cadillac,Finnish,0,0,0,0

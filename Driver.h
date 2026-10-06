@@ -5,23 +5,28 @@
 
 class Driver {
 private:
-    int id;
+    int number;
     std::string name;
     std::string team;
-    int points;
-    int wins;
-    int podiums;
+    std::string nationality;
+    int seasonPoints;
+    int seasonWins;
+    int seasonPodiums;
+    int worldChampionships;
 
 public:
-    Driver(int id, const std::string& name, const std::string& team,
-           int points, int wins, int podiums);
+    Driver(int number, const std::string& name, const std::string& team,
+           const std::string& nationality, int seasonPoints, int seasonWins,
+           int seasonPodiums, int worldChampionships);
 
-    int getId() const;
+    int getNumber() const;
     const std::string& getName() const;
     const std::string& getTeam() const;
-    int getPoints() const;
-    int getWins() const;
-    int getPodiums() const;
+    const std::string& getNationality() const;
+    int getSeasonPoints() const;
+    int getSeasonWins() const;
+    int getSeasonPodiums() const;
+    int getWorldChampionships() const;
 
     void display() const;
 };

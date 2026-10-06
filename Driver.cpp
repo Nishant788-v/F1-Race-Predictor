@@ -2,12 +2,15 @@
 
 #include <iostream>
 
-Driver::Driver(int id, const std::string& name, const std::string& team,
-               int points, int wins, int podiums)
-    : id(id), name(name), team(team), points(points), wins(wins), podiums(podiums) {}
+Driver::Driver(int number, const std::string& name, const std::string& team,
+               const std::string& nationality, int seasonPoints, int seasonWins,
+               int seasonPodiums, int worldChampionships)
+    : number(number), name(name), team(team), nationality(nationality),
+      seasonPoints(seasonPoints), seasonWins(seasonWins),
+      seasonPodiums(seasonPodiums), worldChampionships(worldChampionships) {}
 
-int Driver::getId() const {
-    return id;
+int Driver::getNumber() const {
+    return number;
 }
 
 const std::string& Driver::getName() const {
@@ -18,23 +21,33 @@ const std::string& Driver::getTeam() const {
     return team;
 }
 
-int Driver::getPoints() const {
-    return points;
+const std::string& Driver::getNationality() const {
+    return nationality;
 }
 
-int Driver::getWins() const {
-    return wins;
+int Driver::getSeasonPoints() const {
+    return seasonPoints;
 }
 
-int Driver::getPodiums() const {
-    return podiums;
+int Driver::getSeasonWins() const {
+    return seasonWins;
+}
+
+int Driver::getSeasonPodiums() const {
+    return seasonPodiums;
+}
+
+int Driver::getWorldChampionships() const {
+    return worldChampionships;
 }
 
 void Driver::display() const {
-    std::cout << "ID: " << id
-              << " | Name: " << name
-              << " | Team: " << team
-              << " | Points: " << points
-              << " | Wins: " << wins
-              << " | Podiums: " << podiums << '\n';
+    std::cout << "#" << number
+              << " | " << name
+              << " | " << team
+              << " | " << nationality
+              << " | Season points: " << seasonPoints
+              << " | Wins: " << seasonWins
+              << " | Podiums: " << seasonPodiums
+              << " | World titles: " << worldChampionships << '\n';
 }
