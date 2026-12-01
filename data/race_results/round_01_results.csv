@@ -1,0 +1,23 @@
+position,number,driver_name,team,grid,laps,status,points,time
+1,63,George Russell,Mercedes,1,58,Finished,25,1:23:06.801
+2,12,Andrea Kimi Antonelli,Mercedes,2,58,Finished,18,+2.974
+3,16,Charles Leclerc,Ferrari,4,58,Finished,15,+15.519
+4,44,Lewis Hamilton,Ferrari,7,58,Finished,12,+16.144
+5,1,Lando Norris,McLaren,6,58,Finished,10,+51.741
+6,3,Max Verstappen,Red Bull,20,58,Finished,8,+54.617
+7,87,Oliver Bearman,Haas F1 Team,12,57,Lapped,6,+4.593
+8,41,Arvid Lindblad,RB F1 Team,9,57,Lapped,4,+11.816
+9,5,Gabriel Bortoleto,Audi,10,57,Lapped,2,+12.775
+10,10,Pierre Gasly,Alpine F1 Team,14,57,Lapped,1,+29.027
+11,31,Esteban Ocon,Haas F1 Team,13,57,Lapped,0,+29.850
+12,23,Alexander Albon,Williams,15,57,Lapped,0,+56.075
+13,30,Liam Lawson,RB F1 Team,8,57,Lapped,0,+57.173
+14,43,Franco Colapinto,Alpine F1 Team,16,56,Lapped,0,+8.487
+15,55,Carlos Sainz,Williams,21,56,Lapped,0,+36.886
+16,11,Sergio Pérez,Cadillac F1 Team,18,55,Lapped,0,+7.850
+17,18,Lance Stroll,Aston Martin,22,43,Lapped,0,
+18,14,Fernando Alonso,Aston Martin,17,21,Retired,0,
+19,77,Valtteri Bottas,Cadillac F1 Team,19,15,Retired,0,
+20,6,Isack Hadjar,Red Bull,3,10,Retired,0,
+21,81,Oscar Piastri,McLaren,5,0,Did not start,0,
+22,27,Nico Hülkenberg,Audi,11,0,Did not start,0,

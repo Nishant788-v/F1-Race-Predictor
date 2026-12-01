@@ -1,0 +1,23 @@
+position,number,driver_name,team,grid,laps,status,points,time
+1,12,Andrea Kimi Antonelli,Mercedes,2,68,Finished,25,1:28:15.758
+2,44,Lewis Hamilton,Ferrari,5,68,Finished,18,+10.768
+3,3,Max Verstappen,Red Bull,6,68,Finished,15,+11.276
+4,16,Charles Leclerc,Ferrari,8,68,Finished,12,+44.151
+5,6,Isack Hadjar,Red Bull,7,67,Lapped,10,+5.033
+6,43,Franco Colapinto,Alpine F1 Team,10,67,Lapped,8,+19.510
+7,30,Liam Lawson,RB F1 Team,12,67,Lapped,6,+34.235
+8,10,Pierre Gasly,Alpine F1 Team,14,67,Lapped,4,+34.572
+9,55,Carlos Sainz,Williams,15,67,Lapped,2,+58.014
+10,87,Oliver Bearman,Haas F1 Team,16,67,Lapped,1,+59.049
+11,81,Oscar Piastri,McLaren,4,66,Lapped,0,+12.699
+12,27,Nico Hülkenberg,Audi,11,66,Lapped,0,+14.182
+13,5,Gabriel Bortoleto,Audi,13,66,Lapped,0,+21.156
+14,31,Esteban Ocon,Haas F1 Team,17,66,Lapped,0,+1:08.635
+15,18,Lance Stroll,Aston Martin,22,64,Lapped,0,+18.397
+16,77,Valtteri Bottas,Cadillac F1 Team,21,64,Lapped,0,+53.390
+17,11,Sergio Pérez,Cadillac F1 Team,20,39,Retired,0,
+18,1,Lando Norris,McLaren,3,38,Retired,0,
+19,63,George Russell,Mercedes,1,29,Retired,0,
+20,14,Fernando Alonso,Aston Martin,19,23,Retired,0,
+21,23,Alexander Albon,Williams,18,11,Retired,0,
+22,41,Arvid Lindblad,RB F1 Team,9,0,Did not start,0,

@@ -1,0 +1,23 @@
+position,number,driver_name,team,grid,laps,status,points,time
+1,12,Andrea Kimi Antonelli,Mercedes,1,78,Finished,25,2:23:31.243
+2,44,Lewis Hamilton,Ferrari,3,78,Finished,18,+6.271
+3,6,Isack Hadjar,Red Bull,5,78,Finished,15,+23.394
+4,81,Oscar Piastri,McLaren,7,78,Finished,12,+24.261
+5,30,Liam Lawson,RB F1 Team,10,78,Finished,10,+26.553
+6,41,Arvid Lindblad,RB F1 Team,15,78,Finished,8,+29.010
+7,10,Pierre Gasly,Alpine F1 Team,9,78,Finished,6,+30.369
+8,23,Alexander Albon,Williams,11,78,Finished,4,+33.413
+9,31,Esteban Ocon,Haas F1 Team,17,78,Finished,2,+37.140
+10,14,Fernando Alonso,Aston Martin,21,78,Finished,1,+41.899
+11,5,Gabriel Bortoleto,Audi,16,78,Finished,0,+42.748
+12,63,George Russell,Mercedes,6,78,Finished,0,+43.353
+13,27,Nico Hülkenberg,Audi,13,78,Finished,0,+44.102
+14,43,Franco Colapinto,Alpine F1 Team,14,78,Finished,0,+48.964
+15,11,Sergio Pérez,Cadillac F1 Team,18,78,Finished,0,+49.153
+16,55,Carlos Sainz,Williams,12,70,Retired,0,
+17,16,Charles Leclerc,Ferrari,4,64,Retired,0,
+18,18,Lance Stroll,Aston Martin,22,56,Retired,0,
+19,1,Lando Norris,McLaren,8,43,Retired,0,
+20,87,Oliver Bearman,Haas F1 Team,19,27,Retired,0,
+21,77,Valtteri Bottas,Cadillac F1 Team,20,15,Retired,0,
+22,3,Max Verstappen,Red Bull,2,0,Retired,0,

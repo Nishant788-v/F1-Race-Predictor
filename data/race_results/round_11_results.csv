@@ -1,0 +1,23 @@
+position,number,driver_name,team,grid,laps,status,points,time
+1,1,Lando Norris,McLaren,1,70,Finished,25,1:39:56.180
+2,3,Max Verstappen,Red Bull,4,70,Finished,18,+15.080
+3,12,Andrea Kimi Antonelli,Mercedes,7,70,Finished,15,+18.728
+4,16,Charles Leclerc,Ferrari,2,70,Finished,12,+23.840
+5,44,Lewis Hamilton,Ferrari,5,70,Finished,10,+24.540
+6,6,Isack Hadjar,Red Bull,8,70,Finished,8,+55.488
+7,63,George Russell,Mercedes,6,70,Finished,6,+57.503
+8,30,Liam Lawson,RB F1 Team,11,69,Lapped,4,+28.033
+9,27,Nico Hülkenberg,Audi,10,69,Lapped,2,+30.382
+10,41,Arvid Lindblad,RB F1 Team,9,69,Lapped,1,+51.050
+11,5,Gabriel Bortoleto,Audi,14,69,Lapped,0,+52.028
+12,10,Pierre Gasly,Alpine F1 Team,12,69,Lapped,0,+53.429
+13,18,Lance Stroll,Aston Martin,20,69,Lapped,0,+1:03.828
+14,14,Fernando Alonso,Aston Martin,16,69,Lapped,0,+1:06.052
+15,43,Franco Colapinto,Alpine F1 Team,13,68,Lapped,0,+3.876
+16,31,Esteban Ocon,Haas F1 Team,15,68,Lapped,0,+12.859
+17,23,Alexander Albon,Williams,19,68,Lapped,0,+52.729
+18,55,Carlos Sainz,Williams,18,68,Lapped,0,+52.973
+19,87,Oliver Bearman,Haas F1 Team,17,68,Lapped,0,+57.198
+20,81,Oscar Piastri,McLaren,3,55,Retired,0,
+21,11,Sergio Pérez,Cadillac F1 Team,22,48,Retired,0,
+22,77,Valtteri Bottas,Cadillac F1 Team,21,13,Retired,0,

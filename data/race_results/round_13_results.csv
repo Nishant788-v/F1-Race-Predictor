@@ -1,0 +1,23 @@
+position,number,driver_name,team,grid,laps,status,points,time
+1,12,Andrea Kimi Antonelli,Mercedes,19,53,Finished,25,1:51:15.281
+2,63,George Russell,Mercedes,2,53,Finished,18,+3.857
+3,3,Max Verstappen,Red Bull,5,53,Finished,15,+14.718
+4,1,Lando Norris,McLaren,8,53,Finished,12,+19.056
+5,81,Oscar Piastri,McLaren,6,53,Finished,10,+19.253
+6,44,Lewis Hamilton,Ferrari,4,53,Finished,8,+24.655
+7,10,Pierre Gasly,Alpine F1 Team,1,53,Finished,6,+27.351
+8,41,Arvid Lindblad,RB F1 Team,9,53,Finished,4,+45.136
+9,43,Franco Colapinto,Alpine F1 Team,7,53,Finished,2,+47.353
+10,22,Yuki Tsunoda,RB F1 Team,15,53,Finished,1,+58.187
+11,5,Gabriel Bortoleto,Audi,10,53,Finished,0,+1:05.187
+12,27,Nico Hülkenberg,Audi,12,53,Finished,0,+1:06.187
+13,55,Carlos Sainz,Williams,13,53,Finished,0,+1:14.117
+14,30,Liam Lawson,Red Bull,22,53,Finished,0,+1:15.609
+15,87,Oliver Bearman,Haas F1 Team,11,53,Finished,0,+1:18.958
+16,31,Esteban Ocon,Haas F1 Team,14,52,Lapped,0,+6.591
+17,23,Alexander Albon,Williams,20,52,Lapped,0,+20.268
+18,11,Sergio Pérez,Cadillac F1 Team,17,52,Lapped,0,+1:13.372
+19,77,Valtteri Bottas,Cadillac F1 Team,16,51,Lapped,0,+12.880
+20,18,Lance Stroll,Aston Martin,18,26,Retired,0,
+21,14,Fernando Alonso,Aston Martin,21,23,Retired,0,
+22,16,Charles Leclerc,Ferrari,3,1,Retired,0,
