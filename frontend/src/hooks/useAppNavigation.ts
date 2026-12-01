@@ -1,0 +1,120 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { AppRoute, PageId } from "../types";
+
+const VALID_PAGES = new Set<PageId>([
+  "overview", "driver-standings", "constructor-standings", "drivers", "teams", "circuits",
+  "calendar", "results", "what-if", "comparison", "analytics", "data-management",
+]);
+
+type PodiumHistoryState = { podiumPredict?: true; depth?: number };
+
+export function routeFromHash(hash: string): AppRoute {
+  const segments = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  const page = segments[0] as PageId;
+  if (!VALID_PAGES.has(page)) return { page: "overview" };
+  if (page === "drivers" && segments.length > 1) {
+    if (segments.length === 2 && /^\d+$/.test(segments[1])) {
+      return { page, driverNumber: Number(segments[1]) };
+    }
+    return { page, invalidPath: segments.slice(1).join("/") };
+  }
+  if (page === "teams" && segments.length > 1) {
+    if (segments.length === 2) {
+      return { page, teamId: decodeURIComponent(segments[1]) };
+    }
+    return { page, invalidPath: segments.slice(1).join("/") };
+  }
+  if (page === "circuits" && segments.length > 1) {
+    if (segments.length === 2 && /^\d+$/.test(segments[1])) {
+      return { page, circuitId: Number(segments[1]) };
+    }
+    return { page, invalidPath: segments.slice(1).join("/") };
+  }
+  return { page };
+}
+
+function routeFromLocation() {
+  return routeFromHash(window.location.hash);
+}
+
+export function hashForRoute(route: AppRoute) {
+  if (route.invalidPath) return `#/${route.page}/${route.invalidPath}`;
+  if (route.page === "drivers" && route.driverNumber !== undefined) return `#/drivers/${route.driverNumber}`;
+  if (route.page === "teams" && route.teamId) return `#/teams/${encodeURIComponent(route.teamId)}`;
+  if (route.page === "circuits" && route.circuitId !== undefined) return `#/circuits/${route.circuitId}`;
+  return `#/${route.page}`;
+}
+
+export function useAppNavigation() {
+  const [route, setRoute] = useState<AppRoute>(routeFromLocation);
+  const lastDepth = useRef(0);
+
+  useEffect(() => {
+    const state = window.history.state as PodiumHistoryState | null;
+    if (!state?.podiumPredict) {
+      window.history.replaceState({ podiumPredict: true, depth: 0 }, "", hashForRoute(routeFromLocation()));
+    } else {
+      lastDepth.current = state.depth ?? 0;
+    }
+
+    const synchroniseRoute = () => {
+      const currentState = window.history.state as PodiumHistoryState | null;
+      if (!currentState?.podiumPredict) {
+        lastDepth.current += 1;
+        window.history.replaceState({ podiumPredict: true, depth: lastDepth.current }, "", hashForRoute(routeFromLocation()));
+      } else {
+        lastDepth.current = currentState.depth ?? 0;
+      }
+      setRoute(routeFromLocation());
+    };
+    window.addEventListener("popstate", synchroniseRoute);
+    window.addEventListener("hashchange", synchroniseRoute);
+    return () => {
+      window.removeEventListener("popstate", synchroniseRoute);
+      window.removeEventListener("hashchange", synchroniseRoute);
+    };
+  }, []);
+
+  const navigateRoute = useCallback((nextRoute: AppRoute, replace = false) => {
+    const nextHash = hashForRoute(nextRoute);
+    if (nextHash === hashForRoute(route)) return;
+    const currentState = window.history.state as PodiumHistoryState | null;
+    const nextState: PodiumHistoryState = {
+      podiumPredict: true,
+      depth: replace ? (currentState?.depth ?? 0) : (currentState?.depth ?? 0) + 1,
+    };
+    if (replace) window.history.replaceState(nextState, "", nextHash);
+    else window.history.pushState(nextState, "", nextHash);
+    lastDepth.current = nextState.depth ?? 0;
+    setRoute(nextRoute);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [route]);
+
+  const navigate = useCallback((page: PageId, replace = false) => navigateRoute({ page }, replace), [navigateRoute]);
+
+  useEffect(() => {
+    const interceptHashLink = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const link = target.closest<HTMLAnchorElement>('a[href^="#/"]');
+      const href = link?.getAttribute("href");
+      if (!link || !href) return;
+      event.preventDefault();
+      navigateRoute(routeFromHash(href));
+    };
+    document.addEventListener("click", interceptHashLink);
+    return () => document.removeEventListener("click", interceptHashLink);
+  }, [navigateRoute]);
+
+  const goBack = useCallback(() => {
+    const state = window.history.state as PodiumHistoryState | null;
+    if (state?.podiumPredict && (state.depth ?? 0) > 0) {
+      window.history.back();
+      return;
+    }
+    navigateRoute({ page: "overview" }, true);
+  }, [navigateRoute]);
+
+  return { route, page: route.page, navigate, navigateRoute, goBack };
+}
