@@ -1,0 +1,23 @@
+position,number,driver_name,team,grid,laps,status,points,time
+1,3,Max Verstappen,Red Bull,1,55,Finished,25,1:47:14.808
+2,12,Andrea Kimi Antonelli,Mercedes,3,55,Finished,18,+2.307
+3,44,Lewis Hamilton,Ferrari,2,55,Finished,15,+4.919
+4,16,Charles Leclerc,Ferrari,4,55,Finished,12,+7.258
+5,6,Isack Hadjar,Red Bull,8,55,Finished,10,+8.571
+6,81,Oscar Piastri,McLaren,6,55,Finished,8,+9.454
+7,30,Liam Lawson,RB F1 Team,11,55,Finished,6,+12.753
+8,14,Fernando Alonso,Aston Martin,12,55,Finished,4,+13.372
+9,1,Lando Norris,McLaren,5,55,Finished,2,+13.993
+10,41,Arvid Lindblad,RB F1 Team,22,55,Finished,1,+15.928
+11,27,Nico Hülkenberg,Audi,15,55,Finished,0,+17.404
+12,18,Lance Stroll,Aston Martin,14,55,Finished,0,+18.052
+13,43,Franco Colapinto,Alpine F1 Team,21,55,Finished,0,+18.997
+14,87,Oliver Bearman,Haas F1 Team,16,55,Finished,0,+22.305
+15,31,Esteban Ocon,Haas F1 Team,17,55,Finished,0,+22.532
+16,10,Pierre Gasly,Alpine F1 Team,9,55,Finished,0,+23.315
+17,55,Carlos Sainz,Williams,13,55,Finished,0,+25.431
+18,5,Gabriel Bortoleto,Audi,10,55,Finished,0,+28.233
+19,11,Sergio Pérez,Cadillac F1 Team,20,55,Finished,0,+29.310
+20,63,George Russell,Mercedes,7,49,Retired,0,
+21,23,Alexander Albon,Williams,18,41,Retired,0,
+22,77,Valtteri Bottas,Cadillac F1 Team,19,7,Retired,0,

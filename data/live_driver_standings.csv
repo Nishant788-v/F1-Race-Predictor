@@ -1,0 +1,26 @@
+position,number,code,driver_name,team,nationality,points,wins,season,round
+1,12,ANT,Andrea Kimi Antonelli,Mercedes,Italian,427,10,2026,22
+2,3,VER,Max Verstappen,Red Bull,Dutch,316,4,2026,22
+3,63,RUS,George Russell,Mercedes,British,282,3,2026,22
+4,44,HAM,Lewis Hamilton,Ferrari,British,275,1,2026,22
+5,1,NOR,Lando Norris,McLaren,British,274,3,2026,22
+6,16,LEC,Charles Leclerc,Ferrari,Monegasque,256,1,2026,22
+7,81,PIA,Oscar Piastri,McLaren,Australian,182,0,2026,22
+8,6,HAD,Isack Hadjar,Red Bull,French,126,0,2026,22
+9,30,LAW,Liam Lawson,Red Bull,New Zealander,91,0,2026,22
+10,10,GAS,Pierre Gasly,Alpine F1 Team,French,52,0,2026,22
+11,41,LIN,Arvid Lindblad,RB F1 Team,British,38,0,2026,22
+12,43,COL,Franco Colapinto,Alpine F1 Team,Argentine,35,0,2026,22
+13,87,BEA,Oliver Bearman,Haas F1 Team,British,23,0,2026,22
+14,5,BOR,Gabriel Bortoleto,Audi,Brazilian,15,0,2026,22
+15,27,HUL,Nico Hülkenberg,Audi,German,14,0,2026,22
+16,55,SAI,Carlos Sainz,Williams,Spanish,11,0,2026,22
+17,31,OCO,Esteban Ocon,Haas F1 Team,French,7,0,2026,22
+18,14,ALO,Fernando Alonso,Aston Martin,Spanish,7,0,2026,22
+19,23,ALB,Alexander Albon,Williams,Thai,5,0,2026,22
+20,22,TSU,Yuki Tsunoda,RB F1 Team,Japanese,1,0,2026,22
+21,50,HIR,Ryo Hirakawa,Haas F1 Team,Japanese,1,0,2026,22
+22,18,STR,Lance Stroll,Aston Martin,Canadian,0,0,2026,22
+23,77,BOT,Valtteri Bottas,Cadillac F1 Team,Finnish,0,0,2026,22
+24,11,PER,Sergio Pérez,Cadillac F1 Team,Mexican,0,0,2026,22
+25,51,CAM,Rafael Camara,Haas F1 Team,Brazilian,0,0,2026,22

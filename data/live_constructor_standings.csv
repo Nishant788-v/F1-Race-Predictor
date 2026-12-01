@@ -1,0 +1,12 @@
+position,constructor_id,team,nationality,points,wins,season,round
+1,mercedes,Mercedes,German,709,13,2026,22
+2,ferrari,Ferrari,Italian,531,2,2026,22
+3,red_bull,Red Bull,Austrian,456,4,2026,22
+4,mclaren,McLaren,British,456,3,2026,22
+5,rb,RB F1 Team,Italian,116,0,2026,22
+6,alpine,Alpine F1 Team,French,87,0,2026,22
+7,haas,Haas F1 Team,American,31,0,2026,22
+8,audi,Audi,German,29,0,2026,22
+9,williams,Williams,British,16,0,2026,22
+10,aston_martin,Aston Martin,British,7,0,2026,22
+11,cadillac,Cadillac F1 Team,American,0,0,2026,22

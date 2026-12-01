@@ -4,12 +4,66 @@
 #include <algorithm>
 #include <cctype>
 #include <cmath>
+#include <cstdlib>
 #include <fstream>
+#include <functional>
 #include <iomanip>
 #include <iostream>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <vector>
+
+struct LiveDriverStanding {
+    int position;
+    int number;
+    std::string code;
+    std::string driverName;
+    std::string team;
+    std::string nationality;
+    double points;
+    int wins;
+    std::string season;
+    std::string round;
+};
+
+struct LiveConstructorStanding {
+    int position;
+    std::string constructorId;
+    std::string team;
+    std::string nationality;
+    double points;
+    int wins;
+    std::string season;
+    std::string round;
+};
+
+struct CompletedRaceSummary {
+    std::string season;
+    int round;
+    std::string raceName;
+    std::string circuitName;
+    std::string date;
+    std::string winner;
+    std::string winningTeam;
+    int laps;
+    int totalFinishers;
+};
+
+struct StandingsMetadata {
+    bool loaded = false;
+    std::string apiSource;
+    std::string requestedSeason;
+    std::string season;
+    std::string round;
+    std::string lastUpdatedUtc;
+    int driverCount = 0;
+    int constructorCount = 0;
+    int calendarRaceCount = 0;
+    int completedRacesCount = 0;
+};
+
+using UpdateRunner = std::function<int(const std::string& season, const std::string& dataDir)>;
 
 namespace {
 
@@ -29,6 +83,51 @@ std::string joinExpectedColumns(const std::vector<std::string>& columns) {
         result += columns[i];
     }
     return result;
+}
+
+std::string formatPointsText(double points) {
+    std::ostringstream oss;
+    double rounded = std::round(points);
+    if (std::fabs(points - rounded) < 1e-9) {
+        oss << static_cast<long long>(rounded);
+    } else {
+        oss << std::fixed << std::setprecision(2) << points;
+        std::string text = oss.str();
+        while (!text.empty() && text.back() == '0') {
+            text.pop_back();
+        }
+        if (!text.empty() && text.back() == '.') {
+            text.pop_back();
+        }
+        return text;
+    }
+    return oss.str();
+}
+
+bool fileExists(const std::string& path) {
+    std::ifstream f(path);
+    return f.good();
+}
+
+std::string joinPath(const std::string& dir, const std::string& child) {
+    if (dir.empty()) {
+        return child;
+    }
+    char last = dir.back();
+    if (last == '/' || last == '\\') {
+        return dir + child;
+    }
+    return dir + "/" + child;
+}
+
+std::string resolveUpdateScriptPath() {
+    if (fileExists("scripts/update_standings.py")) {
+        return "scripts/update_standings.py";
+    }
+    if (fileExists("../scripts/update_standings.py")) {
+        return "../scripts/update_standings.py";
+    }
+    return "";
 }
 
 } // namespace
@@ -58,18 +157,36 @@ std::string toLowercase(const std::string& text) {
 
 std::vector<std::string> splitCsvRow(const std::string& line) {
     std::vector<std::string> fields;
-    std::size_t start = 0;
+    std::string current;
+    bool inQuotes = false;
 
-    while (true) {
-        std::size_t commaPos = line.find(',', start);
-        if (commaPos == std::string::npos) {
-            fields.push_back(trim(line.substr(start)));
-            break;
+    for (std::size_t i = 0; i < line.size(); ++i) {
+        char ch = line[i];
+        if (inQuotes) {
+            if (ch == '"') {
+                if (i + 1 < line.size() && line[i + 1] == '"') {
+                    current.push_back('"');
+                    ++i;
+                } else {
+                    inQuotes = false;
+                }
+            } else {
+                current.push_back(ch);
+            }
+        } else {
+            if (ch == '"' && trim(current).empty()) {
+                current.clear();
+                inQuotes = true;
+            } else if (ch == ',') {
+                fields.push_back(trim(current));
+                current.clear();
+            } else {
+                current.push_back(ch);
+            }
         }
-        fields.push_back(trim(line.substr(start, commaPos - start)));
-        start = commaPos + 1;
     }
 
+    fields.push_back(trim(current));
     return fields;
 }
 
@@ -97,7 +214,7 @@ bool parsePositiveInt(const std::string& text, int& value) {
     return parseNonNegativeInt(text, value) && value > 0;
 }
 
-bool parsePositiveDouble(const std::string& text, double& value) {
+bool parseNonNegativeDouble(const std::string& text, double& value) {
     std::string trimmed = trim(text);
     if (trimmed.empty()) {
         return false;
@@ -122,7 +239,7 @@ bool parsePositiveDouble(const std::string& text, double& value) {
     try {
         std::size_t parsedChars = 0;
         double parsed = std::stod(trimmed, &parsedChars);
-        if (parsedChars != trimmed.size() || !std::isfinite(parsed) || parsed <= 0.0) {
+        if (parsedChars != trimmed.size() || !std::isfinite(parsed) || parsed < 0.0) {
             return false;
         }
         value = parsed;
@@ -132,6 +249,31 @@ bool parsePositiveDouble(const std::string& text, double& value) {
     } catch (const std::out_of_range&) {
         return false;
     }
+}
+
+bool parsePositiveDouble(const std::string& text, double& value) {
+    return parseNonNegativeDouble(text, value) && value > 0.0;
+}
+
+bool isValidSeasonInput(const std::string& rawSeason, std::string& normalizedSeason) {
+    std::string cleaned = toLowercase(trim(rawSeason));
+    if (cleaned.empty() || cleaned == "current") {
+        normalizedSeason = "current";
+        return true;
+    }
+
+    if (cleaned.size() != 4) {
+        return false;
+    }
+    int year = 0;
+    if (!parsePositiveInt(cleaned, year)) {
+        return false;
+    }
+    if (year < 1950 || year > 2100) {
+        return false;
+    }
+    normalizedSeason = cleaned;
+    return true;
 }
 
 bool matchesExpectedHeader(const std::vector<std::string>& columns,
@@ -156,11 +298,14 @@ static CsvHeaderStatus openCsvAndValidateHeader(
     const std::string& recordLabel,
     int& lineNumber,
     std::ostream& out,
-    std::ostream& err) {
+    std::ostream& err,
+    bool suppressMissingError = false) {
     inputFile.open(filename);
     if (!inputFile) {
-        err << "Could not open " << filename
-            << ". Run the program from a folder that contains it.\n";
+        if (!suppressMissingError) {
+            err << "Could not open " << filename
+                << ". Run the program from a folder that contains it.\n";
+        }
         return CsvHeaderStatus::OpenFailed;
     }
 
@@ -350,6 +495,300 @@ bool loadCircuitsFromCsv(std::vector<Circuit>& circuits,
 
     out << "Loaded " << circuits.size() << " circuits from " << filename << ".\n";
     return true;
+}
+
+bool loadLiveDriverStandingsFromCsv(std::vector<LiveDriverStanding>& standings,
+                                    const std::string& filename,
+                                    std::ostream& out,
+                                    std::ostream& err,
+                                    bool quietIfMissing = false) {
+    static const std::vector<std::string> expectedColumns = {
+        "position", "number", "code", "driver_name", "team",
+        "nationality", "points", "wins", "season", "round"
+    };
+
+    standings.clear();
+
+    std::ifstream inputFile;
+    int lineNumber = 0;
+    CsvHeaderStatus status = openCsvAndValidateHeader(
+        inputFile, filename, expectedColumns, "driver standings",
+        lineNumber, out, err, quietIfMissing);
+
+    if (status == CsvHeaderStatus::OpenFailed || status == CsvHeaderStatus::InvalidHeader) {
+        return false;
+    }
+    if (status == CsvHeaderStatus::EmptyFile) {
+        return true;
+    }
+
+    std::string line;
+    while (std::getline(inputFile, line)) {
+        ++lineNumber;
+        if (trim(line).empty()) {
+            continue;
+        }
+
+        std::vector<std::string> fields = splitCsvRow(line);
+        if (fields.size() != expectedColumns.size()) {
+            err << "Skipping line " << lineNumber << " in " << filename
+                << ": expected 10 columns, found " << fields.size() << ".\n";
+            continue;
+        }
+
+        int position = 0;
+        int number = 0;
+        double points = 0.0;
+        int wins = 0;
+
+        if (!parsePositiveInt(fields[0], position) ||
+            !parseNonNegativeInt(fields[1], number) ||
+            !parseNonNegativeDouble(fields[6], points) ||
+            !parseNonNegativeInt(fields[7], wins)) {
+            err << "Skipping line " << lineNumber << " in " << filename
+                << ": invalid numeric value.\n";
+            continue;
+        }
+
+        if (fields[3].empty() || fields[4].empty() || fields[5].empty() || fields[8].empty()) {
+            err << "Skipping line " << lineNumber << " in " << filename
+                << ": missing required driver standings fields.\n";
+            continue;
+        }
+
+        standings.push_back(LiveDriverStanding{
+            position,
+            number,
+            fields[2],
+            fields[3],
+            fields[4],
+            fields[5],
+            points,
+            wins,
+            fields[8],
+            fields[9]
+        });
+    }
+
+    return true;
+}
+
+bool loadLiveConstructorStandingsFromCsv(std::vector<LiveConstructorStanding>& standings,
+                                         const std::string& filename,
+                                         std::ostream& out,
+                                         std::ostream& err,
+                                         bool quietIfMissing = false) {
+    static const std::vector<std::string> expectedColumns = {
+        "position", "constructor_id", "team", "nationality",
+        "points", "wins", "season", "round"
+    };
+
+    standings.clear();
+
+    std::ifstream inputFile;
+    int lineNumber = 0;
+    CsvHeaderStatus status = openCsvAndValidateHeader(
+        inputFile, filename, expectedColumns, "constructor standings",
+        lineNumber, out, err, quietIfMissing);
+
+    if (status == CsvHeaderStatus::OpenFailed || status == CsvHeaderStatus::InvalidHeader) {
+        return false;
+    }
+    if (status == CsvHeaderStatus::EmptyFile) {
+        return true;
+    }
+
+    std::string line;
+    while (std::getline(inputFile, line)) {
+        ++lineNumber;
+        if (trim(line).empty()) {
+            continue;
+        }
+
+        std::vector<std::string> fields = splitCsvRow(line);
+        if (fields.size() != expectedColumns.size()) {
+            err << "Skipping line " << lineNumber << " in " << filename
+                << ": expected 8 columns, found " << fields.size() << ".\n";
+            continue;
+        }
+
+        int position = 0;
+        double points = 0.0;
+        int wins = 0;
+
+        if (!parsePositiveInt(fields[0], position) ||
+            !parseNonNegativeDouble(fields[4], points) ||
+            !parseNonNegativeInt(fields[5], wins)) {
+            err << "Skipping line " << lineNumber << " in " << filename
+                << ": invalid numeric value.\n";
+            continue;
+        }
+
+        if (fields[1].empty() || fields[2].empty() || fields[3].empty() || fields[6].empty()) {
+            err << "Skipping line " << lineNumber << " in " << filename
+                << ": missing required constructor standings fields.\n";
+            continue;
+        }
+
+        standings.push_back(LiveConstructorStanding{
+            position,
+            fields[1],
+            fields[2],
+            fields[3],
+            points,
+            wins,
+            fields[6],
+            fields[7]
+        });
+    }
+
+    return true;
+}
+
+bool loadCompletedRacesFromCsv(std::vector<CompletedRaceSummary>& races,
+                               const std::string& filename,
+                               std::ostream& out,
+                               std::ostream& err,
+                               bool quietIfMissing = false) {
+    static const std::vector<std::string> expectedColumns = {
+        "season", "round", "race_name", "circuit_name",
+        "date", "winner", "winning_team", "laps", "total_finishers"
+    };
+
+    races.clear();
+
+    std::ifstream inputFile;
+    int lineNumber = 0;
+    CsvHeaderStatus status = openCsvAndValidateHeader(
+        inputFile, filename, expectedColumns, "completed races",
+        lineNumber, out, err, quietIfMissing);
+
+    if (status == CsvHeaderStatus::OpenFailed || status == CsvHeaderStatus::InvalidHeader) {
+        return false;
+    }
+    if (status == CsvHeaderStatus::EmptyFile) {
+        return true;
+    }
+
+    std::string line;
+    while (std::getline(inputFile, line)) {
+        ++lineNumber;
+        if (trim(line).empty()) {
+            continue;
+        }
+
+        std::vector<std::string> fields = splitCsvRow(line);
+        if (fields.size() != expectedColumns.size()) {
+            err << "Skipping line " << lineNumber << " in " << filename
+                << ": expected 9 columns, found " << fields.size() << ".\n";
+            continue;
+        }
+
+        int roundNum = 0;
+        int laps = 0;
+        int totalFinishers = 0;
+        if (!parsePositiveInt(fields[1], roundNum) ||
+            !parseNonNegativeInt(fields[7], laps) ||
+            !parseNonNegativeInt(fields[8], totalFinishers)) {
+            err << "Skipping line " << lineNumber << " in " << filename
+                << ": invalid numeric value.\n";
+            continue;
+        }
+
+        if (fields[0].empty() || fields[2].empty()) {
+            err << "Skipping line " << lineNumber << " in " << filename
+                << ": missing season or race name.\n";
+            continue;
+        }
+
+        races.push_back(CompletedRaceSummary{
+            fields[0],
+            roundNum,
+            fields[2],
+            fields[3],
+            fields[4],
+            fields[5],
+            fields[6],
+            laps,
+            totalFinishers
+        });
+    }
+
+    return true;
+}
+
+bool loadStandingsMetadataFromJson(StandingsMetadata& metadata, const std::string& filename) {
+    metadata = StandingsMetadata{};
+
+    std::ifstream inputFile(filename);
+    if (!inputFile) {
+        return false;
+    }
+
+    std::string content((std::istreambuf_iterator<char>(inputFile)),
+                        std::istreambuf_iterator<char>());
+    if (trim(content).empty()) {
+        return false;
+    }
+
+    auto extractJsonString = [&content](const std::string& key, std::string& outVal) -> bool {
+        std::string pattern = "\"" + key + "\"";
+        std::size_t keyPos = content.find(pattern);
+        if (keyPos == std::string::npos) {
+            return false;
+        }
+        std::size_t colonPos = content.find(':', keyPos + pattern.size());
+        if (colonPos == std::string::npos) {
+            return false;
+        }
+        std::size_t firstQuote = content.find('"', colonPos + 1);
+        if (firstQuote == std::string::npos) {
+            return false;
+        }
+        std::size_t endQuote = content.find('"', firstQuote + 1);
+        if (endQuote == std::string::npos) {
+            return false;
+        }
+        outVal = content.substr(firstQuote + 1, endQuote - firstQuote - 1);
+        return true;
+    };
+
+    auto extractJsonInt = [&content](const std::string& key, int& outVal) -> bool {
+        std::string pattern = "\"" + key + "\"";
+        std::size_t keyPos = content.find(pattern);
+        if (keyPos == std::string::npos) {
+            return false;
+        }
+        std::size_t colonPos = content.find(':', keyPos + pattern.size());
+        if (colonPos == std::string::npos) {
+            return false;
+        }
+        std::size_t pos = colonPos + 1;
+        while (pos < content.size() && std::isspace(static_cast<unsigned char>(content[pos]))) {
+            ++pos;
+        }
+        std::size_t end = pos;
+        while (end < content.size() && std::isdigit(static_cast<unsigned char>(content[end]))) {
+            ++end;
+        }
+        if (end == pos) {
+            return false;
+        }
+        return parseNonNegativeInt(content.substr(pos, end - pos), outVal);
+    };
+
+    bool hasSeason = extractJsonString("season", metadata.season);
+    bool hasTimestamp = extractJsonString("last_updated_utc", metadata.lastUpdatedUtc);
+    extractJsonString("api_source", metadata.apiSource);
+    extractJsonString("requested_season", metadata.requestedSeason);
+    extractJsonString("round", metadata.round);
+    extractJsonInt("driver_count", metadata.driverCount);
+    extractJsonInt("constructor_count", metadata.constructorCount);
+    extractJsonInt("calendar_race_count", metadata.calendarRaceCount);
+    extractJsonInt("completed_races_count", metadata.completedRacesCount);
+
+    metadata.loaded = hasSeason && hasTimestamp;
+    return metadata.loaded;
 }
 
 void showAllDrivers(const std::vector<Driver>& drivers, std::ostream& out = std::cout) {
@@ -735,9 +1174,169 @@ void showCircuitSummary(const std::vector<Circuit>& circuits, std::ostream& out 
     out.precision(oldPrecision);
 }
 
+int defaultPythonUpdateRunner(const std::string& season, const std::string& dataDir) {
+    std::string scriptPath = resolveUpdateScriptPath();
+    if (scriptPath.empty()) {
+        return 1;
+    }
+
+    std::string command = "python \"" + scriptPath + "\" --season " + season +
+                          " --output-dir \"" + dataDir + "\"";
+    return std::system(command.c_str());
+}
+
+void loadAllLiveData(const std::string& dataDir,
+                     std::vector<LiveDriverStanding>& liveDrivers,
+                     std::vector<LiveConstructorStanding>& liveConstructors,
+                     std::vector<CompletedRaceSummary>& completedRaces,
+                     StandingsMetadata& metadata,
+                     std::ostream& out,
+                     std::ostream& err,
+                     bool quietIfMissing) {
+    loadLiveDriverStandingsFromCsv(
+        liveDrivers, joinPath(dataDir, "live_driver_standings.csv"), out, err, quietIfMissing);
+    loadLiveConstructorStandingsFromCsv(
+        liveConstructors, joinPath(dataDir, "live_constructor_standings.csv"), out, err, quietIfMissing);
+    loadCompletedRacesFromCsv(
+        completedRaces, joinPath(dataDir, "race_results/completed_races.csv"), out, err, quietIfMissing);
+    loadStandingsMetadataFromJson(metadata, joinPath(dataDir, "standings_metadata.json"));
+}
+
+void updateChampionshipData(const std::string& dataDir,
+                            std::vector<LiveDriverStanding>& liveDrivers,
+                            std::vector<LiveConstructorStanding>& liveConstructors,
+                            std::vector<CompletedRaceSummary>& completedRaces,
+                            StandingsMetadata& metadata,
+                            std::istream& in,
+                            std::ostream& out,
+                            std::ostream& err,
+                            const UpdateRunner& runner) {
+    std::string rawSeason;
+    out << "Enter season (e.g. 2026, 2025, or 'current'; press Enter for 'current'): ";
+    if (!std::getline(in, rawSeason)) {
+        return;
+    }
+
+    std::string normalizedSeason;
+    if (!isValidSeasonInput(rawSeason, normalizedSeason)) {
+        out << "Invalid season. Enter 'current' or a 4-digit year (1950-2100).\n";
+        return;
+    }
+
+    out << "Fetching F1 data from Jolpica API for season '" << normalizedSeason << "'...\n";
+    int statusCode = runner(normalizedSeason, dataDir);
+    if (statusCode != 0) {
+        out << "Failed to update championship data from the API. Existing local CSV data remains available.\n";
+        return;
+    }
+
+    loadAllLiveData(dataDir, liveDrivers, liveConstructors, completedRaces, metadata, out, err, false);
+    if (metadata.loaded) {
+        out << "Successfully updated season " << metadata.season
+            << " (Round " << metadata.round << ") at " << metadata.lastUpdatedUtc << ".\n";
+    } else {
+        out << "Live standings files reloaded.\n";
+    }
+}
+
+void showLiveDriverStandings(const std::vector<LiveDriverStanding>& standings,
+                             const StandingsMetadata& metadata,
+                             std::ostream& out = std::cout) {
+    if (standings.empty()) {
+        out << "No live driver standings loaded. Run option 14 to fetch data from the Jolpica API.\n";
+        return;
+    }
+
+    out << "Current Driver Standings";
+    if (!standings.front().season.empty()) {
+        out << " (Season " << standings.front().season;
+        if (!standings.front().round.empty()) {
+            out << ", Round " << standings.front().round;
+        }
+        out << ")";
+    } else if (metadata.loaded) {
+        out << " (Season " << metadata.season << ", Round " << metadata.round << ")";
+    }
+    out << ":\n";
+
+    for (const LiveDriverStanding& entry : standings) {
+        out << "P" << entry.position
+            << " | #" << entry.number << " [" << entry.code << "]"
+            << " | " << entry.driverName
+            << " | " << entry.team
+            << " | " << entry.nationality
+            << " | Points: " << formatPointsText(entry.points)
+            << " | Wins: " << entry.wins << '\n';
+    }
+}
+
+void showLiveConstructorStandings(const std::vector<LiveConstructorStanding>& standings,
+                                  const StandingsMetadata& metadata,
+                                  std::ostream& out = std::cout) {
+    if (standings.empty()) {
+        out << "No live constructor standings loaded. Run option 14 to fetch data from the Jolpica API.\n";
+        return;
+    }
+
+    out << "Current Constructor Standings";
+    if (!standings.front().season.empty()) {
+        out << " (Season " << standings.front().season;
+        if (!standings.front().round.empty()) {
+            out << ", Round " << standings.front().round;
+        }
+        out << ")";
+    } else if (metadata.loaded) {
+        out << " (Season " << metadata.season << ", Round " << metadata.round << ")";
+    }
+    out << ":\n";
+
+    for (const LiveConstructorStanding& entry : standings) {
+        out << "P" << entry.position
+            << " | " << entry.team
+            << " | " << entry.nationality
+            << " | Points: " << formatPointsText(entry.points)
+            << " | Wins: " << entry.wins << '\n';
+    }
+}
+
+void showCompletedRaceResults(const std::vector<CompletedRaceSummary>& races,
+                              std::ostream& out = std::cout) {
+    if (races.empty()) {
+        out << "No completed race results loaded. Run option 14 to fetch race results.\n";
+        return;
+    }
+
+    out << "Completed Race Results (Season " << races.front().season << "):\n";
+    for (const CompletedRaceSummary& race : races) {
+        out << "Round " << race.round
+            << " | " << race.date
+            << " | " << race.raceName
+            << " (" << race.circuitName << ")"
+            << " | Winner: " << race.winner << " (" << race.winningTeam << ")"
+            << " | Laps: " << race.laps << '\n';
+    }
+}
+
+void showLastUpdateInfo(const StandingsMetadata& metadata, std::ostream& out = std::cout) {
+    if (!metadata.loaded) {
+        out << "No successful API update recorded yet. Run option 14 to fetch live standings.\n";
+        return;
+    }
+
+    out << "Last Successful API Update:\n"
+        << "API Source: " << metadata.apiSource << '\n'
+        << "Season: " << metadata.season << " (requested: " << metadata.requestedSeason << ")\n"
+        << "Latest Standings Round: " << metadata.round << '\n'
+        << "Drivers: " << metadata.driverCount << '\n'
+        << "Constructors: " << metadata.constructorCount << '\n'
+        << "Scheduled Races: " << metadata.calendarRaceCount << '\n'
+        << "Completed Races: " << metadata.completedRacesCount << '\n'
+        << "Last Updated (UTC): " << metadata.lastUpdatedUtc << '\n';
+}
+
 void showMenu(std::ostream& out = std::cout) {
-    out << "\n=== F1 RACE ANALYSIS SYSTEM V0.3 ===\n\n"
-        << "DRIVER MANAGEMENT\n"
+    out << "\n=== F1 RACE ANALYSIS SYSTEM V0.4 ===\n\n"
+        << "DRIVER MANAGEMENT (LOCAL CSV)\n"
         << "1. Show all drivers\n"
         << "2. Search driver\n"
         << "3. Sort drivers by points\n"
@@ -745,14 +1344,20 @@ void showMenu(std::ostream& out = std::cout) {
         << "5. Show World Champions\n"
         << "6. Filter drivers by team\n"
         << "7. Driver championship summary\n\n"
-        << "CIRCUIT MANAGEMENT\n"
+        << "CIRCUIT MANAGEMENT (LOCAL CSV)\n"
         << "8. Show all circuits\n"
         << "9. Search circuit\n"
         << "10. Filter circuits by country\n"
         << "11. Sort circuits by track length\n"
         << "12. Show longest and shortest circuits\n"
         << "13. Circuit summary\n\n"
-        << "14. Exit\n"
+        << "LIVE DATA & STANDINGS (JOLPICA API)\n"
+        << "14. Update championship data\n"
+        << "15. Show current driver standings\n"
+        << "16. Show constructor standings\n"
+        << "17. Show completed race results\n"
+        << "18. Show last successful update time\n\n"
+        << "19. Exit\n"
         << "Choose an option: ";
 }
 
@@ -760,7 +1365,9 @@ int runApplication(std::istream& in = std::cin,
                    std::ostream& out = std::cout,
                    std::ostream& err = std::cerr,
                    const std::string& driversFilename = "drivers.csv",
-                   const std::string& circuitsFilename = "circuits.csv") {
+                   const std::string& circuitsFilename = "circuits.csv",
+                   const std::string& dataDir = "data",
+                   const UpdateRunner& updateRunner = defaultPythonUpdateRunner) {
     std::vector<Driver> drivers;
     if (!loadDriversFromCsv(drivers, driversFilename, out, err)) {
         return 1;
@@ -769,6 +1376,16 @@ int runApplication(std::istream& in = std::cin,
     std::vector<Circuit> circuits;
     if (!loadCircuitsFromCsv(circuits, circuitsFilename, out, err)) {
         return 1;
+    }
+
+    std::vector<LiveDriverStanding> liveDrivers;
+    std::vector<LiveConstructorStanding> liveConstructors;
+    std::vector<CompletedRaceSummary> completedRaces;
+    StandingsMetadata metadata;
+    loadAllLiveData(dataDir, liveDrivers, liveConstructors, completedRaces, metadata, out, err, true);
+    if (metadata.loaded) {
+        out << "Loaded cached Jolpica standings for season " << metadata.season
+            << " (Round " << metadata.round << ", updated " << metadata.lastUpdatedUtc << ").\n";
     }
 
     std::string choice;
@@ -808,10 +1425,22 @@ int runApplication(std::istream& in = std::cin,
         } else if (choice == "13") {
             showCircuitSummary(circuits, out);
         } else if (choice == "14") {
+            updateChampionshipData(
+                dataDir, liveDrivers, liveConstructors, completedRaces,
+                metadata, in, out, err, updateRunner);
+        } else if (choice == "15") {
+            showLiveDriverStandings(liveDrivers, metadata, out);
+        } else if (choice == "16") {
+            showLiveConstructorStandings(liveConstructors, metadata, out);
+        } else if (choice == "17") {
+            showCompletedRaceResults(completedRaces, out);
+        } else if (choice == "18") {
+            showLastUpdateInfo(metadata, out);
+        } else if (choice == "19") {
             running = false;
             out << "Goodbye!\n";
         } else {
-            out << "Please enter a number from 1 to 14.\n";
+            out << "Please enter a number from 1 to 19.\n";
         }
     }
 

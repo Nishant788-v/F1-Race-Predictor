@@ -1,0 +1,23 @@
+position,number,driver_name,team,grid,laps,status,points,time
+1,12,Andrea Kimi Antonelli,Mercedes,1,57,Finished,25,1:33:19.273
+2,1,Lando Norris,McLaren,4,57,Finished,18,+3.264
+3,81,Oscar Piastri,McLaren,7,57,Finished,15,+27.092
+4,63,George Russell,Mercedes,5,57,Finished,12,+43.051
+5,3,Max Verstappen,Red Bull,2,57,Finished,10,+48.949
+6,44,Lewis Hamilton,Ferrari,6,57,Finished,8,+53.753
+7,43,Franco Colapinto,Alpine F1 Team,8,57,Finished,6,+1:01.871
+8,16,Charles Leclerc,Ferrari,3,57,Finished,4,+1:04.245
+9,55,Carlos Sainz,Williams,13,57,Finished,2,+1:22.072
+10,23,Alexander Albon,Williams,15,57,Finished,1,+1:30.972
+11,87,Oliver Bearman,Haas F1 Team,12,56,Lapped,0,+6.400
+12,5,Gabriel Bortoleto,Audi,21,56,Lapped,0,+9.353
+13,31,Esteban Ocon,Haas F1 Team,14,56,Lapped,0,+13.873
+14,41,Arvid Lindblad,RB F1 Team,16,56,Lapped,0,+44.781
+15,14,Fernando Alonso,Aston Martin,17,56,Lapped,0,+1:14.964
+16,11,Sergio Pérez,Cadillac F1 Team,20,56,Lapped,0,+1:17.513
+17,18,Lance Stroll,Aston Martin,18,56,Lapped,0,+1:22.631
+18,77,Valtteri Bottas,Cadillac F1 Team,19,55,Lapped,0,+1:08.255
+19,27,Nico Hülkenberg,Audi,10,7,Retired,0,
+20,30,Liam Lawson,RB F1 Team,11,6,Retired,0,
+21,10,Pierre Gasly,Alpine F1 Team,9,4,Retired,0,
+22,6,Isack Hadjar,Red Bull,22,4,Retired,0,

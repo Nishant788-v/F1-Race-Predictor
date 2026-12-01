@@ -1,0 +1,23 @@
+position,number,driver_name,team,grid,laps,status,points,time
+1,1,Lando Norris,McLaren,1,71,Finished,25,1:35:23.504
+2,3,Max Verstappen,Red Bull,21,71,Finished,18,+14.602
+3,6,Isack Hadjar,Red Bull,5,71,Finished,15,+24.485
+4,63,George Russell,Mercedes,7,71,Finished,12,+33.991
+5,12,Andrea Kimi Antonelli,Mercedes,2,71,Finished,10,+41.017
+6,81,Oscar Piastri,McLaren,10,71,Finished,8,+56.475
+7,30,Liam Lawson,RB F1 Team,3,71,Finished,6,+1:15.402
+8,16,Charles Leclerc,Ferrari,14,71,Finished,4,+1:18.586
+9,44,Lewis Hamilton,Ferrari,20,70,Lapped,2,+4.427
+10,27,Nico Hülkenberg,Audi,4,70,Lapped,1,+17.105
+11,41,Arvid Lindblad,RB F1 Team,18,70,Lapped,0,+19.130
+12,14,Fernando Alonso,Aston Martin,8,70,Lapped,0,+36.856
+13,43,Franco Colapinto,Alpine F1 Team,13,70,Lapped,0,+50.488
+14,10,Pierre Gasly,Alpine F1 Team,15,70,Lapped,0,+58.677
+15,23,Alexander Albon,Williams,9,70,Lapped,0,+1:04.101
+16,5,Gabriel Bortoleto,Audi,19,70,Lapped,0,+1:16.420
+17,87,Oliver Bearman,Haas F1 Team,6,70,Lapped,0,+1:31.711
+18,11,Sergio Pérez,Cadillac F1 Team,22,69,Lapped,0,+27.120
+19,55,Carlos Sainz,Williams,12,69,Lapped,0,+32.463
+20,51,Rafael Camara,Haas F1 Team,11,69,Lapped,0,+51.715
+21,18,Lance Stroll,Aston Martin,16,30,Retired,0,
+22,77,Valtteri Bottas,Cadillac F1 Team,17,0,Did not start,0,

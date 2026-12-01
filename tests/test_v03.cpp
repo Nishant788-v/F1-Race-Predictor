@@ -2,12 +2,15 @@
 #include <cmath>
 #include <cstdio>
 #include <fstream>
+#include <functional>
 #include <iostream>
 #include <sstream>
 #include <string>
 #include <vector>
 
 #include "../Circuit.h"
+
+using UpdateRunner = std::function<int(const std::string& season, const std::string& dataDir)>;
 
 bool loadCircuitsFromCsv(std::vector<Circuit>& circuits,
                          const std::string& filename,
@@ -32,7 +35,9 @@ int runApplication(std::istream& in,
                    std::ostream& out,
                    std::ostream& err,
                    const std::string& driversFilename,
-                   const std::string& circuitsFilename);
+                   const std::string& circuitsFilename,
+                   const std::string& dataDir,
+                   const UpdateRunner& updateRunner);
 
 namespace {
 
@@ -215,11 +220,13 @@ void testEmptyCircuitDatasetAndIntegratedMenu() {
     const std::string emptyCircuitsPath = "test_empty_circuits.csv";
     writeTempFile(emptyCircuitsPath, "");
 
-    std::istringstream in("8\n9\n10\n11\n12\n13\n0\n99\nnotanumber\n  4  \n14\n");
+    std::istringstream in("8\n9\n10\n11\n12\n13\n0\n99\nnotanumber\n  4  \n19\n");
     std::ostringstream out;
     std::ostringstream err;
 
-    int exitCode = runApplication(in, out, err, "drivers.csv", emptyCircuitsPath);
+    int exitCode = runApplication(
+        in, out, err, "drivers.csv", emptyCircuitsPath, "nonexistent_data_dir",
+        [](const std::string&, const std::string&) { return 1; });
     assert(exitCode == 0);
     assert(out.str().find("Loaded 22 drivers") != std::string::npos);
     assert(out.str().find("Loaded 0 circuits.") != std::string::npos);
@@ -228,7 +235,7 @@ void testEmptyCircuitDatasetAndIntegratedMenu() {
     assert(out.str().find("No circuits loaded to filter.") != std::string::npos);
     assert(out.str().find("No circuits loaded to sort.") != std::string::npos);
     assert(out.str().find("No circuits loaded. Summary is unavailable.") != std::string::npos);
-    assert(out.str().find("Please enter a number from 1 to 14.") != std::string::npos);
+    assert(out.str().find("Please enter a number from 1 to 19.") != std::string::npos);
     assert(out.str().find("Kimi Antonelli") != std::string::npos);
     assert(out.str().find("Goodbye!") != std::string::npos);
 

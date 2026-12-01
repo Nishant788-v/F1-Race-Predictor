@@ -1,0 +1,15 @@
+{
+  "api_source": "https://api.jolpi.ca/ergast/f1/",
+  "driver_standings_endpoint": "https://api.jolpi.ca/ergast/f1/2026/driverStandings.json",
+  "constructor_standings_endpoint": "https://api.jolpi.ca/ergast/f1/2026/constructorStandings.json",
+  "calendar_endpoint": "https://api.jolpi.ca/ergast/f1/2026.json",
+  "results_endpoint": "https://api.jolpi.ca/ergast/f1/2026/results.json",
+  "requested_season": "2026",
+  "season": "2026",
+  "round": "22",
+  "driver_count": 25,
+  "constructor_count": 11,
+  "calendar_race_count": 23,
+  "completed_races_count": 22,
+  "last_updated_utc": "2026-12-01T07:30:09Z"
+}

@@ -1,145 +1,172 @@
 # F1 Race Outcome Prediction & Strategy Simulator
 
-**Current Version:** V0.3 — Tracks & Circuits Management + Driver Analysis System
+**Current Version:** V0.4 — Automated F1 Data Integration (Jolpica F1 API + C++17 Analysis)
 
 ## Project Vision
 
-This project is an incremental C++ application aimed at building a Formula 1 race outcome prediction and strategy simulation system. The long-term objective is to predict race outcomes using driver performance, constructor/car strength, circuit characteristics, historical race results, weather conditions, tyre compounds and degradation, pit-stop strategies, qualifying performance, and reliability/DNFs—rather than relying solely on championship standings.
+This project is an incremental C++ and Python application aimed at building a Formula 1 race outcome prediction and strategy simulation system. The long-term objective is to predict race outcomes using driver performance, constructor strength, circuit characteristics, historical race results, weather conditions, tyre compounds, pit-stop strategies, qualifying performance, and reliability/DNFs.
 
-> **Note:** Machine learning, Python data pipelines, FastF1/Jolpica API integrations, weather modeling, tyre degradation, pit-stop strategy optimization, and race simulation are **not yet implemented** in V0.3. They belong to future development milestones.
+> **Scope Note:** V0.4 provides automatically updated standings, race calendars, and completed race results via the Jolpica F1 API. **Live timing**, race simulation, tyre degradation modeling, and machine learning prediction are **not yet implemented** and belong to future milestones.
 
 ## Architecture
 
-The application follows a modular, object-oriented C++17 design with independent domain classes coordinated by `main.cpp`:
+The application combines a modular C++17 terminal interface with a standard-library Python API integration module:
 
-- **Driver Module (`Driver.h`, `Driver.cpp`)**: Encapsulates driver identity and season/career statistics (`number`, `name`, `team`, `nationality`, `seasonPoints`, `seasonWins`, `seasonPodiums`, `worldChampionships`).
-- **Circuit Module (`Circuit.h`, `Circuit.cpp`)**: Encapsulates circuit characteristics (`circuitId`, `circuitName`, `location`, `country`, `trackLengthKm`, `numberOfLaps`, `raceDistanceKm`, `firstGrandPrix`).
-- **Application Coordinator (`main.cpp`)**: Provides shared CSV loading/validation utilities (`openCsvAndValidateHeader`, `splitCsvRow`, `parseNonNegativeInt`, `parsePositiveInt`, `parsePositiveDouble`), driver and circuit analysis functions, and the unified 14-option terminal menu.
-- **Automated Tests (`tests/test_v02.cpp`, `tests/test_v03.cpp`)**: Lightweight C++17 test suites integrated with CTest via `CMakeLists.txt`.
+- **Driver Module (`Driver.h`, `Driver.cpp`)**: Encapsulates driver identity and season/career statistics for the local snapshot (`drivers.csv`).
+- **Circuit Module (`Circuit.h`, `Circuit.cpp`)**: Encapsulates circuit characteristics for the local snapshot (`circuits.csv`).
+- **Python Data Integration (`scripts/update_standings.py`, `scripts/fetch_race_results.py`)**: Fetches, validates, and atomically stores live driver standings, constructor standings, race calendars, completed race results, and update metadata from the Jolpica F1 API (`https://api.jolpi.ca/ergast/f1/`).
+- **C++ Coordinator (`main.cpp`)**: Coordinates local CSV driver/circuit analysis (Options 1–13), triggers Python data updates for a user-selected season (Option 14), reads generated live standings/race files (Options 15–18), and continues working offline with local CSV data if the API is unavailable.
+- **Automated Tests**:
+  - Python tests (`scripts/test_update_standings.py`) using `unittest`.
+  - C++ tests (`tests/test_v02.cpp`, `tests/test_v03.cpp`, `tests/test_v04.cpp`) using standard C++ assertions and CTest integration.
 
 ## Technologies Used
 
-### Implemented in V0.3
-- **C++17** (Standard Library: `<fstream>`, `<vector>`, `<string>`, `<algorithm>`, `<iomanip>`, `<cctype>`, `<cmath>`, `<stdexcept>`)
-- **Object-Oriented Programming** (separate `Driver` and `Circuit` classes)
-- **CSV Structured Storage** (`drivers.csv` and `circuits.csv`)
+### Implemented in V0.4
+- **C++17** (Standard Library only; no external C++ libraries)
+- **Python 3** (Standard Library only: `urllib.request`, `json`, `csv`, `argparse`, `datetime`, `pathlib`, `unittest`)
+- **Jolpica F1 API** (`https://api.jolpi.ca/ergast/f1/`)
+- **CSV & JSON Storage** (`drivers.csv`, `circuits.csv`, `data/`)
 - **CMake & CTest** (`CMakeLists.txt`) and **g++**
 
 ### Planned for Future Versions (Not Yet Implemented)
-- **Python**, **FastF1**, **Jolpica API**, and machine learning libraries for historical race data collection, preprocessing, and outcome prediction.
+- Race & strategy simulation engine, FastF1 telemetry/tyre/weather integration, and machine learning outcome prediction.
+
+## Jolpica API Endpoints Used
+
+- Driver standings: `https://api.jolpi.ca/ergast/f1/{season}/driverStandings.json`
+- Constructor standings: `https://api.jolpi.ca/ergast/f1/{season}/constructorStandings.json`
+- Season race calendar: `https://api.jolpi.ca/ergast/f1/{season}.json`
+- Completed race results (paginated): `https://api.jolpi.ca/ergast/f1/{season}/results.json?limit=100&offset={offset}`
+
+`{season}` supports `'current'` or a 4-digit year (e.g., `2026`, `2025`, `2024`).
 
 ## Implemented Features
 
-### Driver Management (V0.2)
-1. **Show all drivers** — Displays every driver loaded from `drivers.csv`.
-2. **Search driver** — Case-insensitive full or partial name search with whitespace trimming and empty-query validation.
-3. **Sort drivers by points** — Orders drivers from highest to lowest season points (breaking ties by wins, podiums, and name).
-4. **Show championship leader** — Identifies and displays the current championship points leader.
-5. **Show World Champions** — Lists active-grid World Champions and totals represented titles.
-6. **Filter drivers by team** — Filters drivers by full constructor/team name (case-insensitive).
-7. **Driver championship summary** — Aggregates active drivers, teams, season points, wins, podiums, World Champions, and points leader.
+### Driver Management — Local CSV (V0.2)
+1. **Show all drivers**
+2. **Search driver** (case-insensitive full or partial name)
+3. **Sort drivers by points** (with deterministic tie-breakers)
+4. **Show championship leader**
+5. **Show World Champions**
+6. **Filter drivers by team**
+7. **Driver championship summary**
 
-### Circuit Management (V0.3)
-8. **Show all circuits** — Displays all circuits loaded from `circuits.csv` with full details.
-9. **Search circuit** — Case-insensitive full or partial circuit name search.
-10. **Filter circuits by country** — Displays all circuits located in a selected country (case-insensitive full country name).
-11. **Sort circuits by track length** — Sorts circuits in either ascending (`1`/`asc`) or descending (`2`/`desc`) order by track length (km).
-12. **Show longest and shortest circuits** — Identifies and displays both the longest and shortest circuits on the calendar.
-13. **Circuit summary** — Calculates total circuits, unique countries represented, average track length (km), longest circuit, and shortest circuit from the loaded CSV data.
+### Circuit Management — Local CSV (V0.3)
+8. **Show all circuits**
+9. **Search circuit** (case-insensitive full or partial name)
+10. **Filter circuits by country**
+11. **Sort circuits by track length** (ascending or descending)
+12. **Show longest and shortest circuits**
+13. **Circuit summary** (total circuits, countries, average track length, extremes)
 
-### Reliability & Error Handling
-- Detects missing CSV files, empty files, and invalid CSV headers.
-- Skips malformed, incomplete, extra-column, empty-field, negative, non-numeric, or out-of-range CSV records with line numbers.
-- Handles empty datasets, empty search queries, invalid sort orders, and invalid menu choices (`1`–`14`) gracefully without crashing.
+### Automated Live Data & Standings — Jolpica API (V0.4)
+14. **Update championship data** — Prompts for a target season (`current` or 4-digit year), validates input, invokes `scripts/update_standings.py`, validates API payloads before writing, and reloads the generated files. On network/API failure, preserves existing data and keeps local CSV features operational.
+15. **Show current driver standings** — Displays `data/live_driver_standings.csv`.
+16. **Show constructor standings** — Displays `data/live_constructor_standings.csv`.
+17. **Show completed race results** — Displays round-by-round winners and race summaries from `data/race_results/completed_races.csv`.
+18. **Show last successful update time** — Displays API source, season, round, record counts, and UTC timestamp from `data/standings_metadata.json`.
+19. **Exit**
 
 ## Directory Structure
 
 ```text
 F1-Race-Predictor/
-├── Driver.h            # Driver class declaration
-├── Driver.cpp          # Driver class implementation
-├── Circuit.h           # Circuit class declaration
-├── Circuit.cpp         # Circuit class implementation
-├── main.cpp            # Shared CSV utilities, analysis logic, and V0.3 menu UI
-├── drivers.csv         # 2026 F1 active-grid driver dataset (Oct 6, 2026 snapshot)
-├── circuits.csv        # 2026 F1 23-round circuit calendar dataset
+├── Driver.h
+├── Driver.cpp
+├── Circuit.h
+├── Circuit.cpp
+├── main.cpp
+├── drivers.csv                        # Preserved historical snapshot (Oct 6, 2026)
+├── circuits.csv                       # Preserved 2026 F1 23-round circuit dataset
+├── scripts/
+│   ├── update_standings.py            # Fetches & validates live standings + metadata
+│   ├── fetch_race_results.py          # Fetches calendar & paginated race results
+│   └── test_update_standings.py       # Python unit tests (mocked API & edge cases)
+├── data/
+│   ├── live_driver_standings.csv      # Generated live driver standings
+│   ├── live_constructor_standings.csv # Generated live constructor standings
+│   ├── standings_metadata.json        # API source, season, round, UTC timestamp
+│   └── race_results/
+│       ├── race_calendar.csv          # Season race schedule
+│       ├── completed_races.csv        # Completed race winners summary
+│       └── round_XX_results.csv       # Full classification per completed round
 ├── tests/
-│   ├── test_v02.cpp    # Automated V0.2 driver & CSV tests
-│   └── test_v03.cpp    # Automated V0.3 circuit & integration tests
-├── CMakeLists.txt      # CMake & CTest build configuration (C++17)
-├── .gitignore          # Ignores compiled executables and build/
-└── README.md           # Project documentation
+│   ├── test_v02.cpp                   # Automated V0.2 tests
+│   ├── test_v03.cpp                   # Automated V0.3 tests
+│   └── test_v04.cpp                   # Automated V0.4 C++ integration tests
+├── CMakeLists.txt
+├── .gitignore
+└── README.md
 ```
-
-## Dataset Sources & Verification
-
-### 1. `drivers.csv` (22 Drivers — Historical Snapshot: October 6, 2026)
-Preserved as a fixed mid-season snapshot dated **October 6, 2026**, following Round 16 (the 2026 Bahrain Grand Prix held at Sepang, Malaysia on October 4, 2026). All 22 active race drivers across 11 teams, car numbers, teams, and standings points match that Round 16 snapshot (16 total wins and 48 total podiums across 16 rounds). Individual career title counts and lower-order tally details are retained from the original snapshot; the full 2026 season concluded later in December 2026.
-
-- [Official 2026 driver roster](https://www.formula1.com/en/drivers) and [2026 line-ups confirmation](https://www.formula1.com/en/latest/article/2026-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.3TyLfOUjOwpBKOp3KX1PiS.3TyLfOUjOwpBKOp3KX1PiS)
-- [Official 2026 driver standings](https://www.formula1.com/en/results/2026/drivers)
-- [Official 2026 Bahrain Grand Prix in Malaysia result](https://www.formula1.com/en/results/2026/races/1308/bahrain/race-result)
-
-### 2. `circuits.csv` (23 Circuits — 2026 F1 Season Calendar Snapshot: December 1, 2026)
-Contains the 23 circuits that hosted rounds on the revised 2026 FIA Formula One World Championship calendar (`circuit_id,circuit_name,location,country,track_length_km,number_of_laps,race_distance_km,first_grand_prix`):
-- Originally scheduled early-season races in Sakhir (Bahrain) and Jeddah (Saudi Arabia) were cancelled on March 14, 2026; **Sepang International Circuit** (Kuala Lumpur, Malaysia) replaced Round 16 on October 2–4, 2026 (branded as the Bahrain Grand Prix in Malaysia), resulting in a 23-round season.
-- Includes Madrid's debut street circuit (**Madring**, first Grand Prix 2026) alongside Barcelona-Catalunya.
-- Verified against official [Formula 1](https://www.formula1.com) circuit specifications and [FIA](https://www.fia.com) 2026 calendar data.
 
 ## Prerequisites
 
 - A C++17-compatible compiler (`g++` / MinGW on Windows, GCC on Linux, or Clang on macOS).
+- **Python 3.10+** available as `python` on `PATH` (for fetching live Jolpica API updates).
 - **CMake 3.10+** (optional, for CMake/CTest builds).
 
 ## Compilation Instructions
 
-### Option 1: Compile with `g++`
-From the repository root directory:
-
-```sh
-g++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp Driver.cpp Circuit.cpp -o F1RacePredictor
-```
-
-On Windows with MinGW:
-
+### Compile with `g++`
+Windows (MinGW):
 ```sh
 g++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp Driver.cpp Circuit.cpp -o F1RacePredictor.exe
 ```
 
-### Option 2: Compile with `CMake`
+Linux / macOS:
+```sh
+g++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp Driver.cpp Circuit.cpp -o F1RacePredictor
+```
+
+### Compile with `CMake`
 ```sh
 cmake -S . -B build
 cmake --build build
 ```
 
-CMake automatically copies `drivers.csv` and `circuits.csv` into `build/`.
-
 ## Execution Instructions
 
-Ensure both `drivers.csv` and `circuits.csv` are present in the current working directory when launching the executable.
-
-Linux / macOS:
+### 1. Update live F1 data via Python (optional standalone step)
 ```sh
-./F1RacePredictor
+python scripts/update_standings.py --season current
+```
+Or target a specific season (e.g., `2025`):
+```sh
+python scripts/update_standings.py --season 2025
+```
+To fetch only calendar and race results:
+```sh
+python scripts/fetch_race_results.py --season 2026
 ```
 
-Windows:
+### 2. Run the C++ application
+From the repository root directory:
 ```sh
 .\F1RacePredictor.exe
 ```
+(On Linux/macOS: `./F1RacePredictor`)
 
 ## Testing Instructions
 
-### Automated Tests with `g++`
+### Python Automated Tests
 ```sh
-g++ -std=c++17 -Wall -Wextra -Wpedantic -DF1_NO_MAIN tests/test_v02.cpp main.cpp Driver.cpp Circuit.cpp -o test_v02
-./test_v02
-
-g++ -std=c++17 -Wall -Wextra -Wpedantic -DF1_NO_MAIN tests/test_v03.cpp main.cpp Driver.cpp Circuit.cpp -o test_v03
-./test_v03
+python -m unittest discover -s scripts -p "test_*.py" -v
 ```
 
-### Automated Tests with `CMake` / `CTest`
+### C++ Automated Tests (`g++`)
+```sh
+g++ -std=c++17 -Wall -Wextra -Wpedantic -DF1_NO_MAIN tests/test_v02.cpp main.cpp Driver.cpp Circuit.cpp -o test_v02.exe
+.\test_v02.exe
+
+g++ -std=c++17 -Wall -Wextra -Wpedantic -DF1_NO_MAIN tests/test_v03.cpp main.cpp Driver.cpp Circuit.cpp -o test_v03.exe
+.\test_v03.exe
+
+g++ -std=c++17 -Wall -Wextra -Wpedantic -DF1_NO_MAIN tests/test_v04.cpp main.cpp Driver.cpp Circuit.cpp -o test_v04.exe
+.\test_v04.exe
+```
+
+### CMake / CTest
 ```sh
 cmake -S . -B build
 cmake --build build
@@ -148,16 +175,15 @@ ctest --test-dir build --output-on-failure
 
 ## Current Limitations
 
-- **Static local CSV snapshots:** Reads fixed local `drivers.csv` and `circuits.csv` files from the working directory; no live API syncing or file writing.
-- **Simple comma-delimited parser:** Assumes field values do not contain embedded commas inside quotes.
-- **In-memory sorting:** Sorting drivers (Option 3) or circuits (Option 11) updates only the in-memory vectors for the active session.
-- **Full-name matching for filters:** Team filter (Option 6) and country filter (Option 10) are case-insensitive and trimmed, but require the full team or country name.
-- **No simulation or prediction yet:** Weather, tyre compounds, pit stops, qualifying, race simulation, and ML prediction are not yet implemented.
+- **Not live timing:** Data is refreshed on demand from the Jolpica F1 API (completed sessions and standings), not real-time race telemetry or live timing streams.
+- **Python CLI dependency for updates:** Option 14 requires `python` on `PATH` and network access to `api.jolpi.ca`; when unavailable, Options 1–13 continue working using local CSV data.
+- **Static historical snapshots preserved:** `drivers.csv` (Oct 6, 2026 snapshot) and `circuits.csv` (2026 calendar) remain untouched by API updates.
+- **No simulation or ML yet:** Race simulation, weather, tyre degradation, pit-stop optimization, and outcome prediction are planned for future versions.
 
 ## Future Development Roadmap
 
 - **V0.1 (Completed):** Basic C++ OOP driver management system.
 - **V0.2 (Completed):** CSV-based driver loading, validation, filtering, and championship analysis.
-- **V0.3 (Current):** Tracks & circuits management (`Circuit` class, `circuits.csv`, search, country filter, sorting, extremes, and summary).
-- **V0.4+ (Planned):** Race & strategy simulation (circuit-driver modeling, tyres, pit stops, weather, reliability).
-- **Future Milestones (Planned):** Python historical data pipeline (FastF1, Jolpica API) and machine learning race outcome prediction.
+- **V0.3 (Completed):** Tracks & circuits management (`Circuit` class and `circuits.csv`).
+- **V0.4 (Current):** Automated F1 data integration via Python + Jolpica F1 API (`live_driver_standings.csv`, `live_constructor_standings.csv`, `race_results/`, `standings_metadata.json`).
+- **V0.5+ (Planned):** Race & strategy simulation, telemetry/weather modeling, and machine learning race outcome prediction.

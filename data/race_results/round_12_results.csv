@@ -1,0 +1,23 @@
+position,number,driver_name,team,grid,laps,status,points,time
+1,1,Lando Norris,McLaren,1,72,Finished,25,2:04:44.859
+2,12,Andrea Kimi Antonelli,Mercedes,3,72,Finished,18,+11.536
+3,63,George Russell,Mercedes,2,72,Finished,15,+15.906
+4,44,Lewis Hamilton,Ferrari,5,72,Finished,12,+16.755
+5,16,Charles Leclerc,Ferrari,6,72,Finished,10,+17.258
+6,81,Oscar Piastri,McLaren,4,72,Finished,8,+32.332
+7,30,Liam Lawson,Red Bull,8,72,Finished,6,+1:19.915
+8,27,Nico Hülkenberg,Audi,13,71,Lapped,4,+36.049
+9,14,Fernando Alonso,Aston Martin,18,71,Lapped,2,+48.393
+10,10,Pierre Gasly,Alpine F1 Team,11,71,Lapped,1,+49.640
+11,22,Yuki Tsunoda,RB F1 Team,12,71,Lapped,0,+54.322
+12,41,Arvid Lindblad,RB F1 Team,10,71,Lapped,0,+1:05.680
+13,5,Gabriel Bortoleto,Audi,9,71,Lapped,0,+1:06.235
+14,43,Franco Colapinto,Alpine F1 Team,14,70,Lapped,0,+20.534
+15,11,Sergio Pérez,Cadillac F1 Team,22,70,Lapped,0,+58.582
+16,55,Carlos Sainz,Williams,17,70,Lapped,0,+1:10.271
+17,23,Alexander Albon,Williams,16,66,Retired,0,
+18,77,Valtteri Bottas,Cadillac F1 Team,21,61,Retired,0,
+19,31,Esteban Ocon,Haas F1 Team,15,52,Retired,0,
+20,18,Lance Stroll,Aston Martin,19,45,Retired,0,
+21,87,Oliver Bearman,Haas F1 Team,20,2,Retired,0,
+22,3,Max Verstappen,Red Bull,7,0,Retired,0,
