@@ -4,67 +4,22 @@
 #include <cctype>
 #include <fstream>
 #include <iostream>
-#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <vector>
 
-bool loadDriversFromCsv(std::vector<Driver>& drivers) {
-    std::ifstream inputFile("drivers.csv");
-    if (!inputFile) {
-        std::cerr << "Could not open drivers.csv. Run the program from a folder that contains it.\n";
-        return false;
+std::string trim(const std::string& text) {
+    std::size_t start = 0;
+    while (start < text.size() && std::isspace(static_cast<unsigned char>(text[start]))) {
+        ++start;
     }
 
-    std::string line;
-    std::getline(inputFile, line); // Skip the CSV column-name row.
-
-    while (std::getline(inputFile, line)) {
-        if (line.empty()) {
-            continue;
-        }
-
-        std::stringstream row(line);
-        std::string numberText;
-        std::string name;
-        std::string team;
-        std::string nationality;
-        std::string pointsText;
-        std::string winsText;
-        std::string podiumsText;
-        std::string titlesText;
-
-        if (!std::getline(row, numberText, ',') ||
-            !std::getline(row, name, ',') ||
-            !std::getline(row, team, ',') ||
-            !std::getline(row, nationality, ',') ||
-            !std::getline(row, pointsText, ',') ||
-            !std::getline(row, winsText, ',') ||
-            !std::getline(row, podiumsText, ',') ||
-            !std::getline(row, titlesText)) {
-            std::cerr << "Skipping an incomplete row in drivers.csv.\n";
-            continue;
-        }
-
-        try {
-            drivers.emplace_back(std::stoi(numberText), name, team, nationality,
-                                 std::stoi(pointsText), std::stoi(winsText),
-                                 std::stoi(podiumsText), std::stoi(titlesText));
-        } catch (const std::invalid_argument&) {
-            std::cerr << "Skipping a row with a non-number value in a numeric column.\n";
-        } catch (const std::out_of_range&) {
-            std::cerr << "Skipping a row with a number outside the supported range.\n";
-        }
+    std::size_t end = text.size();
+    while (end > start && std::isspace(static_cast<unsigned char>(text[end - 1]))) {
+        --end;
     }
 
-    std::cout << "Loaded " << drivers.size() << " drivers from drivers.csv.\n";
-    return true;
-}
-
-void showAllDrivers(const std::vector<Driver>& drivers) {
-    for (const Driver& driver : drivers) {
-        driver.display();
-    }
+    return text.substr(start, end - start);
 }
 
 std::string toLowercase(const std::string& text) {
@@ -76,11 +31,186 @@ std::string toLowercase(const std::string& text) {
     return lowercaseText;
 }
 
+std::vector<std::string> splitCsvRow(const std::string& line) {
+    std::vector<std::string> fields;
+    std::size_t start = 0;
+
+    while (true) {
+        std::size_t commaPos = line.find(',', start);
+        if (commaPos == std::string::npos) {
+            fields.push_back(trim(line.substr(start)));
+            break;
+        }
+        fields.push_back(trim(line.substr(start, commaPos - start)));
+        start = commaPos + 1;
+    }
+
+    return fields;
+}
+
+bool parseNonNegativeInt(const std::string& text, int& value) {
+    std::string trimmed = trim(text);
+    if (trimmed.empty()) {
+        return false;
+    }
+
+    for (unsigned char ch : trimmed) {
+        if (!std::isdigit(ch)) {
+            return false;
+        }
+    }
+
+    try {
+        value = std::stoi(trimmed);
+        return true;
+    } catch (const std::out_of_range&) {
+        return false;
+    }
+}
+
+bool isExpectedHeader(const std::vector<std::string>& columns) {
+    static const std::vector<std::string> expectedColumns = {
+        "number", "name", "team", "nationality",
+        "season_points", "season_wins", "season_podiums", "world_championships"
+    };
+
+    if (columns.size() != expectedColumns.size()) {
+        return false;
+    }
+
+    for (std::size_t i = 0; i < expectedColumns.size(); ++i) {
+        if (toLowercase(columns[i]) != expectedColumns[i]) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+bool compareDriversByStandings(const Driver& first, const Driver& second) {
+    if (first.getSeasonPoints() != second.getSeasonPoints()) {
+        return first.getSeasonPoints() > second.getSeasonPoints();
+    }
+    if (first.getSeasonWins() != second.getSeasonWins()) {
+        return first.getSeasonWins() > second.getSeasonWins();
+    }
+    if (first.getSeasonPodiums() != second.getSeasonPodiums()) {
+        return first.getSeasonPodiums() > second.getSeasonPodiums();
+    }
+    return first.getName() < second.getName();
+}
+
+bool loadDriversFromCsv(std::vector<Driver>& drivers, const std::string& filename = "drivers.csv") {
+    drivers.clear();
+
+    std::ifstream inputFile(filename);
+    if (!inputFile) {
+        std::cerr << "Could not open " << filename
+                  << ". Run the program from a folder that contains it.\n";
+        return false;
+    }
+
+    std::string headerLine;
+    if (!std::getline(inputFile, headerLine)) {
+        std::cout << filename << " is empty. Loaded 0 drivers.\n";
+        return true;
+    }
+
+    // Strip UTF-8 BOM if present at the start of the file.
+    if (headerLine.size() >= 3 &&
+        static_cast<unsigned char>(headerLine[0]) == 0xEF &&
+        static_cast<unsigned char>(headerLine[1]) == 0xBB &&
+        static_cast<unsigned char>(headerLine[2]) == 0xBF) {
+        headerLine.erase(0, 3);
+    }
+
+    while (trim(headerLine).empty()) {
+        if (!std::getline(inputFile, headerLine)) {
+            std::cout << filename << " is empty. Loaded 0 drivers.\n";
+            return true;
+        }
+    }
+
+    std::vector<std::string> headerColumns = splitCsvRow(headerLine);
+    if (!isExpectedHeader(headerColumns)) {
+        std::cerr << "Invalid CSV header format in " << filename
+                  << ". Expected: number,name,team,nationality,season_points,season_wins,season_podiums,world_championships\n";
+        return false;
+    }
+
+    std::string line;
+    int lineNumber = 1;
+
+    while (std::getline(inputFile, line)) {
+        ++lineNumber;
+        if (trim(line).empty()) {
+            continue;
+        }
+
+        std::vector<std::string> fields = splitCsvRow(line);
+        if (fields.size() != 8) {
+            std::cerr << "Skipping line " << lineNumber << " in " << filename
+                      << ": expected 8 columns, found " << fields.size() << ".\n";
+            continue;
+        }
+
+        const std::string& name = fields[1];
+        const std::string& team = fields[2];
+        const std::string& nationality = fields[3];
+
+        if (name.empty() || team.empty() || nationality.empty()) {
+            std::cerr << "Skipping line " << lineNumber << " in " << filename
+                      << ": driver name, team, and nationality must not be empty.\n";
+            continue;
+        }
+
+        int number = 0;
+        int seasonPoints = 0;
+        int seasonWins = 0;
+        int seasonPodiums = 0;
+        int worldChampionships = 0;
+
+        if (!parseNonNegativeInt(fields[0], number) ||
+            !parseNonNegativeInt(fields[4], seasonPoints) ||
+            !parseNonNegativeInt(fields[5], seasonWins) ||
+            !parseNonNegativeInt(fields[6], seasonPodiums) ||
+            !parseNonNegativeInt(fields[7], worldChampionships)) {
+            std::cerr << "Skipping line " << lineNumber << " in " << filename
+                      << ": invalid numeric value.\n";
+            continue;
+        }
+
+        drivers.emplace_back(number, name, team, nationality,
+                             seasonPoints, seasonWins, seasonPodiums, worldChampionships);
+    }
+
+    std::cout << "Loaded " << drivers.size() << " drivers from " << filename << ".\n";
+    return true;
+}
+
+void showAllDrivers(const std::vector<Driver>& drivers) {
+    if (drivers.empty()) {
+        std::cout << "No drivers loaded.\n";
+        return;
+    }
+
+    for (const Driver& driver : drivers) {
+        driver.display();
+    }
+}
+
 void searchDriversByName(const std::vector<Driver>& drivers) {
+    if (drivers.empty()) {
+        std::cout << "No drivers loaded to search.\n";
+        return;
+    }
+
     std::string searchText;
     std::cout << "Enter a full or partial driver name: ";
-    std::getline(std::cin, searchText);
-    searchText = toLowercase(searchText);
+    if (!std::getline(std::cin, searchText)) {
+        return;
+    }
+    searchText = toLowercase(trim(searchText));
 
     if (searchText.empty()) {
         std::cout << "Please enter at least one letter.\n";
@@ -101,10 +231,12 @@ void searchDriversByName(const std::vector<Driver>& drivers) {
 }
 
 void sortDriversBySeasonPoints(std::vector<Driver>& drivers) {
-    std::sort(drivers.begin(), drivers.end(),
-              [](const Driver& first, const Driver& second) {
-                  return first.getSeasonPoints() > second.getSeasonPoints();
-              });
+    if (drivers.empty()) {
+        std::cout << "No drivers loaded to sort.\n";
+        return;
+    }
+
+    std::sort(drivers.begin(), drivers.end(), compareDriversByStandings);
     std::cout << "Drivers sorted from most season points to fewest.\n";
     showAllDrivers(drivers);
 }
@@ -116,7 +248,7 @@ const Driver* findPointsLeader(const std::vector<Driver>& drivers) {
 
     const Driver* leader = &drivers[0];
     for (const Driver& driver : drivers) {
-        if (driver.getSeasonPoints() > leader->getSeasonPoints()) {
+        if (compareDriversByStandings(driver, *leader)) {
             leader = &driver;
         }
     }
@@ -135,6 +267,11 @@ void showSeasonPointsLeader(const std::vector<Driver>& drivers) {
 }
 
 void showWorldChampions(const std::vector<Driver>& drivers) {
+    if (drivers.empty()) {
+        std::cout << "No drivers loaded.\n";
+        return;
+    }
+
     int championCount = 0;
     int titleCount = 0;
 
@@ -148,15 +285,31 @@ void showWorldChampions(const std::vector<Driver>& drivers) {
         }
     }
 
+    if (championCount == 0) {
+        std::cout << "No World Champions found in the current dataset.\n";
+    }
+
     std::cout << "Current drivers with at least one title: " << championCount << '\n'
               << "Total World Drivers' Championship titles represented: " << titleCount << '\n';
 }
 
 void showDriversForTeam(const std::vector<Driver>& drivers) {
+    if (drivers.empty()) {
+        std::cout << "No drivers loaded to filter.\n";
+        return;
+    }
+
     std::string teamSearch;
     std::cout << "Enter a team name (for example, Mercedes): ";
-    std::getline(std::cin, teamSearch);
-    teamSearch = toLowercase(teamSearch);
+    if (!std::getline(std::cin, teamSearch)) {
+        return;
+    }
+    teamSearch = toLowercase(trim(teamSearch));
+
+    if (teamSearch.empty()) {
+        std::cout << "Please enter a team name.\n";
+        return;
+    }
 
     bool found = false;
     for (const Driver& driver : drivers) {
@@ -172,6 +325,11 @@ void showDriversForTeam(const std::vector<Driver>& drivers) {
 }
 
 void showCurrentGridSummary(const std::vector<Driver>& drivers) {
+    if (drivers.empty()) {
+        std::cout << "No drivers loaded. Summary is unavailable.\n";
+        return;
+    }
+
     int totalPoints = 0;
     int totalWins = 0;
     int totalPodiums = 0;
@@ -234,6 +392,7 @@ int main() {
         if (!std::getline(std::cin, choice)) {
             break;
         }
+        choice = trim(choice);
 
         if (choice == "1") {
             showAllDrivers(drivers);
