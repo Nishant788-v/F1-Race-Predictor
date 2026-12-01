@@ -1,12 +1,15 @@
 #include <cassert>
 #include <cstdio>
 #include <fstream>
+#include <functional>
 #include <iostream>
 #include <sstream>
 #include <string>
 #include <vector>
 
 #include "../Driver.h"
+
+using UpdateRunner = std::function<int(const std::string& season, const std::string& dataDir)>;
 
 std::string trim(const std::string& text);
 std::string toLowercase(const std::string& text);
@@ -32,7 +35,9 @@ int runApplication(std::istream& in,
                    std::ostream& out,
                    std::ostream& err,
                    const std::string& driversFilename,
-                   const std::string& circuitsFilename);
+                   const std::string& circuitsFilename,
+                   const std::string& dataDir,
+                   const UpdateRunner& updateRunner);
 
 namespace {
 
@@ -198,17 +203,19 @@ void testEmptyDatasetAndInvalidMenuInput() {
     const std::string emptyCsvPath = "test_empty_drivers.csv";
     writeTempFile(emptyCsvPath, "");
 
-    std::istringstream in("1\n2\n3\n4\n5\n6\n7\n0\n15\nabc\n14\n");
+    std::istringstream in("1\n2\n3\n4\n5\n6\n7\n0\n20\nabc\n19\n");
     std::ostringstream out;
     std::ostringstream err;
 
-    int exitCode = runApplication(in, out, err, emptyCsvPath, "circuits.csv");
+    int exitCode = runApplication(
+        in, out, err, emptyCsvPath, "circuits.csv", "nonexistent_data_dir",
+        [](const std::string&, const std::string&) { return 1; });
     assert(exitCode == 0);
     assert(out.str().find("Loaded 0 drivers.") != std::string::npos);
     assert(out.str().find("No drivers loaded.") != std::string::npos);
     assert(out.str().find("There are no drivers to show.") != std::string::npos);
     assert(out.str().find("No drivers loaded. Summary is unavailable.") != std::string::npos);
-    assert(out.str().find("Please enter a number from 1 to 14.") != std::string::npos);
+    assert(out.str().find("Please enter a number from 1 to 19.") != std::string::npos);
     assert(out.str().find("Goodbye!") != std::string::npos);
 
     std::remove(emptyCsvPath.c_str());
