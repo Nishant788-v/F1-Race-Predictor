@@ -1,6 +1,7 @@
 #ifndef DRIVER_H
 #define DRIVER_H
 
+#include <iosfwd>
 #include <string>
 
 class Driver {
@@ -29,6 +30,7 @@ public:
     int getWorldChampionships() const;
 
     void display() const;
+    void display(std::ostream& out) const;
 };
 
 #endif

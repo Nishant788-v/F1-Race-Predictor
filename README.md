@@ -53,6 +53,9 @@ The `season_points`, `season_wins`, and `season_podiums` columns all describe th
 - [2026 race statistics](https://www.lightsoutblog.com/2026-f1-grand-prix-statistics/) and the [official 2026 Bahrain Grand Prix in Malaysia race result](https://www.formula1.com/en/results/2026/races/1308/bahrain/race-result) for season wins and podiums through October 4.
 - [Formula 1 guide to the Drivers' Championship](https://www.formula1.com/en/latest/article/the-beginners-guide-to-the-f1-drivers-championship.53MjXJzTDxQnfxfoCLnxNZ) for career World Drivers' Championship title counts.
 
+### Data Verification Note
+The `drivers.csv` dataset is preserved as a **historical mid-season snapshot dated October 6, 2026** (following Round 16, the 2026 Bahrain Grand Prix held at Sepang, Malaysia on October 4, 2026). All 22 driver names, numbers, teams, and championship points match that Round 16 snapshot (e.g., Kimi Antonelli at 320 pts, George Russell at 236 pts, Lewis Hamilton at 214 pts, Charles Leclerc at 191 pts, Lando Norris and Max Verstappen tied at 188 pts, and 16 total wins / 48 total podiums across 16 rounds). Individual career title counts and full win/podium tallies for lower-scoring drivers are retained from the original snapshot; the full 2026 season concluded later in December 2026.
+
 ## Project Directory Structure
 
 ```text
@@ -60,8 +63,10 @@ F1-Race-Predictor/
 ├── Driver.h          # Driver class declaration
 ├── Driver.cpp        # Driver class implementation
 ├── main.cpp          # CSV loader, analysis functions, and menu UI
-├── drivers.csv       # 2026 F1 active-grid driver dataset
-├── CMakeLists.txt    # CMake build configuration (C++17)
+├── drivers.csv       # 2026 F1 active-grid driver dataset (Oct 6, 2026 snapshot)
+├── tests/
+│   └── test_v02.cpp  # Automated V0.2 unit and integration tests
+├── CMakeLists.txt    # CMake & CTest build configuration (C++17)
 ├── .gitignore        # Ignores compiled executables and build/
 └── README.md         # Project documentation
 ```
@@ -117,6 +122,21 @@ cd build
 ./F1RacePredictor
 ```
 (On Windows, run `.\F1RacePredictor.exe` or `.\Debug\F1RacePredictor.exe` depending on your generator.)
+
+## Testing Instructions
+
+### Automated Tests with `g++`
+```sh
+g++ -std=c++17 -Wall -Wextra -Wpedantic -DF1_NO_MAIN tests/test_v02.cpp main.cpp Driver.cpp -o test_v02
+./test_v02
+```
+
+### Automated Tests with `CMake` / `CTest`
+```sh
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
 
 ## Example Application Usage
 

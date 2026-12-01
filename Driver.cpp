@@ -42,12 +42,16 @@ int Driver::getWorldChampionships() const {
 }
 
 void Driver::display() const {
-    std::cout << "#" << number
-              << " | " << name
-              << " | " << team
-              << " | " << nationality
-              << " | Season points: " << seasonPoints
-              << " | Wins: " << seasonWins
-              << " | Podiums: " << seasonPodiums
-              << " | World titles: " << worldChampionships << '\n';
+    display(std::cout);
+}
+
+void Driver::display(std::ostream& out) const {
+    out << "#" << number
+        << " | " << name
+        << " | " << team
+        << " | " << nationality
+        << " | Season points: " << seasonPoints
+        << " | Wins: " << seasonWins
+        << " | Podiums: " << seasonPodiums
+        << " | World titles: " << worldChampionships << '\n';
 }

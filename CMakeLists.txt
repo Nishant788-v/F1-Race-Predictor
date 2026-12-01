@@ -8,3 +8,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(F1RacePredictor main.cpp Driver.cpp)
 
 configure_file(drivers.csv drivers.csv COPYONLY)
+
+enable_testing()
+
+add_executable(F1V02Tests tests/test_v02.cpp main.cpp Driver.cpp)
+target_compile_definitions(F1V02Tests PRIVATE F1_NO_MAIN)
+add_test(NAME V02Tests COMMAND F1V02Tests WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
