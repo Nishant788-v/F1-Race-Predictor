@@ -31,6 +31,15 @@ from update_standings import (
 )
 
 
+def snapshot_files(root: Path) -> dict[str, bytes]:
+    """Return every published artifact so a failed update can be compared byte-for-byte."""
+    return {
+        path.relative_to(root).as_posix(): path.read_bytes()
+        for path in root.rglob("*")
+        if path.is_file()
+    }
+
+
 def make_sample_driver_payload(season: str = "2026", round_num: str = "16") -> dict:
     return {
         "MRData": {
@@ -206,6 +215,22 @@ class TestStandingsIntegration(unittest.TestCase):
         self.assertEqual(constructors[0]["team"], "Mercedes")
         self.assertEqual(constructors[0]["points"], "556")
 
+    def test_standings_round_mismatch_rejected_before_writing(self) -> None:
+        responses = {
+            "https://api.jolpi.ca/ergast/f1/2026/driverStandings.json": make_sample_driver_payload(),
+            "https://api.jolpi.ca/ergast/f1/2026/constructorStandings.json": make_sample_constructor_payload(
+                round_num="15"
+            ),
+        }
+
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            output_dir = Path(tmp_dir)
+            with self.assertRaises(ApiFetchError):
+                update_all_standings(
+                    "2026", output_dir, fetcher=lambda url: responses[url], include_race_results=False
+                )
+            self.assertEqual(snapshot_files(output_dir), {})
+
     def test_empty_standings_raise_validation_error(self) -> None:
         empty_lists = {"MRData": {"StandingsTable": {"StandingsLists": []}}}
         with self.assertRaises(ApiFetchError):
@@ -276,6 +301,11 @@ class TestStandingsIntegration(unittest.TestCase):
             with self.assertRaises(ApiFetchError):
                 parse_driver_standings(payload)
 
+        nan_points = make_sample_driver_payload()
+        nan_points["MRData"]["StandingsTable"]["StandingsLists"][0]["DriverStandings"][0]["points"] = "NaN"
+        with self.assertRaises(ApiFetchError):
+            parse_driver_standings(nan_points)
+
     def test_network_failures_and_invalid_json(self) -> None:
         with patch("urllib.request.urlopen", side_effect=urllib.error.URLError("DNS failure")):
             with self.assertRaises(ApiFetchError):
@@ -309,7 +339,7 @@ class TestStandingsIntegration(unittest.TestCase):
             with self.assertRaises(ApiFetchError):
                 fetch_json_url("https://api.jolpi.ca/ergast/f1/current/driverStandings.json")
 
-    def test_csv_generation_and_existing_data_preserved_on_failure(self) -> None:
+    def test_csv_generation_and_all_existing_data_preserved_after_late_api_failure(self) -> None:
         responses = {
             "https://api.jolpi.ca/ergast/f1/2026/driverStandings.json": make_sample_driver_payload(),
             "https://api.jolpi.ca/ergast/f1/2026/constructorStandings.json": make_sample_constructor_payload(),
@@ -347,18 +377,26 @@ class TestStandingsIntegration(unittest.TestCase):
             self.assertEqual(len(rows), 3)
             self.assertEqual(rows[1][3], "Andrea Kimi Antonelli")
 
-            saved_before = driver_csv.read_text(encoding="utf-8")
+            saved_before = snapshot_files(out_dir)
             saved_meta = json.loads(meta_json.read_text(encoding="utf-8"))
             self.assertEqual(saved_meta["api_source"], "https://api.jolpi.ca/ergast/f1/")
 
-            # Simulate subsequent API failure: existing files must NOT be overwritten.
-            def failing_fetcher(url: str) -> dict:
-                raise ApiFetchError("Simulated outage")
+            # Simulate a failure after driver standings, constructor standings, and the
+            # calendar have been downloaded. No published file may change.
+            def late_failing_fetcher(url: str) -> dict:
+                if url.endswith("/driverStandings.json"):
+                    return responses[url]
+                if url.endswith("/constructorStandings.json"):
+                    return responses[url]
+                if url.endswith("/2026.json"):
+                    return responses[url]
+                self.assertEqual(snapshot_files(out_dir), saved_before)
+                raise ApiFetchError("Simulated results API outage")
 
             with self.assertRaises(ApiFetchError):
-                update_all_standings("2026", out_dir, fetcher=failing_fetcher)
+                update_all_standings("2026", out_dir, fetcher=late_failing_fetcher)
 
-            self.assertEqual(driver_csv.read_text(encoding="utf-8"), saved_before)
+            self.assertEqual(snapshot_files(out_dir), saved_before)
 
     def test_calendar_and_empty_race_results(self) -> None:
         calendar = parse_race_calendar(make_sample_calendar_payload())

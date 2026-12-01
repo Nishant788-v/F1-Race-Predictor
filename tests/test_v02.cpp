@@ -77,7 +77,8 @@ void testInvalidCsvRecords() {
         "3,Max Verstappen,Red Bull Racing,Dutch,188.5,1,8,4\n"
         "6,Isack Hadjar,Red Bull Racing,French,-96,0,2,0\n"
         "30,Liam Lawson,Racing Bulls,New Zealander,999999999999999,0,0,0\n"
-        "  14 , Fernando Alonso , Aston Martin , Spanish , 7 , 0 , 0 , 2 \n");
+        "  14 , Fernando Alonso , Aston Martin , Spanish , 7 , 0 , 0 , 2 \n"
+        "4,\"Unterminated Driver,McLaren,British,10,0,0,0\n");
 
     std::vector<Driver> drivers;
     std::ostringstream out;
@@ -89,6 +90,7 @@ void testInvalidCsvRecords() {
     assert(err.str().find("Skipping line 3") != std::string::npos);
     assert(err.str().find("Skipping line 10") != std::string::npos);
     assert(err.str().find("Skipping line 11") == std::string::npos);
+    assert(err.str().find("Skipping line 12") != std::string::npos);
 
     std::remove(tempPath.c_str());
 }
