@@ -14,7 +14,7 @@ The application combines a modular C++17 terminal interface with a standard-libr
 
 - **Driver Module (`Driver.h`, `Driver.cpp`)**: Encapsulates driver identity and season/career statistics for the local snapshot (`drivers.csv`).
 - **Circuit Module (`Circuit.h`, `Circuit.cpp`)**: Encapsulates circuit characteristics for the local snapshot (`circuits.csv`).
-- **Python Data Integration (`scripts/update_standings.py`, `scripts/fetch_race_results.py`)**: Fetches, validates, and atomically stores live driver standings, constructor standings, race calendars, completed race results, and update metadata from the Jolpica F1 API (`https://api.jolpi.ca/ergast/f1/`).
+- **Python Data Integration (`scripts/update_standings.py`, `scripts/fetch_race_results.py`)**: Fetches and validates Jolpica F1 API data, stages a complete update, revalidates its generated artifacts, then publishes live driver standings, constructor standings, race calendars, completed race results, and update metadata.
 - **C++ Coordinator (`main.cpp`)**: Coordinates local CSV driver/circuit analysis (Options 1–13), triggers Python data updates for a user-selected season (Option 14), reads generated live standings/race files (Options 15–18), and continues working offline with local CSV data if the API is unavailable.
 - **Automated Tests**:
   - Python tests (`scripts/test_update_standings.py`) using `unittest`.
@@ -61,7 +61,7 @@ The application combines a modular C++17 terminal interface with a standard-libr
 13. **Circuit summary** (total circuits, countries, average track length, extremes)
 
 ### Automated Live Data & Standings — Jolpica API (V0.4)
-14. **Update championship data** — Prompts for a target season (`current` or 4-digit year), validates input, invokes `scripts/update_standings.py`, validates API payloads before writing, and reloads the generated files. On network/API failure, preserves existing data and keeps local CSV features operational.
+14. **Update championship data** — Prompts for a target season (`current` or 4-digit year), validates input, invokes `scripts/update_standings.py`, stages and validates every generated artifact before publishing, and reloads the generated files. On network/API failure, the existing generated data remains unchanged and local CSV features continue to work.
 15. **Show current driver standings** — Displays `data/live_driver_standings.csv`.
 16. **Show constructor standings** — Displays `data/live_constructor_standings.csv`.
 17. **Show completed race results** — Displays round-by-round winners and race summaries from `data/race_results/completed_races.csv`.
@@ -172,6 +172,10 @@ cmake -S . -B build
 cmake --build build
 ctest --test-dir build --output-on-failure
 ```
+
+### Continuous Integration
+
+GitHub Actions runs the Python test suite, CMake configure/build, and CTest on every push and pull request. The workflow is defined in `.github/workflows/ci.yml`.
 
 ## Current Limitations
 

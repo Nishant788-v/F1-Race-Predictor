@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import re
 import socket
 import sys
@@ -93,8 +94,8 @@ def _parse_non_negative_float(value: Any, field_name: str) -> float:
         parsed = float(text)
     except ValueError as exc:
         raise ApiFetchError(f"Invalid numeric value for '{field_name}': {value!r}") from exc
-    if parsed < 0.0:
-        raise ApiFetchError(f"Negative numeric value for '{field_name}': {value!r}")
+    if not math.isfinite(parsed) or parsed < 0.0:
+        raise ApiFetchError(f"Invalid non-negative numeric value for '{field_name}': {value!r}")
     return parsed
 
 
@@ -305,6 +306,10 @@ def fetch_season_calendar_and_results(
 
         page_count = 0
         for race in page_races:
+            if race["season"] != resolved_season:
+                raise ApiFetchError(
+                    "Race results season does not match the validated calendar season."
+                )
             key = (race["season"], race["round"])
             if key not in merged_races:
                 merged_races[key] = race
@@ -430,7 +435,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         summary = fetch_season_calendar_and_results(args.season, Path(args.output_dir))
-    except (ValueError, ApiFetchError) as exc:
+    except (OSError, ValueError, ApiFetchError) as exc:
         print(f"Error fetching race calendar/results: {exc}", file=sys.stderr)
         return 1
 

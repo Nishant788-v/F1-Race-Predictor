@@ -95,7 +95,8 @@ void testInvalidCircuitRecordsAndMissingFile() {
         "6,Negative Length,Monza,Italy,-5.793,53,306.720,1950\n"
         "7,Zero Laps,Monza,Italy,5.793,0,306.720,1950\n"
         "8,Overflow Id,Monza,Italy,5.793,53,306.720,999999999999999\n"
-        " 9 , Red Bull Ring , Spielberg , Austria , 4.318 , 71 , 306.452 , 1970 \n");
+        " 9 , Red Bull Ring , Spielberg , Austria , 4.318 , 71 , 306.452 , 1970 \n"
+        "10,\"Unterminated Circuit,Monza,Italy,5.793,53,306.720,1950\n");
 
     out.str("");
     err.str("");
@@ -106,6 +107,7 @@ void testInvalidCircuitRecordsAndMissingFile() {
     assert(err.str().find("Skipping line 3") != std::string::npos);
     assert(err.str().find("Skipping line 9") != std::string::npos);
     assert(err.str().find("Skipping line 10") == std::string::npos);
+    assert(err.str().find("Skipping line 11") != std::string::npos);
 
     std::remove(invalidRowsPath.c_str());
 }

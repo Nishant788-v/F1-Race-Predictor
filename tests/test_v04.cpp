@@ -119,7 +119,9 @@ void testLiveStandingsAndInvalidRecords() {
         "2,3,VER,Max Verstappen,Red Bull,Dutch,18.5,1,2021,12\n"
         "bad,10,GAS,Pierre Gasly,Alpine,French,52,0,2026,22\n"
         "3,10,GAS,,Alpine,French,52,0,2026,22\n"
-        "4,10,GAS,Pierre Gasly,Alpine\n");
+        "4,10,GAS,Pierre Gasly,Alpine\n"
+        "5,10,GAS,\"Pierre Gasly,Alpine,French,52,0,2026,22\n"
+        "6,10,GAS,Pierre Gasly,Alpine,French,52,0,2026,not_a_round\n");
 
     std::vector<LiveDriverStanding> drivers;
     std::ostringstream out;
@@ -131,6 +133,8 @@ void testLiveStandingsAndInvalidRecords() {
     assert(err.str().find("Skipping line 4") != std::string::npos);
     assert(err.str().find("Skipping line 5") != std::string::npos);
     assert(err.str().find("Skipping line 6") != std::string::npos);
+    assert(err.str().find("Skipping line 7") != std::string::npos);
+    assert(err.str().find("Skipping line 8") != std::string::npos);
     std::remove(driverCsv.c_str());
 
     const std::string constructorCsv = "test_v04_constructors.csv";
@@ -138,7 +142,8 @@ void testLiveStandingsAndInvalidRecords() {
         constructorCsv,
         "position,constructor_id,team,nationality,points,wins,season,round\n"
         "1,mercedes,Mercedes,German,709,13,2026,22\n"
-        "2,red_bull,Red Bull,Austrian,-5,4,2026,22\n");
+        "2,red_bull,Red Bull,Austrian,-5,4,2026,22\n"
+        "3,ferrari,Ferrari,Italian,1,0,2026,not_a_round\n");
 
     std::vector<LiveConstructorStanding> constructors;
     out.str("");
@@ -146,6 +151,7 @@ void testLiveStandingsAndInvalidRecords() {
     assert(loadLiveConstructorStandingsFromCsv(constructors, constructorCsv, out, err, false));
     assert(constructors.size() == 1);
     assert(constructors[0].team == "Mercedes");
+    assert(err.str().find("Skipping line 4") != std::string::npos);
     std::remove(constructorCsv.c_str());
 
     const std::string metaJson = "test_v04_metadata.json";

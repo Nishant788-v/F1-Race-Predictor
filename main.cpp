@@ -155,10 +155,11 @@ std::string toLowercase(const std::string& text) {
     return lowercaseText;
 }
 
-std::vector<std::string> splitCsvRow(const std::string& line) {
-    std::vector<std::string> fields;
+bool trySplitCsvRow(const std::string& line, std::vector<std::string>& fields) {
+    fields.clear();
     std::string current;
     bool inQuotes = false;
+    bool quotedFieldClosed = false;
 
     for (std::size_t i = 0; i < line.size(); ++i) {
         char ch = line[i];
@@ -169,14 +170,25 @@ std::vector<std::string> splitCsvRow(const std::string& line) {
                     ++i;
                 } else {
                     inQuotes = false;
+                    quotedFieldClosed = true;
                 }
             } else {
                 current.push_back(ch);
+            }
+        } else if (quotedFieldClosed) {
+            if (ch == ',') {
+                fields.push_back(trim(current));
+                current.clear();
+                quotedFieldClosed = false;
+            } else if (!std::isspace(static_cast<unsigned char>(ch))) {
+                return false;
             }
         } else {
             if (ch == '"' && trim(current).empty()) {
                 current.clear();
                 inQuotes = true;
+            } else if (ch == '"') {
+                return false;
             } else if (ch == ',') {
                 fields.push_back(trim(current));
                 current.clear();
@@ -186,7 +198,19 @@ std::vector<std::string> splitCsvRow(const std::string& line) {
         }
     }
 
+    if (inQuotes) {
+        fields.clear();
+        return false;
+    }
     fields.push_back(trim(current));
+    return true;
+}
+
+std::vector<std::string> splitCsvRow(const std::string& line) {
+    std::vector<std::string> fields;
+    if (!trySplitCsvRow(line, fields)) {
+        fields.clear();
+    }
     return fields;
 }
 
@@ -540,11 +564,13 @@ bool loadLiveDriverStandingsFromCsv(std::vector<LiveDriverStanding>& standings,
         int number = 0;
         double points = 0.0;
         int wins = 0;
+        int roundNum = 0;
 
         if (!parsePositiveInt(fields[0], position) ||
             !parseNonNegativeInt(fields[1], number) ||
             !parseNonNegativeDouble(fields[6], points) ||
-            !parseNonNegativeInt(fields[7], wins)) {
+            !parseNonNegativeInt(fields[7], wins) ||
+            !parseNonNegativeInt(fields[9], roundNum)) {
             err << "Skipping line " << lineNumber << " in " << filename
                 << ": invalid numeric value.\n";
             continue;
@@ -615,10 +641,12 @@ bool loadLiveConstructorStandingsFromCsv(std::vector<LiveConstructorStanding>& s
         int position = 0;
         double points = 0.0;
         int wins = 0;
+        int roundNum = 0;
 
         if (!parsePositiveInt(fields[0], position) ||
             !parseNonNegativeDouble(fields[4], points) ||
-            !parseNonNegativeInt(fields[5], wins)) {
+            !parseNonNegativeInt(fields[5], wins) ||
+            !parseNonNegativeInt(fields[7], roundNum)) {
             err << "Skipping line " << lineNumber << " in " << filename
                 << ": invalid numeric value.\n";
             continue;
