@@ -1,0 +1,24 @@
+circuit_id,circuit_name,location,country,track_length_km,number_of_laps,race_distance_km,first_grand_prix
+1,Albert Park Grand Prix Circuit,Melbourne,Australia,5.278,58,306.124,1996
+2,Shanghai International Circuit,Shanghai,China,5.451,56,305.066,2004
+3,Suzuka Circuit,Suzuka,Japan,5.807,53,307.471,1987
+4,Miami International Autodrome,Miami,United States,5.412,57,308.326,2022
+5,Circuit Gilles-Villeneuve,Montreal,Canada,4.361,70,305.270,1978
+6,Circuit de Monaco,Monte Carlo,Monaco,3.337,78,260.286,1950
+7,Circuit de Barcelona-Catalunya,Barcelona,Spain,4.657,66,307.236,1991
+8,Red Bull Ring,Spielberg,Austria,4.318,71,306.452,1970
+9,Silverstone Circuit,Silverstone,United Kingdom,5.891,52,306.198,1950
+10,Circuit de Spa-Francorchamps,Spa-Francorchamps,Belgium,7.004,44,308.052,1950
+11,Hungaroring,Budapest,Hungary,4.381,70,306.630,1986
+12,Circuit Zandvoort,Zandvoort,Netherlands,4.259,72,306.587,1952
+13,Autodromo Nazionale Monza,Monza,Italy,5.793,53,306.720,1950
+14,Madring,Madrid,Spain,5.414,57,308.399,2026
+15,Baku City Circuit,Baku,Azerbaijan,6.003,51,306.049,2016
+16,Sepang International Circuit,Kuala Lumpur,Malaysia,5.543,56,310.398,1999
+17,Marina Bay Street Circuit,Singapore,Singapore,4.927,62,305.337,2008
+18,Circuit of The Americas,Austin,United States,5.513,56,308.432,2012
+19,Autodromo Hermanos Rodriguez,Mexico City,Mexico,4.304,71,305.354,1963
+20,Autodromo Jose Carlos Pace,Sao Paulo,Brazil,4.309,71,305.879,1973
+21,Las Vegas Strip Circuit,Las Vegas,United States,6.201,50,309.958,2023
+22,Lusail International Circuit,Lusail,Qatar,5.419,57,308.611,2021
+23,Yas Marina Circuit,Yas Island,United Arab Emirates,5.281,58,306.183,2009

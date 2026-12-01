@@ -31,7 +31,8 @@ void showCurrentGridSummary(const std::vector<Driver>& drivers, std::ostream& ou
 int runApplication(std::istream& in,
                    std::ostream& out,
                    std::ostream& err,
-                   const std::string& driversFilename);
+                   const std::string& driversFilename,
+                   const std::string& circuitsFilename);
 
 namespace {
 
@@ -197,17 +198,17 @@ void testEmptyDatasetAndInvalidMenuInput() {
     const std::string emptyCsvPath = "test_empty_drivers.csv";
     writeTempFile(emptyCsvPath, "");
 
-    std::istringstream in("1\n2\n3\n4\n5\n6\n7\n0\n9\nabc\n8\n");
+    std::istringstream in("1\n2\n3\n4\n5\n6\n7\n0\n15\nabc\n14\n");
     std::ostringstream out;
     std::ostringstream err;
 
-    int exitCode = runApplication(in, out, err, emptyCsvPath);
+    int exitCode = runApplication(in, out, err, emptyCsvPath, "circuits.csv");
     assert(exitCode == 0);
     assert(out.str().find("Loaded 0 drivers.") != std::string::npos);
     assert(out.str().find("No drivers loaded.") != std::string::npos);
     assert(out.str().find("There are no drivers to show.") != std::string::npos);
     assert(out.str().find("No drivers loaded. Summary is unavailable.") != std::string::npos);
-    assert(out.str().find("Please enter a number from 1 to 8.") != std::string::npos);
+    assert(out.str().find("Please enter a number from 1 to 14.") != std::string::npos);
     assert(out.str().find("Goodbye!") != std::string::npos);
 
     std::remove(emptyCsvPath.c_str());
