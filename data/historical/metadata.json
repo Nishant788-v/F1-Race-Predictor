@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "api_source": "https://api.jolpi.ca/ergast/f1/",
+  "requested_seasons": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "generated_at_utc": "2026-12-27T17:36:26Z",
+  "encoding": "utf-8",
+  "season_statistics": {
+    "2022": {
+      "calendar_races": 22,
+      "completed_races": 22,
+      "driver_results": 440,
+      "unique_drivers": 22,
+      "unique_constructors": 10
+    },
+    "2023": {
+      "calendar_races": 22,
+      "completed_races": 22,
+      "driver_results": 440,
+      "unique_drivers": 22,
+      "unique_constructors": 10
+    },
+    "2024": {
+      "calendar_races": 24,
+      "completed_races": 24,
+      "driver_results": 479,
+      "unique_drivers": 24,
+      "unique_constructors": 10
+    },
+    "2025": {
+      "calendar_races": 24,
+      "completed_races": 24,
+      "driver_results": 479,
+      "unique_drivers": 21,
+      "unique_constructors": 10
+    },
+    "2026": {
+      "calendar_races": 23,
+      "completed_races": 23,
+      "driver_results": 506,
+      "unique_drivers": 25,
+      "unique_constructors": 11
+    }
+  },
+  "total_completed_races": 115,
+  "total_driver_results": 2344,
+  "total_unique_drivers": 34,
+  "total_unique_constructors": 14
+}

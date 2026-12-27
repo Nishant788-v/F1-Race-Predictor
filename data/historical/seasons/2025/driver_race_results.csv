@@ -1,0 +1,480 @@
+season,round,race_date,race_name,circuit_id,driver_id,driver_name,constructor_id,constructor_name,car_number,grid,finish_position,position_text,laps,status,points,finish_time
+2025,1,2025-03-16,Australian Grand Prix,albert_park,albon,Alexander Albon,williams,Williams,23,6,5,5,57,Finished,10,+12.773
+2025,1,2025-03-16,Australian Grand Prix,albert_park,alonso,Fernando Alonso,aston_martin,Aston Martin,14,12,17,R,32,Retired,0,
+2025,1,2025-03-16,Australian Grand Prix,albert_park,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,16,4,4,57,Finished,12,+10.135
+2025,1,2025-03-16,Australian Grand Prix,albert_park,bearman,Oliver Bearman,haas,Haas F1 Team,87,20,14,14,57,Finished,0,+40.351
+2025,1,2025-03-16,Australian Grand Prix,albert_park,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,15,16,R,45,Retired,0,
+2025,1,2025-03-16,Australian Grand Prix,albert_park,doohan,Jack Doohan,alpine,Alpine F1 Team,7,14,19,R,0,Retired,0,
+2025,1,2025-03-16,Australian Grand Prix,albert_park,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,9,11,11,57,Finished,0,+26.502
+2025,1,2025-03-16,Australian Grand Prix,albert_park,hadjar,Isack Hadjar,rb,RB F1 Team,6,11,20,R,0,Retired,0,
+2025,1,2025-03-16,Australian Grand Prix,albert_park,hamilton,Lewis Hamilton,ferrari,Ferrari,44,8,10,10,57,Finished,1,+22.473
+2025,1,2025-03-16,Australian Grand Prix,albert_park,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,17,7,7,57,Finished,6,+18.423
+2025,1,2025-03-16,Australian Grand Prix,albert_park,lawson,Liam Lawson,red_bull,Red Bull,30,19,15,R,46,Retired,0,
+2025,1,2025-03-16,Australian Grand Prix,albert_park,leclerc,Charles Leclerc,ferrari,Ferrari,16,7,8,8,57,Finished,4,+19.826
+2025,1,2025-03-16,Australian Grand Prix,albert_park,max_verstappen,Max Verstappen,red_bull,Red Bull,1,3,2,2,57,Finished,18,+0.895
+2025,1,2025-03-16,Australian Grand Prix,albert_park,norris,Lando Norris,mclaren,McLaren,4,1,1,1,57,Finished,25,1:42:06.304
+2025,1,2025-03-16,Australian Grand Prix,albert_park,ocon,Esteban Ocon,haas,Haas F1 Team,31,18,13,13,57,Finished,0,+33.161
+2025,1,2025-03-16,Australian Grand Prix,albert_park,piastri,Oscar Piastri,mclaren,McLaren,81,2,9,9,57,Finished,2,+20.448
+2025,1,2025-03-16,Australian Grand Prix,albert_park,russell,George Russell,mercedes,Mercedes,63,4,3,3,57,Finished,15,+8.481
+2025,1,2025-03-16,Australian Grand Prix,albert_park,sainz,Carlos Sainz,williams,Williams,55,10,18,R,0,Retired,0,
+2025,1,2025-03-16,Australian Grand Prix,albert_park,stroll,Lance Stroll,aston_martin,Aston Martin,18,13,6,6,57,Finished,8,+17.413
+2025,1,2025-03-16,Australian Grand Prix,albert_park,tsunoda,Yuki Tsunoda,rb,RB F1 Team,22,5,12,12,57,Finished,0,+29.884
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,albon,Alexander Albon,williams,Williams,23,10,7,7,56,Finished,6,+56.321
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,alonso,Fernando Alonso,aston_martin,Aston Martin,14,13,17,R,4,Retired,0,
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,8,6,6,56,Finished,8,+53.748
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,bearman,Oliver Bearman,haas,Haas F1 Team,87,17,8,8,56,Finished,4,+1:01.303
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,19,14,14,55,Lapped,0,+10.756
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,doohan,Jack Doohan,alpine,Alpine F1 Team,7,18,13,13,56,Finished,0,+1:28.401
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,16,20,D,0,Disqualified,0,
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,hadjar,Isack Hadjar,rb,RB F1 Team,6,7,11,11,56,Finished,0,+1:18.875
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,hamilton,Lewis Hamilton,ferrari,Ferrari,44,5,19,D,0,Disqualified,0,
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,12,15,15,55,Lapped,0,+20.226
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,lawson,Liam Lawson,red_bull,Red Bull,30,20,12,12,56,Finished,0,+1:21.147
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,leclerc,Charles Leclerc,ferrari,Ferrari,16,6,18,D,0,Disqualified,0,
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,max_verstappen,Max Verstappen,red_bull,Red Bull,1,4,4,4,56,Finished,12,+16.656
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,norris,Lando Norris,mclaren,McLaren,4,3,2,2,56,Finished,18,+9.748
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,ocon,Esteban Ocon,haas,Haas F1 Team,31,11,5,5,56,Finished,10,+49.969
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,piastri,Oscar Piastri,mclaren,McLaren,81,1,1,1,56,Finished,25,1:30:55.026
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,russell,George Russell,mercedes,Mercedes,63,2,3,3,56,Finished,15,+11.097
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,sainz,Carlos Sainz,williams,Williams,55,15,10,10,56,Finished,1,+1:16.387
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,stroll,Lance Stroll,aston_martin,Aston Martin,18,14,9,9,56,Finished,2,+1:10.204
+2025,2,2025-03-23,Chinese Grand Prix,shanghai,tsunoda,Yuki Tsunoda,rb,RB F1 Team,22,9,16,16,55,Lapped,0,+23.511
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,albon,Alexander Albon,williams,Williams,23,9,9,9,53,Finished,2,+40.367
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,alonso,Fernando Alonso,aston_martin,Aston Martin,14,12,11,11,53,Finished,0,+57.333
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,6,6,6,53,Finished,8,+18.671
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,bearman,Oliver Bearman,haas,Haas F1 Team,87,10,10,10,53,Finished,1,+54.529
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,17,19,19,53,Finished,0,+1:23.897
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,doohan,Jack Doohan,alpine,Alpine F1 Team,7,19,15,15,53,Finished,0,+1:21.314
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,11,13,13,53,Finished,0,+1:02.122
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,hadjar,Isack Hadjar,rb,RB F1 Team,6,7,8,8,53,Finished,4,+37.134
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,hamilton,Lewis Hamilton,ferrari,Ferrari,44,8,7,7,53,Finished,6,+29.182
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,16,16,16,53,Finished,0,+1:21.957
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,lawson,Liam Lawson,rb,RB F1 Team,30,13,17,17,53,Finished,0,+1:22.734
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,leclerc,Charles Leclerc,ferrari,Ferrari,16,4,4,4,53,Finished,12,+16.097
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,1,1,53,Finished,25,1:22:06.983
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,norris,Lando Norris,mclaren,McLaren,4,2,2,2,53,Finished,18,+1.423
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,ocon,Esteban Ocon,haas,Haas F1 Team,31,18,18,18,53,Finished,0,+1:23.438
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,piastri,Oscar Piastri,mclaren,McLaren,81,3,3,3,53,Finished,15,+2.129
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,russell,George Russell,mercedes,Mercedes,63,5,5,5,53,Finished,10,+17.362
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,sainz,Carlos Sainz,williams,Williams,55,15,14,14,53,Finished,0,+1:14.129
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,stroll,Lance Stroll,aston_martin,Aston Martin,18,20,20,20,52,Lapped,0,+12.929
+2025,3,2025-04-06,Japanese Grand Prix,suzuka,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,14,12,12,53,Finished,0,+58.401
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,albon,Alexander Albon,williams,Williams,23,15,12,12,57,Finished,0,+48.839
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,alonso,Fernando Alonso,aston_martin,Aston Martin,14,13,15,15,57,Finished,0,+1:00.340
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,5,11,11,57,Finished,0,+48.016
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,bearman,Oliver Bearman,haas,Haas F1 Team,87,20,10,10,57,Finished,1,+47.594
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,18,18,18,57,Finished,0,+1:06.872
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,doohan,Jack Doohan,alpine,Alpine F1 Team,7,11,14,14,57,Finished,0,+57.806
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,4,7,7,57,Finished,6,+36.002
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,hadjar,Isack Hadjar,rb,RB F1 Team,6,12,13,13,57,Finished,0,+56.314
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,hamilton,Lewis Hamilton,ferrari,Ferrari,44,9,5,5,57,Finished,10,+27.993
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,16,20,D,0,Disqualified,0,
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,lawson,Liam Lawson,rb,RB F1 Team,30,17,16,16,57,Finished,0,+1:04.435
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,leclerc,Charles Leclerc,ferrari,Ferrari,16,2,4,4,57,Finished,12,+19.679
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,max_verstappen,Max Verstappen,red_bull,Red Bull,1,7,6,6,57,Finished,8,+34.395
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,norris,Lando Norris,mclaren,McLaren,4,6,3,3,57,Finished,15,+16.273
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,ocon,Esteban Ocon,haas,Haas F1 Team,31,14,8,8,57,Finished,4,+44.244
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,piastri,Oscar Piastri,mclaren,McLaren,81,1,1,1,57,Finished,25,1:35:39.435
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,russell,George Russell,mercedes,Mercedes,63,3,2,2,57,Finished,18,+15.499
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,sainz,Carlos Sainz,williams,Williams,55,8,19,R,45,Retired,0,
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,stroll,Lance Stroll,aston_martin,Aston Martin,18,19,17,17,57,Finished,0,+1:05.489
+2025,4,2025-04-13,Bahrain Grand Prix,bahrain,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,10,9,9,57,Finished,2,+45.061
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,albon,Alexander Albon,williams,Williams,23,11,9,9,50,Finished,2,+1:06.515
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,alonso,Fernando Alonso,aston_martin,Aston Martin,14,13,11,11,50,Finished,0,+1:15.917
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,5,6,6,50,Finished,8,+34.688
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,bearman,Oliver Bearman,haas,Haas F1 Team,87,15,13,13,50,Finished,0,+1:19.194
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,20,18,18,49,Lapped,0,+19.306
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,doohan,Jack Doohan,alpine,Alpine F1 Team,7,17,17,17,49,Lapped,0,+19.264
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,9,20,R,0,Retired,0,
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,hadjar,Isack Hadjar,rb,RB F1 Team,6,14,10,10,50,Finished,1,+1:07.091
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,hamilton,Lewis Hamilton,ferrari,Ferrari,44,7,7,7,50,Finished,6,+39.073
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,18,15,15,49,Lapped,0,+4.609
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,lawson,Liam Lawson,rb,RB F1 Team,30,12,12,12,50,Finished,0,+1:18.451
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,leclerc,Charles Leclerc,ferrari,Ferrari,16,4,3,3,50,Finished,15,+8.104
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,2,2,50,Finished,18,+2.843
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,norris,Lando Norris,mclaren,McLaren,4,10,4,4,50,Finished,12,+9.196
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,ocon,Esteban Ocon,haas,Haas F1 Team,31,19,14,14,50,Finished,0,+1:39.723
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,piastri,Oscar Piastri,mclaren,McLaren,81,2,1,1,50,Finished,25,1:21:06.758
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,russell,George Russell,mercedes,Mercedes,63,3,5,5,50,Finished,10,+27.236
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,sainz,Carlos Sainz,williams,Williams,55,6,8,8,50,Finished,4,+1:04.630
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,stroll,Lance Stroll,aston_martin,Aston Martin,18,16,16,16,49,Lapped,0,+5.527
+2025,5,2025-04-20,Saudi Arabian Grand Prix,jeddah,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,8,19,R,1,Retired,0,
+2025,6,2025-05-04,Miami Grand Prix,miami,albon,Alexander Albon,williams,Williams,23,7,5,5,57,Finished,10,+48.067
+2025,6,2025-05-04,Miami Grand Prix,miami,alonso,Fernando Alonso,aston_martin,Aston Martin,14,17,15,15,56,Lapped,0,+20.979
+2025,6,2025-05-04,Miami Grand Prix,miami,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,3,6,6,57,Finished,8,+55.502
+2025,6,2025-05-04,Miami Grand Prix,miami,bearman,Oliver Bearman,haas,Haas F1 Team,87,19,19,R,27,Retired,0,
+2025,6,2025-05-04,Miami Grand Prix,miami,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,13,18,R,30,Retired,0,
+2025,6,2025-05-04,Miami Grand Prix,miami,doohan,Jack Doohan,alpine,Alpine F1 Team,7,14,20,R,0,Retired,0,
+2025,6,2025-05-04,Miami Grand Prix,miami,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,20,13,13,57,Finished,0,+1:30.445
+2025,6,2025-05-04,Miami Grand Prix,miami,hadjar,Isack Hadjar,rb,RB F1 Team,6,11,11,11,57,Finished,0,+1:14.602
+2025,6,2025-05-04,Miami Grand Prix,miami,hamilton,Lewis Hamilton,ferrari,Ferrari,44,12,8,8,57,Finished,4,+1:00.186
+2025,6,2025-05-04,Miami Grand Prix,miami,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,16,14,14,56,Lapped,0,+1.155
+2025,6,2025-05-04,Miami Grand Prix,miami,lawson,Liam Lawson,rb,RB F1 Team,30,15,17,R,36,Retired,0,
+2025,6,2025-05-04,Miami Grand Prix,miami,leclerc,Charles Leclerc,ferrari,Ferrari,16,8,7,7,57,Finished,6,+57.036
+2025,6,2025-05-04,Miami Grand Prix,miami,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,4,4,57,Finished,12,+39.956
+2025,6,2025-05-04,Miami Grand Prix,miami,norris,Lando Norris,mclaren,McLaren,4,2,2,2,57,Finished,18,+4.630
+2025,6,2025-05-04,Miami Grand Prix,miami,ocon,Esteban Ocon,haas,Haas F1 Team,31,9,12,12,57,Finished,0,+1:22.006
+2025,6,2025-05-04,Miami Grand Prix,miami,piastri,Oscar Piastri,mclaren,McLaren,81,4,1,1,57,Finished,25,1:28:51.587
+2025,6,2025-05-04,Miami Grand Prix,miami,russell,George Russell,mercedes,Mercedes,63,5,3,3,57,Finished,15,+37.644
+2025,6,2025-05-04,Miami Grand Prix,miami,sainz,Carlos Sainz,williams,Williams,55,6,9,9,57,Finished,2,+1:00.577
+2025,6,2025-05-04,Miami Grand Prix,miami,stroll,Lance Stroll,aston_martin,Aston Martin,18,18,16,16,56,Lapped,0,+25.162
+2025,6,2025-05-04,Miami Grand Prix,miami,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,10,10,10,57,Finished,1,+1:14.434
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,albon,Alexander Albon,williams,Williams,23,7,5,5,63,Finished,10,+17.945
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,alonso,Fernando Alonso,aston_martin,Aston Martin,14,5,11,11,63,Finished,0,+27.250
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,13,19,R,44,Retired,0,
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,bearman,Oliver Bearman,haas,Haas F1 Team,87,19,17,17,63,Finished,0,+33.808
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,14,18,18,63,Finished,0,+38.572
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,16,16,16,63,Finished,0,+33.411
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,10,13,13,63,Finished,0,+31.424
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,hadjar,Isack Hadjar,rb,RB F1 Team,6,9,9,9,63,Finished,2,+23.586
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,hamilton,Lewis Hamilton,ferrari,Ferrari,44,12,4,4,63,Finished,12,+14.356
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,17,12,12,63,Finished,0,+30.296
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,lawson,Liam Lawson,rb,RB F1 Team,30,15,14,14,63,Finished,0,+32.511
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,leclerc,Charles Leclerc,ferrari,Ferrari,16,11,6,6,63,Finished,8,+20.774
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,max_verstappen,Max Verstappen,red_bull,Red Bull,1,2,1,1,63,Finished,25,1:31:33.199
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,norris,Lando Norris,mclaren,McLaren,4,4,2,2,63,Finished,18,+6.109
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,ocon,Esteban Ocon,haas,Haas F1 Team,31,18,20,R,27,Retired,0,
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,piastri,Oscar Piastri,mclaren,McLaren,81,1,3,3,63,Finished,15,+12.956
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,russell,George Russell,mercedes,Mercedes,63,3,7,7,63,Finished,6,+22.034
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,sainz,Carlos Sainz,williams,Williams,55,6,8,8,63,Finished,4,+22.898
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,stroll,Lance Stroll,aston_martin,Aston Martin,18,8,15,15,63,Finished,0,+32.993
+2025,7,2025-05-18,Emilia Romagna Grand Prix,imola,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,20,10,10,63,Finished,1,+26.446
+2025,8,2025-05-25,Monaco Grand Prix,monaco,albon,Alexander Albon,williams,Williams,23,10,9,9,76,Lapped,2,+11.869
+2025,8,2025-05-25,Monaco Grand Prix,monaco,alonso,Fernando Alonso,aston_martin,Aston Martin,14,6,19,R,36,Retired,0,
+2025,8,2025-05-25,Monaco Grand Prix,monaco,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,15,18,18,75,Lapped,0,+8.409
+2025,8,2025-05-25,Monaco Grand Prix,monaco,bearman,Oliver Bearman,haas,Haas F1 Team,87,20,12,12,76,Lapped,0,+54.693
+2025,8,2025-05-25,Monaco Grand Prix,monaco,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,16,14,14,76,Lapped,0,+1:08.424
+2025,8,2025-05-25,Monaco Grand Prix,monaco,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,18,13,13,76,Lapped,0,+57.114
+2025,8,2025-05-25,Monaco Grand Prix,monaco,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,17,20,R,7,Retired,0,
+2025,8,2025-05-25,Monaco Grand Prix,monaco,hadjar,Isack Hadjar,rb,RB F1 Team,6,5,6,6,77,Lapped,8,+1:05.082
+2025,8,2025-05-25,Monaco Grand Prix,monaco,hamilton,Lewis Hamilton,ferrari,Ferrari,44,7,5,5,78,Finished,10,+51.387
+2025,8,2025-05-25,Monaco Grand Prix,monaco,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,13,16,16,76,Lapped,0,+1:11.544
+2025,8,2025-05-25,Monaco Grand Prix,monaco,lawson,Liam Lawson,rb,RB F1 Team,30,9,8,8,77,Lapped,4,+1:06.746
+2025,8,2025-05-25,Monaco Grand Prix,monaco,leclerc,Charles Leclerc,ferrari,Ferrari,16,2,2,2,78,Finished,18,+3.131
+2025,8,2025-05-25,Monaco Grand Prix,monaco,max_verstappen,Max Verstappen,red_bull,Red Bull,1,4,4,4,78,Finished,12,+20.572
+2025,8,2025-05-25,Monaco Grand Prix,monaco,norris,Lando Norris,mclaren,McLaren,4,1,1,1,78,Finished,25,1:40:33.843
+2025,8,2025-05-25,Monaco Grand Prix,monaco,ocon,Esteban Ocon,haas,Haas F1 Team,31,8,7,7,77,Lapped,6,+1:06.029
+2025,8,2025-05-25,Monaco Grand Prix,monaco,piastri,Oscar Piastri,mclaren,McLaren,81,3,3,3,78,Finished,15,+3.658
+2025,8,2025-05-25,Monaco Grand Prix,monaco,russell,George Russell,mercedes,Mercedes,63,14,11,11,76,Lapped,0,+33.844
+2025,8,2025-05-25,Monaco Grand Prix,monaco,sainz,Carlos Sainz,williams,Williams,55,11,10,10,76,Lapped,1,+15.232
+2025,8,2025-05-25,Monaco Grand Prix,monaco,stroll,Lance Stroll,aston_martin,Aston Martin,18,19,15,15,76,Lapped,0,+1:10.395
+2025,8,2025-05-25,Monaco Grand Prix,monaco,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,12,17,17,76,Lapped,0,+1:11.849
+2025,9,2025-06-01,Spanish Grand Prix,catalunya,albon,Alexander Albon,williams,Williams,23,11,19,R,27,Retired,0,
+2025,9,2025-06-01,Spanish Grand Prix,catalunya,alonso,Fernando Alonso,aston_martin,Aston Martin,14,10,9,9,66,Finished,2,+21.564
+2025,9,2025-06-01,Spanish Grand Prix,catalunya,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,6,18,R,53,Retired,0,
+2025,9,2025-06-01,Spanish Grand Prix,catalunya,bearman,Oliver Bearman,haas,Haas F1 Team,87,14,17,17,66,Finished,0,+37.065
+2025,9,2025-06-01,Spanish Grand Prix,catalunya,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,12,12,12,66,Finished,0,+25.996
+2025,9,2025-06-01,Spanish Grand Prix,catalunya,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,18,15,15,66,Finished,0,+31.381
+2025,9,2025-06-01,Spanish Grand Prix,catalunya,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,8,8,8,66,Finished,4,+17.882
+2025,9,2025-06-01,Spanish Grand Prix,catalunya,hadjar,Isack Hadjar,rb,RB F1 Team,6,9,7,7,66,Finished,6,+16.022
+2025,9,2025-06-01,Spanish Grand Prix,catalunya,hamilton,Lewis Hamilton,ferrari,Ferrari,44,5,6,6,66,Finished,8,+15.508
+2025,9,2025-06-01,Spanish Grand Prix,catalunya,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,15,5,5,66,Finished,10,+13.648
+2025,9,2025-06-01,Spanish Grand Prix,catalunya,lawson,Liam Lawson,rb,RB F1 Team,30,13,11,11,66,Finished,0,+25.532
+2025,9,2025-06-01,Spanish Grand Prix,catalunya,leclerc,Charles Leclerc,ferrari,Ferrari,16,7,3,3,66,Finished,15,+10.455
+2025,9,2025-06-01,Spanish Grand Prix,catalunya,max_verstappen,Max Verstappen,red_bull,Red Bull,1,3,10,10,66,Finished,1,+21.826
+2025,9,2025-06-01,Spanish Grand Prix,catalunya,norris,Lando Norris,mclaren,McLaren,4,2,2,2,66,Finished,18,+2.471
+2025,9,2025-06-01,Spanish Grand Prix,catalunya,ocon,Esteban Ocon,haas,Haas F1 Team,31,16,16,16,66,Finished,0,+32.197
+2025,9,2025-06-01,Spanish Grand Prix,catalunya,piastri,Oscar Piastri,mclaren,McLaren,81,1,1,1,66,Finished,25,1:32:57.375
+2025,9,2025-06-01,Spanish Grand Prix,catalunya,russell,George Russell,mercedes,Mercedes,63,4,4,4,66,Finished,12,+11.359
+2025,9,2025-06-01,Spanish Grand Prix,catalunya,sainz,Carlos Sainz,williams,Williams,55,17,14,14,66,Finished,0,+29.309
+2025,9,2025-06-01,Spanish Grand Prix,catalunya,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,19,13,13,66,Finished,0,+28.822
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,albon,Alexander Albon,williams,Williams,23,9,20,R,46,Retired,0,
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,alonso,Fernando Alonso,aston_martin,Aston Martin,14,6,7,7,70,Finished,6,+10.972
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,4,3,3,70,Finished,15,+1.014
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,bearman,Oliver Bearman,haas,Haas F1 Team,87,13,11,11,69,Lapped,0,+3.717
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,15,14,14,69,Lapped,0,+7.879
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,10,13,13,69,Lapped,0,+7.018
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,20,15,15,69,Lapped,0,+7.950
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,hadjar,Isack Hadjar,rb,RB F1 Team,6,12,16,16,69,Lapped,0,+8.737
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,hamilton,Lewis Hamilton,ferrari,Ferrari,44,5,6,6,70,Finished,8,+10.713
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,11,8,8,70,Finished,4,+15.364
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,lawson,Liam Lawson,rb,RB F1 Team,30,19,19,R,53,Retired,0,
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,leclerc,Charles Leclerc,ferrari,Ferrari,16,8,5,5,70,Finished,10,+3.442
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,max_verstappen,Max Verstappen,red_bull,Red Bull,1,2,2,2,70,Finished,18,+0.228
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,norris,Lando Norris,mclaren,McLaren,4,7,18,18,66,Finished,0,
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,ocon,Esteban Ocon,haas,Haas F1 Team,31,14,9,9,69,Lapped,2,+1.473
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,piastri,Oscar Piastri,mclaren,McLaren,81,3,4,4,70,Finished,12,+2.109
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,russell,George Russell,mercedes,Mercedes,63,1,1,1,70,Finished,25,1:31:52.688
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,sainz,Carlos Sainz,williams,Williams,55,16,10,10,69,Lapped,1,+1.886
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,stroll,Lance Stroll,aston_martin,Aston Martin,18,17,17,17,69,Lapped,0,+9.063
+2025,10,2025-06-15,Canadian Grand Prix,villeneuve,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,18,12,12,69,Lapped,0,+5.456
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,albon,Alexander Albon,williams,Williams,23,12,17,R,15,Retired,0,
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,alonso,Fernando Alonso,aston_martin,Aston Martin,14,11,7,7,69,Lapped,6,+1.437
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,9,19,R,0,Retired,0,
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,bearman,Oliver Bearman,haas,Haas F1 Team,87,15,11,11,69,Lapped,0,+24.854
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,8,8,8,69,Lapped,4,+1.952
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,14,15,15,69,Lapped,0,+42.692
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,10,13,13,69,Lapped,0,+33.055
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,hadjar,Isack Hadjar,rb,RB F1 Team,6,13,12,12,69,Lapped,0,+27.957
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,hamilton,Lewis Hamilton,ferrari,Ferrari,44,4,4,4,70,Finished,12,+29.020
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,20,9,9,69,Lapped,2,+7.720
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,lawson,Liam Lawson,rb,RB F1 Team,30,6,6,6,70,Finished,8,+1:07.754
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,leclerc,Charles Leclerc,ferrari,Ferrari,16,2,3,3,70,Finished,15,+19.820
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,max_verstappen,Max Verstappen,red_bull,Red Bull,1,7,18,R,0,Retired,0,
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,norris,Lando Norris,mclaren,McLaren,4,1,1,1,70,Finished,25,1:23:47.693
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,ocon,Esteban Ocon,haas,Haas F1 Team,31,17,10,10,69,Lapped,1,+9.986
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,piastri,Oscar Piastri,mclaren,McLaren,81,3,2,2,70,Finished,18,+2.695
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,russell,George Russell,mercedes,Mercedes,63,5,5,5,70,Finished,10,+1:02.396
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,sainz,Carlos Sainz,williams,Williams,55,19,20,W,0,Did not start,0,
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,stroll,Lance Stroll,aston_martin,Aston Martin,18,16,14,14,69,Lapped,0,+34.462
+2025,11,2025-06-29,Austrian Grand Prix,red_bull_ring,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,18,16,16,68,Lapped,0,+2.979
+2025,12,2025-07-06,British Grand Prix,silverstone,albon,Alexander Albon,williams,Williams,23,13,8,8,52,Finished,4,+1:04.135
+2025,12,2025-07-06,British Grand Prix,silverstone,alonso,Fernando Alonso,aston_martin,Aston Martin,14,7,9,9,52,Finished,2,+1:05.858
+2025,12,2025-07-06,British Grand Prix,silverstone,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,10,16,R,23,Retired,0,
+2025,12,2025-07-06,British Grand Prix,silverstone,bearman,Oliver Bearman,haas,Haas F1 Team,87,18,11,11,52,Finished,0,+1:12.095
+2025,12,2025-07-06,British Grand Prix,silverstone,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,16,18,R,3,Retired,0,
+2025,12,2025-07-06,British Grand Prix,silverstone,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,20,20,W,0,Did not start,0,
+2025,12,2025-07-06,British Grand Prix,silverstone,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,8,6,6,52,Finished,8,+59.857
+2025,12,2025-07-06,British Grand Prix,silverstone,hadjar,Isack Hadjar,rb,RB F1 Team,6,12,17,R,17,Retired,0,
+2025,12,2025-07-06,British Grand Prix,silverstone,hamilton,Lewis Hamilton,ferrari,Ferrari,44,5,4,4,52,Finished,12,+39.812
+2025,12,2025-07-06,British Grand Prix,silverstone,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,19,3,3,52,Finished,15,+34.742
+2025,12,2025-07-06,British Grand Prix,silverstone,lawson,Liam Lawson,rb,RB F1 Team,30,15,19,R,0,Retired,0,
+2025,12,2025-07-06,British Grand Prix,silverstone,leclerc,Charles Leclerc,ferrari,Ferrari,16,6,14,14,52,Finished,0,+1:24.477
+2025,12,2025-07-06,British Grand Prix,silverstone,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,5,5,52,Finished,10,+56.781
+2025,12,2025-07-06,British Grand Prix,silverstone,norris,Lando Norris,mclaren,McLaren,4,3,1,1,52,Finished,25,1:37:15.735
+2025,12,2025-07-06,British Grand Prix,silverstone,ocon,Esteban Ocon,haas,Haas F1 Team,31,14,13,13,52,Finished,0,+1:17.301
+2025,12,2025-07-06,British Grand Prix,silverstone,piastri,Oscar Piastri,mclaren,McLaren,81,2,2,2,52,Finished,18,+6.812
+2025,12,2025-07-06,British Grand Prix,silverstone,russell,George Russell,mercedes,Mercedes,63,4,10,10,52,Finished,1,+1:10.674
+2025,12,2025-07-06,British Grand Prix,silverstone,sainz,Carlos Sainz,williams,Williams,55,9,12,12,52,Finished,0,+1:16.592
+2025,12,2025-07-06,British Grand Prix,silverstone,stroll,Lance Stroll,aston_martin,Aston Martin,18,17,7,7,52,Finished,6,+1:00.603
+2025,12,2025-07-06,British Grand Prix,silverstone,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,11,15,15,51,Lapped,0,+32.250
+2025,13,2025-07-27,Belgian Grand Prix,spa,albon,Alexander Albon,williams,Williams,23,5,6,6,44,Finished,8,+39.926
+2025,13,2025-07-27,Belgian Grand Prix,spa,alonso,Fernando Alonso,aston_martin,Aston Martin,14,20,17,17,44,Finished,0,+1:27.924
+2025,13,2025-07-27,Belgian Grand Prix,spa,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,19,16,16,44,Finished,0,+1:26.721
+2025,13,2025-07-27,Belgian Grand Prix,spa,bearman,Oliver Bearman,haas,Haas F1 Team,87,12,11,11,44,Finished,0,+1:13.145
+2025,13,2025-07-27,Belgian Grand Prix,spa,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,10,9,9,44,Finished,2,+56.434
+2025,13,2025-07-27,Belgian Grand Prix,spa,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,15,19,19,44,Finished,0,+1:35.250
+2025,13,2025-07-27,Belgian Grand Prix,spa,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,13,10,10,44,Finished,1,+1:12.714
+2025,13,2025-07-27,Belgian Grand Prix,spa,hadjar,Isack Hadjar,rb,RB F1 Team,6,8,20,20,43,Lapped,0,+12.942
+2025,13,2025-07-27,Belgian Grand Prix,spa,hamilton,Lewis Hamilton,ferrari,Ferrari,44,18,7,7,44,Finished,6,+40.679
+2025,13,2025-07-27,Belgian Grand Prix,spa,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,14,12,12,44,Finished,0,+1:13.628
+2025,13,2025-07-27,Belgian Grand Prix,spa,lawson,Liam Lawson,rb,RB F1 Team,30,9,8,8,44,Finished,4,+52.033
+2025,13,2025-07-27,Belgian Grand Prix,spa,leclerc,Charles Leclerc,ferrari,Ferrari,16,3,3,3,44,Finished,15,+20.185
+2025,13,2025-07-27,Belgian Grand Prix,spa,max_verstappen,Max Verstappen,red_bull,Red Bull,1,4,4,4,44,Finished,12,+21.731
+2025,13,2025-07-27,Belgian Grand Prix,spa,norris,Lando Norris,mclaren,McLaren,4,1,2,2,44,Finished,18,+3.415
+2025,13,2025-07-27,Belgian Grand Prix,spa,ocon,Esteban Ocon,haas,Haas F1 Team,31,11,15,15,44,Finished,0,+1:26.063
+2025,13,2025-07-27,Belgian Grand Prix,spa,piastri,Oscar Piastri,mclaren,McLaren,81,2,1,1,44,Finished,25,1:25:22.601
+2025,13,2025-07-27,Belgian Grand Prix,spa,russell,George Russell,mercedes,Mercedes,63,6,5,5,44,Finished,10,+34.863
+2025,13,2025-07-27,Belgian Grand Prix,spa,sainz,Carlos Sainz,williams,Williams,55,17,18,18,44,Finished,0,+1:32.024
+2025,13,2025-07-27,Belgian Grand Prix,spa,stroll,Lance Stroll,aston_martin,Aston Martin,18,16,14,14,44,Finished,0,+1:19.831
+2025,13,2025-07-27,Belgian Grand Prix,spa,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,7,13,13,44,Finished,0,+1:15.395
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,albon,Alexander Albon,williams,Williams,23,19,15,15,69,Lapped,0,+38.111
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,alonso,Fernando Alonso,aston_martin,Aston Martin,14,5,5,5,70,Finished,10,+59.040
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,15,10,10,69,Lapped,1,+7.649
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,bearman,Oliver Bearman,haas,Haas F1 Team,87,11,20,R,48,Retired,0,
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,7,6,6,70,Finished,8,+1:06.169
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,14,18,18,69,Lapped,0,+47.370
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,16,19,19,69,Lapped,0,+56.344
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,hadjar,Isack Hadjar,rb,RB F1 Team,6,10,11,11,69,Lapped,0,+8.500
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,hamilton,Lewis Hamilton,ferrari,Ferrari,44,12,12,12,69,Lapped,0,+9.861
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,18,13,13,69,Lapped,0,+31.268
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,lawson,Liam Lawson,rb,RB F1 Team,30,9,8,8,70,Finished,4,+1:09.451
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,leclerc,Charles Leclerc,ferrari,Ferrari,16,1,4,4,70,Finished,12,+42.560
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,max_verstappen,Max Verstappen,red_bull,Red Bull,1,8,9,9,70,Finished,2,+1:12.645
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,norris,Lando Norris,mclaren,McLaren,4,3,1,1,70,Finished,25,1:35:21.231
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,ocon,Esteban Ocon,haas,Haas F1 Team,31,17,16,16,69,Lapped,0,+45.258
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,piastri,Oscar Piastri,mclaren,McLaren,81,2,2,2,70,Finished,18,+0.698
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,russell,George Russell,mercedes,Mercedes,63,4,3,3,70,Finished,15,+21.916
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,sainz,Carlos Sainz,williams,Williams,55,13,14,14,69,Lapped,0,+33.326
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,stroll,Lance Stroll,aston_martin,Aston Martin,18,6,7,7,70,Finished,6,+1:08.174
+2025,14,2025-08-03,Hungarian Grand Prix,hungaroring,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,20,17,17,69,Lapped,0,+46.943
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,albon,Alexander Albon,williams,Williams,23,15,5,5,72,Finished,10,+6.327
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,alonso,Fernando Alonso,aston_martin,Aston Martin,14,10,8,8,72,Finished,4,+11.709
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,11,16,16,72,Finished,0,+22.029
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,bearman,Oliver Bearman,haas,Haas F1 Team,87,20,6,6,72,Finished,8,+9.044
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,13,15,15,72,Finished,0,+21.565
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,16,11,11,72,Finished,0,+14.511
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,14,17,17,72,Finished,0,+23.629
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,hadjar,Isack Hadjar,rb,RB F1 Team,6,4,3,3,72,Finished,15,+3.233
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,hamilton,Lewis Hamilton,ferrari,Ferrari,44,7,20,R,22,Retired,0,
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,17,14,14,72,Finished,0,+19.725
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,lawson,Liam Lawson,rb,RB F1 Team,30,8,12,12,72,Finished,0,+17.063
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,leclerc,Charles Leclerc,ferrari,Ferrari,16,6,19,R,52,Retired,0,
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,max_verstappen,Max Verstappen,red_bull,Red Bull,1,3,2,2,72,Finished,18,+1.271
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,norris,Lando Norris,mclaren,McLaren,4,2,18,18,64,Retired,0,
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,ocon,Esteban Ocon,haas,Haas F1 Team,31,18,10,10,72,Finished,1,+14.063
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,piastri,Oscar Piastri,mclaren,McLaren,81,1,1,1,72,Finished,25,1:38:29.849
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,russell,George Russell,mercedes,Mercedes,63,5,4,4,72,Finished,12,+5.654
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,sainz,Carlos Sainz,williams,Williams,55,9,13,13,72,Finished,0,+17.376
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,stroll,Lance Stroll,aston_martin,Aston Martin,18,19,7,7,72,Finished,6,+9.497
+2025,15,2025-08-31,Dutch Grand Prix,zandvoort,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,12,9,9,72,Finished,2,+13.597
+2025,16,2025-09-07,Italian Grand Prix,monza,albon,Alexander Albon,williams,Williams,23,14,7,7,53,Finished,6,+50.537
+2025,16,2025-09-07,Italian Grand Prix,monza,alonso,Fernando Alonso,aston_martin,Aston Martin,14,8,19,R,24,Retired,0,
+2025,16,2025-09-07,Italian Grand Prix,monza,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,6,9,9,53,Finished,2,+59.762
+2025,16,2025-09-07,Italian Grand Prix,monza,bearman,Oliver Bearman,haas,Haas F1 Team,87,11,12,12,53,Finished,0,+1:19.288
+2025,16,2025-09-07,Italian Grand Prix,monza,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,7,8,8,53,Finished,4,+58.484
+2025,16,2025-09-07,Italian Grand Prix,monza,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,17,17,17,52,Lapped,0,+7.448
+2025,16,2025-09-07,Italian Grand Prix,monza,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,20,16,16,52,Lapped,0,+5.837
+2025,16,2025-09-07,Italian Grand Prix,monza,hadjar,Isack Hadjar,rb,RB F1 Team,6,19,10,10,53,Finished,1,+1:03.891
+2025,16,2025-09-07,Italian Grand Prix,monza,hamilton,Lewis Hamilton,ferrari,Ferrari,44,10,6,6,53,Finished,8,+37.449
+2025,16,2025-09-07,Italian Grand Prix,monza,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,12,20,W,0,Did not start,0,
+2025,16,2025-09-07,Italian Grand Prix,monza,lawson,Liam Lawson,rb,RB F1 Team,30,18,14,14,53,Finished,0,+1:22.351
+2025,16,2025-09-07,Italian Grand Prix,monza,leclerc,Charles Leclerc,ferrari,Ferrari,16,4,4,4,53,Finished,12,+25.624
+2025,16,2025-09-07,Italian Grand Prix,monza,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,1,1,53,Finished,25,1:13:24.325
+2025,16,2025-09-07,Italian Grand Prix,monza,norris,Lando Norris,mclaren,McLaren,4,2,2,2,53,Finished,18,+19.207
+2025,16,2025-09-07,Italian Grand Prix,monza,ocon,Esteban Ocon,haas,Haas F1 Team,31,15,15,15,52,Lapped,0,+2.135
+2025,16,2025-09-07,Italian Grand Prix,monza,piastri,Oscar Piastri,mclaren,McLaren,81,3,3,3,53,Finished,15,+21.351
+2025,16,2025-09-07,Italian Grand Prix,monza,russell,George Russell,mercedes,Mercedes,63,5,5,5,53,Finished,10,+32.881
+2025,16,2025-09-07,Italian Grand Prix,monza,sainz,Carlos Sainz,williams,Williams,55,13,11,11,53,Finished,0,+1:04.469
+2025,16,2025-09-07,Italian Grand Prix,monza,stroll,Lance Stroll,aston_martin,Aston Martin,18,16,18,18,52,Lapped,0,+9.301
+2025,16,2025-09-07,Italian Grand Prix,monza,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,9,13,13,53,Finished,0,+1:20.701
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,albon,Alexander Albon,williams,Williams,23,19,13,13,51,Finished,0,+1:12.870
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,alonso,Fernando Alonso,aston_martin,Aston Martin,14,11,15,15,51,Finished,0,+1:18.707
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,4,4,4,51,Finished,12,+21.760
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,bearman,Oliver Bearman,haas,Haas F1 Team,87,15,12,12,51,Finished,0,+1:08.262
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,13,11,11,51,Finished,0,+1:07.606
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,16,19,19,50,Lapped,0,+6.325
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,18,18,18,50,Lapped,0,+3.865
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,hadjar,Isack Hadjar,rb,RB F1 Team,6,8,10,10,51,Finished,1,+38.982
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,hamilton,Lewis Hamilton,ferrari,Ferrari,44,12,8,8,51,Finished,4,+36.310
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,17,16,16,51,Finished,0,+1:20.237
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,lawson,Liam Lawson,rb,RB F1 Team,30,3,5,5,51,Finished,10,+33.290
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,leclerc,Charles Leclerc,ferrari,Ferrari,16,10,9,9,51,Finished,2,+36.774
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,1,1,51,Finished,25,1:33:26.408
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,norris,Lando Norris,mclaren,McLaren,4,7,7,7,51,Finished,6,+34.227
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,ocon,Esteban Ocon,haas,Haas F1 Team,31,20,14,14,51,Finished,0,+1:17.580
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,piastri,Oscar Piastri,mclaren,McLaren,81,9,20,R,0,Retired,0,
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,russell,George Russell,mercedes,Mercedes,63,5,2,2,51,Finished,18,+14.609
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,sainz,Carlos Sainz,williams,Williams,55,2,3,3,51,Finished,15,+19.199
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,stroll,Lance Stroll,aston_martin,Aston Martin,18,14,17,17,51,Finished,0,+1:36.392
+2025,17,2025-09-21,Azerbaijan Grand Prix,baku,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,6,6,6,51,Finished,8,+33.808
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,albon,Alexander Albon,williams,Williams,23,20,14,14,61,Lapped,0,+25.320
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,alonso,Fernando Alonso,aston_martin,Aston Martin,14,10,7,7,62,Finished,6,+1:20.667
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,4,5,5,62,Finished,10,+33.681
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,bearman,Oliver Bearman,haas,Haas F1 Team,87,9,9,9,62,Finished,2,+1:33.527
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,14,17,17,61,Lapped,0,+46.753
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,16,16,16,61,Lapped,0,+42.890
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,19,19,19,61,Lapped,0,+47.461
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,hadjar,Isack Hadjar,rb,RB F1 Team,6,8,11,11,61,Lapped,0,+17.335
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,hamilton,Lewis Hamilton,ferrari,Ferrari,44,6,8,8,62,Finished,4,+1:25.251
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,11,20,20,61,Lapped,0,+49.040
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,lawson,Liam Lawson,rb,RB F1 Team,30,12,15,15,61,Lapped,0,+27.145
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,leclerc,Charles Leclerc,ferrari,Ferrari,16,7,6,6,62,Finished,8,+45.996
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,max_verstappen,Max Verstappen,red_bull,Red Bull,1,2,2,2,62,Finished,18,+5.430
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,norris,Lando Norris,mclaren,McLaren,4,5,3,3,62,Finished,15,+6.066
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,ocon,Esteban Ocon,haas,Haas F1 Team,31,17,18,18,61,Lapped,0,+47.133
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,piastri,Oscar Piastri,mclaren,McLaren,81,3,4,4,62,Finished,12,+8.146
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,russell,George Russell,mercedes,Mercedes,63,1,1,1,62,Finished,25,1:40:22.367
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,sainz,Carlos Sainz,williams,Williams,55,18,10,10,61,Lapped,1,+10.754
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,stroll,Lance Stroll,aston_martin,Aston Martin,18,15,13,13,61,Lapped,0,+24.490
+2025,18,2025-10-05,Singapore Grand Prix,marina_bay,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,13,12,12,61,Lapped,0,+19.269
+2025,19,2025-10-19,United States Grand Prix,americas,albon,Alexander Albon,williams,Williams,23,18,14,14,56,Finished,0,+1:20.000
+2025,19,2025-10-19,United States Grand Prix,americas,alonso,Fernando Alonso,aston_martin,Aston Martin,14,10,10,10,56,Finished,1,+1:10.001
+2025,19,2025-10-19,United States Grand Prix,americas,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,7,13,13,56,Finished,0,+1:15.746
+2025,19,2025-10-19,United States Grand Prix,americas,bearman,Oliver Bearman,haas,Haas F1 Team,87,8,9,9,56,Finished,2,+1:04.722
+2025,19,2025-10-19,United States Grand Prix,americas,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,16,18,18,55,Lapped,0,+3.557
+2025,19,2025-10-19,United States Grand Prix,americas,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,15,17,17,55,Lapped,0,+2.307
+2025,19,2025-10-19,United States Grand Prix,americas,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,14,19,19,55,Lapped,0,+6.155
+2025,19,2025-10-19,United States Grand Prix,americas,hadjar,Isack Hadjar,rb,RB F1 Team,6,20,16,16,56,Finished,0,+1:32.807
+2025,19,2025-10-19,United States Grand Prix,americas,hamilton,Lewis Hamilton,ferrari,Ferrari,44,5,4,4,56,Finished,12,+28.536
+2025,19,2025-10-19,United States Grand Prix,americas,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,11,8,8,56,Finished,4,+57.249
+2025,19,2025-10-19,United States Grand Prix,americas,lawson,Liam Lawson,rb,RB F1 Team,30,12,11,11,56,Finished,0,+1:13.209
+2025,19,2025-10-19,United States Grand Prix,americas,leclerc,Charles Leclerc,ferrari,Ferrari,16,3,3,3,56,Finished,15,+15.373
+2025,19,2025-10-19,United States Grand Prix,americas,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,1,1,56,Finished,25,1:34:00.161
+2025,19,2025-10-19,United States Grand Prix,americas,norris,Lando Norris,mclaren,McLaren,4,2,2,2,56,Finished,18,+7.959
+2025,19,2025-10-19,United States Grand Prix,americas,ocon,Esteban Ocon,haas,Haas F1 Team,31,17,15,15,56,Finished,0,+1:23.043
+2025,19,2025-10-19,United States Grand Prix,americas,piastri,Oscar Piastri,mclaren,McLaren,81,6,5,5,56,Finished,10,+29.678
+2025,19,2025-10-19,United States Grand Prix,americas,russell,George Russell,mercedes,Mercedes,63,4,6,6,56,Finished,8,+33.456
+2025,19,2025-10-19,United States Grand Prix,americas,sainz,Carlos Sainz,williams,Williams,55,9,20,R,5,Retired,0,
+2025,19,2025-10-19,United States Grand Prix,americas,stroll,Lance Stroll,aston_martin,Aston Martin,18,19,12,12,56,Finished,0,+1:14.778
+2025,19,2025-10-19,United States Grand Prix,americas,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,13,7,7,56,Finished,6,+52.714
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,albon,Alexander Albon,williams,Williams,23,17,12,12,70,Lapped,0,+2.450
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,alonso,Fernando Alonso,aston_martin,Aston Martin,14,14,18,R,34,Retired,0,
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,6,6,6,71,Finished,8,+47.837
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,bearman,Oliver Bearman,haas,Haas F1 Team,87,9,4,4,71,Finished,12,+40.955
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,16,10,10,71,Finished,1,+1:16.863
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,20,16,16,70,Lapped,0,+44.376
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,18,15,15,70,Lapped,0,+44.080
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,hadjar,Isack Hadjar,rb,RB F1 Team,6,8,13,13,70,Lapped,0,+6.656
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,hamilton,Lewis Hamilton,ferrari,Ferrari,44,3,8,8,71,Finished,4,+56.446
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,13,19,R,25,Retired,0,
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,lawson,Liam Lawson,rb,RB F1 Team,30,15,20,R,5,Retired,0,
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,leclerc,Charles Leclerc,ferrari,Ferrari,16,2,2,2,71,Finished,18,+30.324
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,max_verstappen,Max Verstappen,red_bull,Red Bull,1,5,3,3,71,Finished,15,+31.049
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,norris,Lando Norris,mclaren,McLaren,4,1,1,1,71,Finished,25,1:37:58.574
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,ocon,Esteban Ocon,haas,Haas F1 Team,31,11,9,9,71,Finished,2,+1:15.464
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,piastri,Oscar Piastri,mclaren,McLaren,81,7,5,5,71,Finished,10,+42.065
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,russell,George Russell,mercedes,Mercedes,63,4,7,7,71,Finished,6,+50.287
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,sainz,Carlos Sainz,williams,Williams,55,12,17,17,67,Retired,0,
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,stroll,Lance Stroll,aston_martin,Aston Martin,18,19,14,14,70,Lapped,0,+7.035
+2025,20,2025-10-26,Mexico City Grand Prix,rodriguez,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,10,11,11,71,Finished,0,+1:19.048
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,albon,Alexander Albon,williams,Williams,23,12,11,11,71,Finished,0,+54.184
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,alonso,Fernando Alonso,aston_martin,Aston Martin,14,11,14,14,71,Finished,0,+55.766
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,2,2,2,71,Finished,18,+10.388
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,bearman,Oliver Bearman,haas,Haas F1 Team,87,8,6,6,71,Finished,8,+29.630
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,18,20,R,0,Retired,0,
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,16,15,15,71,Finished,0,+57.777
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,9,10,10,71,Finished,1,+53.914
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,hadjar,Isack Hadjar,rb,RB F1 Team,6,5,8,8,71,Finished,4,+52.873
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,hamilton,Lewis Hamilton,ferrari,Ferrari,44,13,18,R,37,Retired,0,
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,10,9,9,71,Finished,2,+53.324
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,lawson,Liam Lawson,rb,RB F1 Team,30,7,7,7,71,Finished,6,+52.642
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,leclerc,Charles Leclerc,ferrari,Ferrari,16,3,19,R,5,Retired,0,
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,max_verstappen,Max Verstappen,red_bull,Red Bull,1,19,3,3,71,Finished,15,+10.750
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,norris,Lando Norris,mclaren,McLaren,4,1,1,1,71,Finished,25,1:32:01.596
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,ocon,Esteban Ocon,haas,Haas F1 Team,31,20,12,12,71,Finished,0,+54.696
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,piastri,Oscar Piastri,mclaren,McLaren,81,4,5,5,71,Finished,10,+15.749
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,russell,George Russell,mercedes,Mercedes,63,6,4,4,71,Finished,12,+15.267
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,sainz,Carlos Sainz,williams,Williams,55,15,13,13,71,Finished,0,+55.420
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,stroll,Lance Stroll,aston_martin,Aston Martin,18,14,16,16,71,Finished,0,+58.247
+2025,21,2025-11-09,São Paulo Grand Prix,interlagos,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,17,17,17,71,Finished,0,+1:09.176
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,albon,Alexander Albon,williams,Williams,23,16,16,R,35,Retired,0,
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,alonso,Fernando Alonso,aston_martin,Aston Martin,14,7,11,11,50,Finished,0,+1:25.308
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,17,3,3,50,Finished,15,+30.488
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,bearman,Oliver Bearman,haas,Haas F1 Team,87,14,10,10,50,Finished,1,+1:10.549
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,18,17,R,2,Retired,0,
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,15,15,15,49,Lapped,0,+10.459
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,10,13,13,50,Finished,0,+1:31.702
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,hadjar,Isack Hadjar,rb,RB F1 Team,6,8,6,6,50,Finished,8,+45.257
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,hamilton,Lewis Hamilton,ferrari,Ferrari,44,19,8,8,50,Finished,4,+59.369
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,11,7,7,50,Finished,6,+51.134
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,lawson,Liam Lawson,rb,RB F1 Team,30,6,14,14,49,Lapped,0,+3.291
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,leclerc,Charles Leclerc,ferrari,Ferrari,16,9,4,4,50,Finished,12,+30.678
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,max_verstappen,Max Verstappen,red_bull,Red Bull,1,2,1,1,50,Finished,25,1:21:08.429
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,norris,Lando Norris,mclaren,McLaren,4,1,19,D,50,Disqualified,0,
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,ocon,Esteban Ocon,haas,Haas F1 Team,31,13,9,9,50,Finished,2,+1:00.635
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,piastri,Oscar Piastri,mclaren,McLaren,81,5,20,D,50,Disqualified,0,
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,russell,George Russell,mercedes,Mercedes,63,4,2,2,50,Finished,18,+23.546
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,sainz,Carlos Sainz,williams,Williams,55,3,5,5,50,Finished,10,+34.924
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,stroll,Lance Stroll,aston_martin,Aston Martin,18,12,18,R,0,Retired,0,
+2025,22,2025-11-23,Las Vegas Grand Prix,vegas,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,20,12,12,50,Finished,0,+1:26.974
+2025,23,2025-11-30,Qatar Grand Prix,losail,albon,Alexander Albon,williams,Williams,23,14,11,11,57,Finished,0,+1:06.931
+2025,23,2025-11-30,Qatar Grand Prix,losail,alonso,Fernando Alonso,aston_martin,Aston Martin,14,8,7,7,57,Finished,6,+54.045
+2025,23,2025-11-30,Qatar Grand Prix,losail,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,5,5,5,57,Finished,10,+28.317
+2025,23,2025-11-30,Qatar Grand Prix,losail,bearman,Oliver Bearman,haas,Haas F1 Team,87,13,19,R,41,Retired,0,
+2025,23,2025-11-30,Qatar Grand Prix,losail,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,19,13,13,57,Finished,0,+1:24.812
+2025,23,2025-11-30,Qatar Grand Prix,losail,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,20,14,14,56,Lapped,0,+3.283
+2025,23,2025-11-30,Qatar Grand Prix,losail,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,9,16,16,56,Lapped,0,+4.941
+2025,23,2025-11-30,Qatar Grand Prix,losail,hadjar,Isack Hadjar,rb,RB F1 Team,6,6,18,18,55,Retired,0,
+2025,23,2025-11-30,Qatar Grand Prix,losail,hamilton,Lewis Hamilton,ferrari,Ferrari,44,17,12,12,57,Finished,0,+1:17.730
+2025,23,2025-11-30,Qatar Grand Prix,losail,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,11,20,R,6,Retired,0,
+2025,23,2025-11-30,Qatar Grand Prix,losail,lawson,Liam Lawson,rb,RB F1 Team,30,12,9,9,57,Finished,2,+1:00.073
+2025,23,2025-11-30,Qatar Grand Prix,losail,leclerc,Charles Leclerc,ferrari,Ferrari,16,10,8,8,57,Finished,4,+56.785
+2025,23,2025-11-30,Qatar Grand Prix,losail,max_verstappen,Max Verstappen,red_bull,Red Bull,1,3,1,1,57,Finished,25,1:24:38.241
+2025,23,2025-11-30,Qatar Grand Prix,losail,norris,Lando Norris,mclaren,McLaren,4,2,4,4,57,Finished,12,+23.315
+2025,23,2025-11-30,Qatar Grand Prix,losail,ocon,Esteban Ocon,haas,Haas F1 Team,31,16,15,15,56,Lapped,0,+4.253
+2025,23,2025-11-30,Qatar Grand Prix,losail,piastri,Oscar Piastri,mclaren,McLaren,81,1,2,2,57,Finished,18,+7.995
+2025,23,2025-11-30,Qatar Grand Prix,losail,russell,George Russell,mercedes,Mercedes,63,4,6,6,57,Finished,8,+48.599
+2025,23,2025-11-30,Qatar Grand Prix,losail,sainz,Carlos Sainz,williams,Williams,55,7,3,3,57,Finished,15,+22.665
+2025,23,2025-11-30,Qatar Grand Prix,losail,stroll,Lance Stroll,aston_martin,Aston Martin,18,18,17,17,55,Retired,0,
+2025,23,2025-11-30,Qatar Grand Prix,losail,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,15,10,10,57,Finished,1,+1:01.770
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,albon,Alexander Albon,williams,Williams,23,17,16,16,58,Finished,0,+1:30.327
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,alonso,Fernando Alonso,aston_martin,Aston Martin,14,6,6,6,58,Finished,8,+1:07.562
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,14,15,15,58,Finished,0,+1:24.399
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,bearman,Oliver Bearman,haas,Haas F1 Team,87,11,12,12,58,Finished,0,+1:21.166
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,bortoleto,Gabriel Bortoleto,sauber,Sauber,5,7,11,11,58,Finished,0,+1:21.043
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,20,20,20,57,Lapped,0,+14.003
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,19,19,19,57,Lapped,0,+11.908
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,hadjar,Isack Hadjar,rb,RB F1 Team,6,9,17,17,57,Lapped,0,+1.327
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,hamilton,Lewis Hamilton,ferrari,Ferrari,44,16,8,8,58,Finished,4,+1:12.670
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,hulkenberg,Nico Hülkenberg,sauber,Sauber,27,18,9,9,58,Finished,2,+1:19.014
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,lawson,Liam Lawson,rb,RB F1 Team,30,13,18,18,57,Lapped,0,+4.659
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,leclerc,Charles Leclerc,ferrari,Ferrari,16,5,4,4,58,Finished,12,+23.279
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,1,1,58,Finished,25,1:26:07.469
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,norris,Lando Norris,mclaren,McLaren,4,2,3,3,58,Finished,15,+16.572
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,ocon,Esteban Ocon,haas,Haas F1 Team,31,8,7,7,58,Finished,6,+1:09.876
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,piastri,Oscar Piastri,mclaren,McLaren,81,3,2,2,58,Finished,18,+12.594
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,russell,George Russell,mercedes,Mercedes,63,4,5,5,58,Finished,10,+48.563
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,sainz,Carlos Sainz,williams,Williams,55,12,13,13,58,Finished,0,+1:22.158
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,stroll,Lance Stroll,aston_martin,Aston Martin,18,15,10,10,58,Finished,1,+1:19.523
+2025,24,2025-12-07,Abu Dhabi Grand Prix,yas_marina,tsunoda,Yuki Tsunoda,red_bull,Red Bull,22,10,14,14,58,Finished,0,+1:23.794

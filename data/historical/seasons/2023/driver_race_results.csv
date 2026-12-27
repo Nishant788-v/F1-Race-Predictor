@@ -1,0 +1,441 @@
+season,round,race_date,race_name,circuit_id,driver_id,driver_name,constructor_id,constructor_name,car_number,grid,finish_position,position_text,laps,status,points,finish_time
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,albon,Alexander Albon,williams,Williams,23,15,10,10,57,Finished,1,+1:29.774
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,alonso,Fernando Alonso,aston_martin,Aston Martin,14,5,3,3,57,Finished,15,+38.637
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,12,8,8,57,Finished,4,+1:12.647
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,de_vries,Nyck de Vries,alphatauri,AlphaTauri,21,19,14,14,56,Lapped,0,+22.523
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,20,9,9,57,Finished,2,+1:13.753
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,hamilton,Lewis Hamilton,mercedes,Mercedes,44,7,5,5,57,Finished,10,+50.977
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,10,15,15,56,Lapped,0,+38.911
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,17,13,13,56,Lapped,0,+16.757
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,leclerc,Charles Leclerc,ferrari,Ferrari,16,3,19,R,39,Retired,0,
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,1,1,57,Finished,25,1:33:56.736
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,norris,Lando Norris,mclaren,McLaren,4,11,17,17,55,Lapped,0,+6.636
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,9,18,R,41,Retired,0,
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,perez,Sergio Pérez,red_bull,Red Bull,11,2,2,2,57,Finished,18,+11.987
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,piastri,Oscar Piastri,mclaren,McLaren,81,18,20,R,13,Retired,0,
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,russell,George Russell,mercedes,Mercedes,63,6,7,7,57,Finished,6,+55.873
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,sainz,Carlos Sainz,ferrari,Ferrari,55,4,4,4,57,Finished,12,+48.052
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,sargeant,Logan Sargeant,williams,Williams,2,16,12,12,56,Lapped,0,+1.136
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,stroll,Lance Stroll,aston_martin,Aston Martin,18,8,6,6,57,Finished,8,+54.502
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,14,11,11,57,Finished,0,+1:30.870
+2023,1,2023-03-05,Bahrain Grand Prix,bahrain,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,13,16,16,56,Lapped,0,+39.649
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,albon,Alexander Albon,williams,Williams,23,17,19,R,27,Retired,0,
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,alonso,Fernando Alonso,aston_martin,Aston Martin,14,2,3,3,50,Finished,15,+20.728
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,14,18,18,49,Lapped,0,+29.584
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,de_vries,Nyck de Vries,alphatauri,AlphaTauri,21,18,14,14,50,Finished,0,+1:17.478
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,9,9,9,50,Finished,2,+54.747
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,hamilton,Lewis Hamilton,mercedes,Mercedes,44,7,5,5,50,Finished,10,+31.065
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,10,12,12,50,Finished,0,+1:10.588
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,13,10,10,50,Finished,1,+1:04.826
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,leclerc,Charles Leclerc,ferrari,Ferrari,16,12,7,7,50,Finished,6,+43.162
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,max_verstappen,Max Verstappen,red_bull,Red Bull,1,15,2,2,50,Finished,19,+5.355
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,norris,Lando Norris,mclaren,McLaren,4,19,17,17,50,Finished,0,+1:26.445
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,6,8,8,50,Finished,4,+52.832
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,perez,Sergio Pérez,red_bull,Red Bull,11,1,1,1,50,Finished,25,1:21:14.894
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,piastri,Oscar Piastri,mclaren,McLaren,81,8,15,15,50,Finished,0,+1:25.021
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,russell,George Russell,mercedes,Mercedes,63,3,4,4,50,Finished,12,+25.866
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,sainz,Carlos Sainz,ferrari,Ferrari,55,4,6,6,50,Finished,8,+35.876
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,sargeant,Logan Sargeant,williams,Williams,2,20,16,16,50,Finished,0,+1:26.293
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,stroll,Lance Stroll,aston_martin,Aston Martin,18,5,20,R,16,Retired,0,
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,16,11,11,50,Finished,0,+1:07.494
+2023,2,2023-03-19,Saudi Arabian Grand Prix,jeddah,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,11,13,13,50,Finished,0,+1:16.060
+2023,3,2023-04-02,Australian Grand Prix,albert_park,albon,Alexander Albon,williams,Williams,23,8,19,R,6,Retired,0,
+2023,3,2023-04-02,Australian Grand Prix,albert_park,alonso,Fernando Alonso,aston_martin,Aston Martin,14,4,3,3,58,Finished,15,+0.769
+2023,3,2023-04-02,Australian Grand Prix,albert_park,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,19,11,11,58,Finished,0,+6.513
+2023,3,2023-04-02,Australian Grand Prix,albert_park,de_vries,Nyck de Vries,alphatauri,AlphaTauri,21,15,15,15,56,Retired,0,
+2023,3,2023-04-02,Australian Grand Prix,albert_park,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,9,13,13,56,Retired,0,
+2023,3,2023-04-02,Australian Grand Prix,albert_park,hamilton,Lewis Hamilton,mercedes,Mercedes,44,3,2,2,58,Finished,18,+0.179
+2023,3,2023-04-02,Australian Grand Prix,albert_park,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,10,7,7,58,Finished,6,+4.939
+2023,3,2023-04-02,Australian Grand Prix,albert_park,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,14,17,17,52,Retired,0,
+2023,3,2023-04-02,Australian Grand Prix,albert_park,leclerc,Charles Leclerc,ferrari,Ferrari,16,7,20,R,0,Retired,0,
+2023,3,2023-04-02,Australian Grand Prix,albert_park,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,1,1,58,Finished,25,2:32:38.371
+2023,3,2023-04-02,Australian Grand Prix,albert_park,norris,Lando Norris,mclaren,McLaren,4,13,6,6,58,Finished,8,+3.701
+2023,3,2023-04-02,Australian Grand Prix,albert_park,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,11,14,14,56,Retired,0,
+2023,3,2023-04-02,Australian Grand Prix,albert_park,perez,Sergio Pérez,red_bull,Red Bull,11,20,5,5,58,Finished,11,+3.320
+2023,3,2023-04-02,Australian Grand Prix,albert_park,piastri,Oscar Piastri,mclaren,McLaren,81,16,8,8,58,Finished,4,+5.382
+2023,3,2023-04-02,Australian Grand Prix,albert_park,russell,George Russell,mercedes,Mercedes,63,2,18,R,17,Retired,0,
+2023,3,2023-04-02,Australian Grand Prix,albert_park,sainz,Carlos Sainz,ferrari,Ferrari,55,5,12,12,58,Finished,0,+6.594
+2023,3,2023-04-02,Australian Grand Prix,albert_park,sargeant,Logan Sargeant,williams,Williams,2,18,16,16,56,Retired,0,
+2023,3,2023-04-02,Australian Grand Prix,albert_park,stroll,Lance Stroll,aston_martin,Aston Martin,18,6,4,4,58,Finished,12,+3.082
+2023,3,2023-04-02,Australian Grand Prix,albert_park,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,12,10,10,58,Finished,1,+6.052
+2023,3,2023-04-02,Australian Grand Prix,albert_park,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,17,9,9,58,Finished,2,+5.713
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,albon,Alexander Albon,williams,Williams,23,12,12,12,51,Finished,0,+1:28.623
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,alonso,Fernando Alonso,aston_martin,Aston Martin,14,6,4,4,51,Finished,12,+22.024
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,13,18,18,50,Lapped,0,+19.098
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,de_vries,Nyck de Vries,alphatauri,AlphaTauri,21,18,20,R,9,Retired,0,
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,17,14,14,51,Finished,0,+1:31.332
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,hamilton,Lewis Hamilton,mercedes,Mercedes,44,5,6,6,51,Finished,8,+46.145
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,20,17,17,50,Lapped,0,+9.937
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,16,13,13,51,Finished,0,+1:29.729
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,leclerc,Charles Leclerc,ferrari,Ferrari,16,1,3,3,51,Finished,15,+21.217
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,max_verstappen,Max Verstappen,red_bull,Red Bull,1,2,2,2,51,Finished,18,+2.137
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,norris,Lando Norris,mclaren,McLaren,4,7,9,9,51,Finished,2,+1:20.376
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,19,15,15,51,Finished,0,+1:37.794
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,perez,Sergio Pérez,red_bull,Red Bull,11,3,1,1,51,Finished,25,1:32:42.436
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,piastri,Oscar Piastri,mclaren,McLaren,81,10,11,11,51,Finished,0,+1:26.501
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,russell,George Russell,mercedes,Mercedes,63,11,8,8,51,Finished,5,+1:14.240
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,sainz,Carlos Sainz,ferrari,Ferrari,55,4,5,5,51,Finished,10,+45.491
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,sargeant,Logan Sargeant,williams,Williams,2,14,16,16,51,Finished,0,+1:40.943
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,stroll,Lance Stroll,aston_martin,Aston Martin,18,9,7,7,51,Finished,6,+51.617
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,8,10,10,51,Finished,1,+1:23.862
+2023,4,2023-04-30,Azerbaijan Grand Prix,baku,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,15,19,R,36,Retired,0,
+2023,5,2023-05-07,Miami Grand Prix,miami,albon,Alexander Albon,williams,Williams,23,11,14,14,57,Finished,0,+1:12.861
+2023,5,2023-05-07,Miami Grand Prix,miami,alonso,Fernando Alonso,aston_martin,Aston Martin,14,2,3,3,57,Finished,15,+26.305
+2023,5,2023-05-07,Miami Grand Prix,miami,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,10,13,13,57,Finished,0,+1:11.637
+2023,5,2023-05-07,Miami Grand Prix,miami,de_vries,Nyck de Vries,alphatauri,AlphaTauri,21,15,18,18,57,Finished,0,+1:28.949
+2023,5,2023-05-07,Miami Grand Prix,miami,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,5,8,8,57,Finished,4,+55.670
+2023,5,2023-05-07,Miami Grand Prix,miami,hamilton,Lewis Hamilton,mercedes,Mercedes,44,13,6,6,57,Finished,8,+51.249
+2023,5,2023-05-07,Miami Grand Prix,miami,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,12,15,15,57,Finished,0,+1:14.950
+2023,5,2023-05-07,Miami Grand Prix,miami,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,4,10,10,57,Finished,1,+1:02.945
+2023,5,2023-05-07,Miami Grand Prix,miami,leclerc,Charles Leclerc,ferrari,Ferrari,16,7,7,7,57,Finished,6,+52.988
+2023,5,2023-05-07,Miami Grand Prix,miami,max_verstappen,Max Verstappen,red_bull,Red Bull,1,9,1,1,57,Finished,26,1:27:38.241
+2023,5,2023-05-07,Miami Grand Prix,miami,norris,Lando Norris,mclaren,McLaren,4,16,17,17,57,Finished,0,+1:27.717
+2023,5,2023-05-07,Miami Grand Prix,miami,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,8,9,9,57,Finished,2,+58.123
+2023,5,2023-05-07,Miami Grand Prix,miami,perez,Sergio Pérez,red_bull,Red Bull,11,1,2,2,57,Finished,18,+5.384
+2023,5,2023-05-07,Miami Grand Prix,miami,piastri,Oscar Piastri,mclaren,McLaren,81,19,19,19,56,Lapped,0,+20.510
+2023,5,2023-05-07,Miami Grand Prix,miami,russell,George Russell,mercedes,Mercedes,63,6,4,4,57,Finished,12,+33.229
+2023,5,2023-05-07,Miami Grand Prix,miami,sainz,Carlos Sainz,ferrari,Ferrari,55,3,5,5,57,Finished,10,+42.511
+2023,5,2023-05-07,Miami Grand Prix,miami,sargeant,Logan Sargeant,williams,Williams,2,20,20,20,56,Lapped,0,+34.388
+2023,5,2023-05-07,Miami Grand Prix,miami,stroll,Lance Stroll,aston_martin,Aston Martin,18,18,12,12,57,Finished,0,+1:04.754
+2023,5,2023-05-07,Miami Grand Prix,miami,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,17,11,11,57,Finished,0,+1:04.309
+2023,5,2023-05-07,Miami Grand Prix,miami,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,14,16,16,57,Finished,0,+1:18.440
+2023,6,2023-05-28,Monaco Grand Prix,monaco,albon,Alexander Albon,williams,Williams,23,13,14,14,77,Lapped,0,+1:19.210
+2023,6,2023-05-28,Monaco Grand Prix,monaco,alonso,Fernando Alonso,aston_martin,Aston Martin,14,2,2,2,78,Finished,18,+27.921
+2023,6,2023-05-28,Monaco Grand Prix,monaco,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,15,11,11,77,Lapped,0,+28.963
+2023,6,2023-05-28,Monaco Grand Prix,monaco,de_vries,Nyck de Vries,alphatauri,AlphaTauri,21,12,12,12,77,Lapped,0,+57.317
+2023,6,2023-05-28,Monaco Grand Prix,monaco,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,7,7,7,78,Finished,6,+1:02.362
+2023,6,2023-05-28,Monaco Grand Prix,monaco,hamilton,Lewis Hamilton,mercedes,Mercedes,44,5,4,4,78,Finished,13,+39.062
+2023,6,2023-05-28,Monaco Grand Prix,monaco,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,18,17,17,76,Lapped,0,+58.506
+2023,6,2023-05-28,Monaco Grand Prix,monaco,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,17,19,19,70,Retired,0,
+2023,6,2023-05-28,Monaco Grand Prix,monaco,leclerc,Charles Leclerc,ferrari,Ferrari,16,6,6,6,78,Finished,8,+1:01.890
+2023,6,2023-05-28,Monaco Grand Prix,monaco,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,1,1,78,Finished,25,1:48:51.980
+2023,6,2023-05-28,Monaco Grand Prix,monaco,norris,Lando Norris,mclaren,McLaren,4,10,9,9,77,Lapped,2,+4.061
+2023,6,2023-05-28,Monaco Grand Prix,monaco,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,3,3,3,78,Finished,15,+36.990
+2023,6,2023-05-28,Monaco Grand Prix,monaco,perez,Sergio Pérez,red_bull,Red Bull,11,20,16,16,76,Lapped,0,+49.024
+2023,6,2023-05-28,Monaco Grand Prix,monaco,piastri,Oscar Piastri,mclaren,McLaren,81,11,10,10,77,Lapped,1,+13.959
+2023,6,2023-05-28,Monaco Grand Prix,monaco,russell,George Russell,mercedes,Mercedes,63,8,5,5,78,Finished,10,+56.284
+2023,6,2023-05-28,Monaco Grand Prix,monaco,sainz,Carlos Sainz,ferrari,Ferrari,55,4,8,8,78,Finished,4,+1:03.391
+2023,6,2023-05-28,Monaco Grand Prix,monaco,sargeant,Logan Sargeant,williams,Williams,2,16,18,18,76,Lapped,0,+1:17.983
+2023,6,2023-05-28,Monaco Grand Prix,monaco,stroll,Lance Stroll,aston_martin,Aston Martin,18,14,20,R,53,Retired,0,
+2023,6,2023-05-28,Monaco Grand Prix,monaco,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,9,15,15,76,Lapped,0,+7.545
+2023,6,2023-05-28,Monaco Grand Prix,monaco,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,19,13,13,77,Lapped,0,+1:11.852
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,albon,Alexander Albon,williams,Williams,23,18,16,16,65,Lapped,0,+27.708
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,alonso,Fernando Alonso,aston_martin,Aston Martin,14,8,7,7,66,Finished,6,+1:04.127
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,16,19,19,65,Lapped,0,+49.943
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,de_vries,Nyck de Vries,alphatauri,AlphaTauri,21,14,14,14,65,Lapped,0,+5.327
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,10,10,10,66,Finished,1,+1:13.530
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,hamilton,Lewis Hamilton,mercedes,Mercedes,44,4,2,2,66,Finished,18,+24.090
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,7,15,15,65,Lapped,0,+17.297
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,17,18,18,65,Lapped,0,+38.080
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,leclerc,Charles Leclerc,ferrari,Ferrari,16,19,11,11,66,Finished,0,+1:14.419
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,1,1,66,Finished,26,1:27:57.940
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,norris,Lando Norris,mclaren,McLaren,4,3,17,17,65,Lapped,0,+30.390
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,6,8,8,66,Finished,4,+1:09.242
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,perez,Sergio Pérez,red_bull,Red Bull,11,11,4,4,66,Finished,12,+35.812
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,piastri,Oscar Piastri,mclaren,McLaren,81,9,13,13,65,Lapped,0,+4.275
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,russell,George Russell,mercedes,Mercedes,63,12,3,3,66,Finished,15,+32.389
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,sainz,Carlos Sainz,ferrari,Ferrari,55,2,5,5,66,Finished,10,+45.698
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,sargeant,Logan Sargeant,williams,Williams,2,20,20,20,65,Lapped,0,+51.677
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,stroll,Lance Stroll,aston_martin,Aston Martin,18,5,6,6,66,Finished,8,+1:03.320
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,15,12,12,66,Finished,0,+1:15.416
+2023,7,2023-06-04,Spanish Grand Prix,catalunya,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,13,9,9,66,Finished,2,+1:11.878
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,albon,Alexander Albon,williams,Williams,23,9,7,7,70,Finished,6,+1:00.813
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,alonso,Fernando Alonso,aston_martin,Aston Martin,14,2,2,2,70,Finished,18,+9.570
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,14,10,10,70,Finished,1,+1:04.432
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,de_vries,Nyck de Vries,alphatauri,AlphaTauri,21,17,18,18,69,Lapped,0,+1:14.967
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,15,12,12,70,Finished,0,+1:05.249
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,hamilton,Lewis Hamilton,mercedes,Mercedes,44,3,3,3,70,Finished,15,+14.168
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,5,15,15,69,Lapped,0,+16.943
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,13,17,17,69,Lapped,0,+1:10.259
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,leclerc,Charles Leclerc,ferrari,Ferrari,16,10,4,4,70,Finished,12,+18.648
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,1,1,70,Finished,25,1:33:58.348
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,norris,Lando Norris,mclaren,McLaren,4,7,13,13,70,Finished,0,+1:08.363
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,6,8,8,70,Finished,4,+1:01.692
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,perez,Sergio Pérez,red_bull,Red Bull,11,12,6,6,70,Finished,9,+51.028
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,piastri,Oscar Piastri,mclaren,McLaren,81,8,11,11,70,Finished,0,+1:05.101
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,russell,George Russell,mercedes,Mercedes,63,4,19,R,53,Retired,0,
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,sainz,Carlos Sainz,ferrari,Ferrari,55,11,5,5,70,Finished,10,+21.540
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,sargeant,Logan Sargeant,williams,Williams,2,18,20,R,6,Retired,0,
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,stroll,Lance Stroll,aston_martin,Aston Martin,18,16,9,9,70,Finished,2,+1:04.402
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,19,14,14,70,Finished,0,+1:13.423
+2023,8,2023-06-18,Canadian Grand Prix,villeneuve,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,20,16,16,69,Lapped,0,+17.377
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,albon,Alexander Albon,williams,Williams,23,10,11,11,71,Finished,0,+1:19.767
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,alonso,Fernando Alonso,aston_martin,Aston Martin,14,7,5,5,71,Finished,10,+30.317
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,14,15,15,70,Lapped,0,+42.777
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,de_vries,Nyck de Vries,alphatauri,AlphaTauri,21,20,17,17,70,Lapped,0,+49.703
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,9,10,10,71,Finished,1,+1:07.667
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,hamilton,Lewis Hamilton,mercedes,Mercedes,44,5,8,8,71,Finished,4,+49.196
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,8,20,R,12,Retired,0,
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,19,18,18,70,Lapped,0,+56.653
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,leclerc,Charles Leclerc,ferrari,Ferrari,16,2,2,2,71,Finished,18,+5.155
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,1,1,71,Finished,26,1:25:33.607
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,norris,Lando Norris,mclaren,McLaren,4,4,4,4,71,Finished,12,+26.327
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,12,14,14,70,Lapped,0,+42.140
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,perez,Sergio Pérez,red_bull,Red Bull,11,15,3,3,71,Finished,15,+17.188
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,piastri,Oscar Piastri,mclaren,McLaren,81,13,16,16,70,Lapped,0,+46.569
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,russell,George Russell,mercedes,Mercedes,63,11,7,7,71,Finished,6,+48.403
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,sainz,Carlos Sainz,ferrari,Ferrari,55,3,6,6,71,Finished,8,+31.377
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,sargeant,Logan Sargeant,williams,Williams,2,18,13,13,70,Lapped,0,+31.384
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,stroll,Lance Stroll,aston_martin,Aston Martin,18,6,9,9,71,Finished,2,+59.043
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,16,19,19,70,Lapped,0,+59.873
+2023,9,2023-07-02,Austrian Grand Prix,red_bull_ring,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,17,12,12,70,Lapped,0,+24.633
+2023,10,2023-07-09,British Grand Prix,silverstone,albon,Alexander Albon,williams,Williams,23,8,8,8,52,Finished,4,+17.878
+2023,10,2023-07-09,British Grand Prix,silverstone,alonso,Fernando Alonso,aston_martin,Aston Martin,14,9,7,7,52,Finished,6,+17.193
+2023,10,2023-07-09,British Grand Prix,silverstone,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,20,12,12,52,Finished,0,+25.830
+2023,10,2023-07-09,British Grand Prix,silverstone,de_vries,Nyck de Vries,alphatauri,AlphaTauri,21,18,17,17,52,Finished,0,+33.128
+2023,10,2023-07-09,British Grand Prix,silverstone,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,10,18,18,46,Retired,0,
+2023,10,2023-07-09,British Grand Prix,silverstone,hamilton,Lewis Hamilton,mercedes,Mercedes,44,7,3,3,52,Finished,15,+6.783
+2023,10,2023-07-09,British Grand Prix,silverstone,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,11,13,13,52,Finished,0,+26.663
+2023,10,2023-07-09,British Grand Prix,silverstone,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,19,19,R,31,Retired,0,
+2023,10,2023-07-09,British Grand Prix,silverstone,leclerc,Charles Leclerc,ferrari,Ferrari,16,4,9,9,52,Finished,2,+18.689
+2023,10,2023-07-09,British Grand Prix,silverstone,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,1,1,52,Finished,26,1:25:16.938
+2023,10,2023-07-09,British Grand Prix,silverstone,norris,Lando Norris,mclaren,McLaren,4,2,2,2,52,Finished,18,+3.798
+2023,10,2023-07-09,British Grand Prix,silverstone,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,13,20,R,9,Retired,0,
+2023,10,2023-07-09,British Grand Prix,silverstone,perez,Sergio Pérez,red_bull,Red Bull,11,15,6,6,52,Finished,8,+12.882
+2023,10,2023-07-09,British Grand Prix,silverstone,piastri,Oscar Piastri,mclaren,McLaren,81,3,4,4,52,Finished,12,+7.776
+2023,10,2023-07-09,British Grand Prix,silverstone,russell,George Russell,mercedes,Mercedes,63,6,5,5,52,Finished,10,+11.206
+2023,10,2023-07-09,British Grand Prix,silverstone,sainz,Carlos Sainz,ferrari,Ferrari,55,5,10,10,52,Finished,1,+19.448
+2023,10,2023-07-09,British Grand Prix,silverstone,sargeant,Logan Sargeant,williams,Williams,2,14,11,11,52,Finished,0,+23.632
+2023,10,2023-07-09,British Grand Prix,silverstone,stroll,Lance Stroll,aston_martin,Aston Martin,18,12,14,14,52,Finished,0,+27.483
+2023,10,2023-07-09,British Grand Prix,silverstone,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,16,16,16,52,Finished,0,+31.225
+2023,10,2023-07-09,British Grand Prix,silverstone,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,17,15,15,52,Finished,0,+29.820
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,albon,Alexander Albon,williams,Williams,23,16,11,11,69,Lapped,0,+29.087
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,alonso,Fernando Alonso,aston_martin,Aston Martin,14,8,9,9,70,Finished,2,+1:15.709
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,7,12,12,69,Lapped,0,+30.079
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,15,20,R,1,Retired,0,
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,hamilton,Lewis Hamilton,mercedes,Mercedes,44,1,4,4,70,Finished,12,+39.134
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,10,14,14,69,Lapped,0,+51.298
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,19,17,17,69,Lapped,0,+1:22.351
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,leclerc,Charles Leclerc,ferrari,Ferrari,16,6,7,7,70,Finished,6,+1:10.317
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,max_verstappen,Max Verstappen,red_bull,Red Bull,1,2,1,1,70,Finished,26,1:38:08.634
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,norris,Lando Norris,mclaren,McLaren,4,3,2,2,70,Finished,18,+33.731
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,12,19,R,2,Retired,0,
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,perez,Sergio Pérez,red_bull,Red Bull,11,9,3,3,70,Finished,15,+37.603
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,piastri,Oscar Piastri,mclaren,McLaren,81,4,5,5,70,Finished,10,+1:02.572
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,ricciardo,Daniel Ricciardo,alphatauri,AlphaTauri,3,13,13,13,69,Lapped,0,+36.257
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,russell,George Russell,mercedes,Mercedes,63,18,6,6,70,Finished,8,+1:05.825
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,sainz,Carlos Sainz,ferrari,Ferrari,55,11,8,8,70,Finished,4,+1:11.073
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,sargeant,Logan Sargeant,williams,Williams,2,20,18,18,67,Retired,0,
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,stroll,Lance Stroll,aston_martin,Aston Martin,18,14,10,10,69,Lapped,1,+14.615
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,17,15,15,69,Lapped,0,+51.543
+2023,11,2023-07-23,Hungarian Grand Prix,hungaroring,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,5,16,16,69,Lapped,0,+1:00.491
+2023,12,2023-07-30,Belgian Grand Prix,spa,albon,Alexander Albon,williams,Williams,23,15,14,14,44,Finished,0,+1:36.184
+2023,12,2023-07-30,Belgian Grand Prix,spa,alonso,Fernando Alonso,aston_martin,Aston Martin,14,9,5,5,44,Finished,10,+56.184
+2023,12,2023-07-30,Belgian Grand Prix,spa,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,13,12,12,44,Finished,0,+1:25.191
+2023,12,2023-07-30,Belgian Grand Prix,spa,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,12,11,11,44,Finished,0,+1:23.084
+2023,12,2023-07-30,Belgian Grand Prix,spa,hamilton,Lewis Hamilton,mercedes,Mercedes,44,3,4,4,44,Finished,13,+49.671
+2023,12,2023-07-30,Belgian Grand Prix,spa,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,20,18,18,44,Finished,0,+1:50.450
+2023,12,2023-07-30,Belgian Grand Prix,spa,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,16,15,15,44,Finished,0,+1:41.754
+2023,12,2023-07-30,Belgian Grand Prix,spa,leclerc,Charles Leclerc,ferrari,Ferrari,16,1,3,3,44,Finished,15,+32.259
+2023,12,2023-07-30,Belgian Grand Prix,spa,max_verstappen,Max Verstappen,red_bull,Red Bull,1,6,1,1,44,Finished,25,1:22:30.450
+2023,12,2023-07-30,Belgian Grand Prix,spa,norris,Lando Norris,mclaren,McLaren,4,7,7,7,44,Finished,6,+1:13.719
+2023,12,2023-07-30,Belgian Grand Prix,spa,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,14,8,8,44,Finished,4,+1:14.719
+2023,12,2023-07-30,Belgian Grand Prix,spa,perez,Sergio Pérez,red_bull,Red Bull,11,2,2,2,44,Finished,18,+22.305
+2023,12,2023-07-30,Belgian Grand Prix,spa,piastri,Oscar Piastri,mclaren,McLaren,81,5,20,R,0,Retired,0,
+2023,12,2023-07-30,Belgian Grand Prix,spa,ricciardo,Daniel Ricciardo,alphatauri,AlphaTauri,3,19,16,16,44,Finished,0,+1:43.071
+2023,12,2023-07-30,Belgian Grand Prix,spa,russell,George Russell,mercedes,Mercedes,63,8,6,6,44,Finished,8,+1:03.101
+2023,12,2023-07-30,Belgian Grand Prix,spa,sainz,Carlos Sainz,ferrari,Ferrari,55,4,19,R,23,Retired,0,
+2023,12,2023-07-30,Belgian Grand Prix,spa,sargeant,Logan Sargeant,williams,Williams,2,18,17,17,44,Finished,0,+1:44.476
+2023,12,2023-07-30,Belgian Grand Prix,spa,stroll,Lance Stroll,aston_martin,Aston Martin,18,10,9,9,44,Finished,2,+1:19.340
+2023,12,2023-07-30,Belgian Grand Prix,spa,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,11,10,10,44,Finished,1,+1:20.221
+2023,12,2023-07-30,Belgian Grand Prix,spa,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,17,13,13,44,Finished,0,+1:35.441
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,albon,Alexander Albon,williams,Williams,23,4,8,8,72,Finished,4,+15.155
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,alonso,Fernando Alonso,aston_martin,Aston Martin,14,5,2,2,72,Finished,19,+3.744
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,18,14,14,72,Finished,0,+27.388
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,12,3,3,72,Finished,15,+7.058
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,hamilton,Lewis Hamilton,mercedes,Mercedes,44,13,6,6,72,Finished,8,+13.209
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,14,12,12,72,Finished,0,+20.840
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,0,16,16,72,Finished,0,+31.410
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,lawson,Liam Lawson,alphatauri,AlphaTauri,40,19,13,13,72,Finished,0,+26.147
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,leclerc,Charles Leclerc,ferrari,Ferrari,16,9,19,R,41,Undertray,0,
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,1,1,72,Finished,25,2:24:04.411
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,norris,Lando Norris,mclaren,McLaren,4,2,7,7,72,Finished,6,+13.232
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,16,10,10,72,Finished,1,+18.346
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,perez,Sergio Pérez,red_bull,Red Bull,11,7,4,4,72,Finished,12,+10.068
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,piastri,Oscar Piastri,mclaren,McLaren,81,8,9,9,72,Finished,2,+16.580
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,russell,George Russell,mercedes,Mercedes,63,3,17,17,72,Finished,0,+55.754
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,sainz,Carlos Sainz,ferrari,Ferrari,55,6,5,5,72,Finished,10,+12.541
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,sargeant,Logan Sargeant,williams,Williams,2,10,20,R,14,Accident,0,
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,stroll,Lance Stroll,aston_martin,Aston Martin,18,11,11,11,72,Finished,0,+20.087
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,17,15,15,72,Finished,0,+29.893
+2023,13,2023-08-27,Dutch Grand Prix,zandvoort,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,15,18,R,62,Accident,0,
+2023,14,2023-09-03,Italian Grand Prix,monza,albon,Alexander Albon,williams,Williams,23,6,7,7,51,Finished,6,+45.106
+2023,14,2023-09-03,Italian Grand Prix,monza,alonso,Fernando Alonso,aston_martin,Aston Martin,14,10,9,9,51,Finished,2,+46.294
+2023,14,2023-09-03,Italian Grand Prix,monza,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,14,10,10,51,Finished,1,+1:04.056
+2023,14,2023-09-03,Italian Grand Prix,monza,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,17,15,15,51,Finished,0,+1:22.510
+2023,14,2023-09-03,Italian Grand Prix,monza,hamilton,Lewis Hamilton,mercedes,Mercedes,44,8,6,6,51,Finished,8,+42.679
+2023,14,2023-09-03,Italian Grand Prix,monza,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,13,17,17,50,Lapped,0,+2.093
+2023,14,2023-09-03,Italian Grand Prix,monza,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,19,18,18,50,Lapped,0,+12.624
+2023,14,2023-09-03,Italian Grand Prix,monza,lawson,Liam Lawson,alphatauri,AlphaTauri,40,12,11,11,51,Finished,0,+1:10.638
+2023,14,2023-09-03,Italian Grand Prix,monza,leclerc,Charles Leclerc,ferrari,Ferrari,16,3,4,4,51,Finished,12,+11.377
+2023,14,2023-09-03,Italian Grand Prix,monza,max_verstappen,Max Verstappen,red_bull,Red Bull,1,2,1,1,51,Finished,25,1:13:41.143
+2023,14,2023-09-03,Italian Grand Prix,monza,norris,Lando Norris,mclaren,McLaren,4,9,8,8,51,Finished,4,+45.449
+2023,14,2023-09-03,Italian Grand Prix,monza,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,18,19,R,39,Retired,0,
+2023,14,2023-09-03,Italian Grand Prix,monza,perez,Sergio Pérez,red_bull,Red Bull,11,5,2,2,51,Finished,18,+6.064
+2023,14,2023-09-03,Italian Grand Prix,monza,piastri,Oscar Piastri,mclaren,McLaren,81,7,12,12,51,Finished,0,+1:13.074
+2023,14,2023-09-03,Italian Grand Prix,monza,russell,George Russell,mercedes,Mercedes,63,4,5,5,51,Finished,10,+23.028
+2023,14,2023-09-03,Italian Grand Prix,monza,sainz,Carlos Sainz,ferrari,Ferrari,55,1,3,3,51,Finished,15,+11.193
+2023,14,2023-09-03,Italian Grand Prix,monza,sargeant,Logan Sargeant,williams,Williams,2,15,13,13,51,Finished,0,+1:18.557
+2023,14,2023-09-03,Italian Grand Prix,monza,stroll,Lance Stroll,aston_martin,Aston Martin,18,20,16,16,51,Finished,0,+1:27.266
+2023,14,2023-09-03,Italian Grand Prix,monza,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,11,20,W,0,Did not start,0,
+2023,14,2023-09-03,Italian Grand Prix,monza,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,16,14,14,51,Finished,0,+1:20.164
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,albon,Alexander Albon,williams,Williams,23,14,11,11,62,Finished,0,+1:13.417
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,alonso,Fernando Alonso,aston_martin,Aston Martin,14,7,15,15,62,Finished,0,+1:27.603
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,16,17,R,51,Retired,0,
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,12,6,6,62,Finished,8,+38.441
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,hamilton,Lewis Hamilton,mercedes,Mercedes,44,5,3,3,62,Finished,16,+1.269
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,9,13,13,62,Finished,0,+1:26.201
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,6,10,10,62,Finished,1,+1:12.116
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,lawson,Liam Lawson,alphatauri,AlphaTauri,40,10,9,9,62,Finished,2,+1:05.918
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,leclerc,Charles Leclerc,ferrari,Ferrari,16,3,4,4,62,Finished,12,+21.177
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,max_verstappen,Max Verstappen,red_bull,Red Bull,1,11,5,5,62,Finished,10,+21.441
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,norris,Lando Norris,mclaren,McLaren,4,4,2,2,62,Finished,18,+0.812
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,8,18,R,42,Retired,0,
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,perez,Sergio Pérez,red_bull,Red Bull,11,13,8,8,62,Finished,4,+59.534
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,piastri,Oscar Piastri,mclaren,McLaren,81,17,7,7,62,Finished,6,+41.479
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,russell,George Russell,mercedes,Mercedes,63,2,16,16,61,Retired,0,
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,sainz,Carlos Sainz,ferrari,Ferrari,55,1,1,1,62,Finished,25,1:46:37.418
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,sargeant,Logan Sargeant,williams,Williams,2,18,14,14,62,Finished,0,+1:26.889
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,stroll,Lance Stroll,aston_martin,Aston Martin,18,0,20,W,0,Withdrew,0,
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,15,19,R,0,Retired,0,
+2023,15,2023-09-17,Singapore Grand Prix,marina_bay,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,19,12,12,62,Finished,0,+1:23.649
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,albon,Alexander Albon,williams,Williams,23,13,16,R,26,Retired,0,
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,alonso,Fernando Alonso,aston_martin,Aston Martin,14,10,8,8,53,Finished,4,+1:14.725
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,16,20,R,7,Retired,0,
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,12,10,10,53,Finished,1,+1:23.155
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,hamilton,Lewis Hamilton,mercedes,Mercedes,44,7,5,5,53,Finished,10,+49.376
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,18,14,14,52,Lapped,0,+9.598
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,15,15,15,52,Lapped,0,+29.570
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,lawson,Liam Lawson,alphatauri,AlphaTauri,40,11,11,11,52,Lapped,0,+3.089
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,leclerc,Charles Leclerc,ferrari,Ferrari,16,4,4,4,53,Finished,12,+43.998
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,1,1,53,Finished,26,1:30:58.421
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,norris,Lando Norris,mclaren,McLaren,4,3,2,2,53,Finished,18,+19.387
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,14,9,9,53,Finished,2,+1:19.678
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,perez,Sergio Pérez,red_bull,Red Bull,11,5,19,R,15,Retired,0,
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,piastri,Oscar Piastri,mclaren,McLaren,81,2,3,3,53,Finished,15,+36.494
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,russell,George Russell,mercedes,Mercedes,63,8,7,7,53,Finished,6,+57.659
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,sainz,Carlos Sainz,ferrari,Ferrari,55,6,6,6,53,Finished,8,+50.221
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,sargeant,Logan Sargeant,williams,Williams,2,20,17,R,22,Retired,0,
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,stroll,Lance Stroll,aston_martin,Aston Martin,18,17,18,R,20,Retired,0,
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,9,12,12,52,Lapped,0,+3.974
+2023,16,2023-09-24,Japanese Grand Prix,suzuka,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,19,13,13,52,Lapped,0,+6.340
+2023,17,2023-10-08,Qatar Grand Prix,losail,albon,Alexander Albon,williams,Williams,23,13,13,13,57,Finished,0,+1:31.014
+2023,17,2023-10-08,Qatar Grand Prix,losail,alonso,Fernando Alonso,aston_martin,Aston Martin,14,4,6,6,57,Finished,8,+49.032
+2023,17,2023-10-08,Qatar Grand Prix,losail,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,9,8,8,57,Finished,4,+1:06.563
+2023,17,2023-10-08,Qatar Grand Prix,losail,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,7,12,12,57,Finished,0,+1:22.300
+2023,17,2023-10-08,Qatar Grand Prix,losail,hamilton,Lewis Hamilton,mercedes,Mercedes,44,3,19,R,0,Retired,0,
+2023,17,2023-10-08,Qatar Grand Prix,losail,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,14,16,16,56,Lapped,0,+15.085
+2023,17,2023-10-08,Qatar Grand Prix,losail,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,18,14,14,56,Lapped,0,+1.246
+2023,17,2023-10-08,Qatar Grand Prix,losail,lawson,Liam Lawson,alphatauri,AlphaTauri,40,17,17,17,56,Lapped,0,+27.108
+2023,17,2023-10-08,Qatar Grand Prix,losail,leclerc,Charles Leclerc,ferrari,Ferrari,16,5,5,5,57,Finished,10,+38.976
+2023,17,2023-10-08,Qatar Grand Prix,losail,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,1,1,57,Finished,26,1:27:39.168
+2023,17,2023-10-08,Qatar Grand Prix,losail,norris,Lando Norris,mclaren,McLaren,4,10,3,3,57,Finished,15,+5.969
+2023,17,2023-10-08,Qatar Grand Prix,losail,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,8,7,7,57,Finished,6,+1:02.390
+2023,17,2023-10-08,Qatar Grand Prix,losail,perez,Sergio Pérez,red_bull,Red Bull,11,20,10,10,57,Finished,1,+1:20.181
+2023,17,2023-10-08,Qatar Grand Prix,losail,piastri,Oscar Piastri,mclaren,McLaren,81,6,2,2,57,Finished,18,+4.833
+2023,17,2023-10-08,Qatar Grand Prix,losail,russell,George Russell,mercedes,Mercedes,63,2,4,4,57,Finished,12,+34.119
+2023,17,2023-10-08,Qatar Grand Prix,losail,sainz,Carlos Sainz,ferrari,Ferrari,55,12,20,W,0,Did not start,0,
+2023,17,2023-10-08,Qatar Grand Prix,losail,sargeant,Logan Sargeant,williams,Williams,2,15,18,R,40,Retired,0,
+2023,17,2023-10-08,Qatar Grand Prix,losail,stroll,Lance Stroll,aston_martin,Aston Martin,18,16,11,11,57,Finished,0,+1:21.652
+2023,17,2023-10-08,Qatar Grand Prix,losail,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,11,15,15,56,Lapped,0,+8.958
+2023,17,2023-10-08,Qatar Grand Prix,losail,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,19,9,9,57,Finished,2,+1:16.127
+2023,18,2023-10-22,United States Grand Prix,americas,albon,Alexander Albon,williams,Williams,23,15,9,9,56,Finished,2,+1:26.714
+2023,18,2023-10-22,United States Grand Prix,americas,alonso,Fernando Alonso,aston_martin,Aston Martin,14,19,16,R,49,Retired,0,
+2023,18,2023-10-22,United States Grand Prix,americas,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,13,12,12,56,Finished,0,+1:38.601
+2023,18,2023-10-22,United States Grand Prix,americas,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,7,6,6,56,Finished,8,+47.996
+2023,18,2023-10-22,United States Grand Prix,americas,hamilton,Lewis Hamilton,mercedes,Mercedes,44,3,19,19,56,Disqualified,0,+2.225
+2023,18,2023-10-22,United States Grand Prix,americas,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,18,11,11,56,Finished,0,+1:29.904
+2023,18,2023-10-22,United States Grand Prix,americas,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,17,14,14,55,Lapped,0,+8.072
+2023,18,2023-10-22,United States Grand Prix,americas,leclerc,Charles Leclerc,ferrari,Ferrari,16,1,20,20,56,Disqualified,0,+24.662
+2023,18,2023-10-22,United States Grand Prix,americas,max_verstappen,Max Verstappen,red_bull,Red Bull,1,6,1,1,56,Finished,25,1:35:21.362
+2023,18,2023-10-22,United States Grand Prix,americas,norris,Lando Norris,mclaren,McLaren,4,2,2,2,56,Finished,18,+10.730
+2023,18,2023-10-22,United States Grand Prix,americas,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,8,18,R,6,Retired,0,
+2023,18,2023-10-22,United States Grand Prix,americas,perez,Sergio Pérez,red_bull,Red Bull,11,9,4,4,56,Finished,12,+18.460
+2023,18,2023-10-22,United States Grand Prix,americas,piastri,Oscar Piastri,mclaren,McLaren,81,10,17,R,10,Retired,0,
+2023,18,2023-10-22,United States Grand Prix,americas,ricciardo,Daniel Ricciardo,alphatauri,AlphaTauri,3,14,15,15,55,Lapped,0,+8.852
+2023,18,2023-10-22,United States Grand Prix,americas,russell,George Russell,mercedes,Mercedes,63,5,5,5,56,Finished,10,+24.999
+2023,18,2023-10-22,United States Grand Prix,americas,sainz,Carlos Sainz,ferrari,Ferrari,55,4,3,3,56,Finished,15,+15.134
+2023,18,2023-10-22,United States Grand Prix,americas,sargeant,Logan Sargeant,williams,Williams,2,16,10,10,56,Finished,1,+1:27.998
+2023,18,2023-10-22,United States Grand Prix,americas,stroll,Lance Stroll,aston_martin,Aston Martin,18,20,7,7,56,Finished,6,+48.696
+2023,18,2023-10-22,United States Grand Prix,americas,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,11,8,8,56,Finished,5,+1:14.385
+2023,18,2023-10-22,United States Grand Prix,americas,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,12,13,13,55,Lapped,0,+3.576
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,albon,Alexander Albon,williams,Williams,23,14,9,9,71,Finished,2,+48.573
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,alonso,Fernando Alonso,aston_martin,Aston Martin,14,13,18,R,47,Retired,0,
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,9,15,15,71,Finished,0,+1:25.597
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,11,11,11,71,Finished,0,+1:06.208
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,hamilton,Lewis Hamilton,mercedes,Mercedes,44,6,2,2,71,Finished,19,+13.875
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,12,13,13,71,Finished,0,+1:20.309
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,16,19,R,31,Retired,0,
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,leclerc,Charles Leclerc,ferrari,Ferrari,16,1,3,3,71,Finished,15,+23.124
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,max_verstappen,Max Verstappen,red_bull,Red Bull,1,3,1,1,71,Finished,25,2:02:30.814
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,norris,Lando Norris,mclaren,McLaren,4,17,5,5,71,Finished,10,+33.266
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,15,10,10,71,Finished,1,+1:02.879
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,perez,Sergio Pérez,red_bull,Red Bull,11,5,20,R,1,Retired,0,
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,piastri,Oscar Piastri,mclaren,McLaren,81,7,8,8,71,Finished,4,+43.104
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,ricciardo,Daniel Ricciardo,alphatauri,AlphaTauri,3,4,7,7,71,Finished,6,+41.570
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,russell,George Russell,mercedes,Mercedes,63,8,6,6,71,Finished,8,+41.020
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,sainz,Carlos Sainz,ferrari,Ferrari,55,2,4,4,71,Finished,12,+27.154
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,sargeant,Logan Sargeant,williams,Williams,2,19,16,16,70,Retired,0,
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,stroll,Lance Stroll,aston_martin,Aston Martin,18,20,17,17,66,Retired,0,
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,18,12,12,71,Finished,0,+1:18.982
+2023,19,2023-10-29,Mexico City Grand Prix,rodriguez,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,10,14,14,71,Finished,0,+1:21.676
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,albon,Alexander Albon,williams,Williams,23,13,19,R,0,Retired,0,
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,alonso,Fernando Alonso,aston_martin,Aston Martin,14,4,3,3,71,Finished,15,+34.155
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,18,16,R,39,Retired,0,
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,15,7,7,71,Finished,6,+56.093
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,hamilton,Lewis Hamilton,mercedes,Mercedes,44,5,8,8,71,Finished,4,+1:02.859
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,11,12,12,70,Lapped,0,+29.960
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,12,18,R,0,Retired,0,
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,leclerc,Charles Leclerc,ferrari,Ferrari,16,2,20,W,0,Did not start,0,
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,1,1,71,Finished,25,1:56:48.894
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,norris,Lando Norris,mclaren,McLaren,4,6,2,2,71,Finished,19,+8.277
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,14,10,10,70,Lapped,1,+9.841
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,perez,Sergio Pérez,red_bull,Red Bull,11,9,4,4,71,Finished,12,+34.208
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,piastri,Oscar Piastri,mclaren,McLaren,81,10,14,14,69,Lapped,0,+3.636
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,ricciardo,Daniel Ricciardo,alphatauri,AlphaTauri,3,17,13,13,70,Lapped,0,+1:09.961
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,russell,George Russell,mercedes,Mercedes,63,8,15,R,57,Retired,0,
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,sainz,Carlos Sainz,ferrari,Ferrari,55,7,6,6,71,Finished,8,+50.188
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,sargeant,Logan Sargeant,williams,Williams,2,19,11,11,70,Lapped,0,+26.208
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,stroll,Lance Stroll,aston_martin,Aston Martin,18,3,5,5,71,Finished,10,+40.845
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,16,9,9,71,Finished,2,+1:09.880
+2023,20,2023-11-05,São Paulo Grand Prix,interlagos,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,20,17,R,22,Retired,0,
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,albon,Alexander Albon,williams,Williams,23,5,12,12,50,Finished,0,+43.398
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,alonso,Fernando Alonso,aston_martin,Aston Martin,14,9,9,9,50,Finished,2,+25.964
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,7,17,17,50,Finished,0,+1:25.350
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,4,11,11,50,Finished,0,+34.270
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,hamilton,Lewis Hamilton,mercedes,Mercedes,44,10,7,7,50,Finished,6,+21.755
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,13,19,19,45,Retired,0,
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,8,13,13,50,Finished,0,+44.825
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,leclerc,Charles Leclerc,ferrari,Ferrari,16,1,2,2,50,Finished,18,+2.070
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,max_verstappen,Max Verstappen,red_bull,Red Bull,1,2,1,1,50,Finished,25,1:29:08.289
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,norris,Lando Norris,mclaren,McLaren,4,15,20,R,2,Retired,0,
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,16,4,4,50,Finished,12,+18.665
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,perez,Sergio Pérez,red_bull,Red Bull,11,11,3,3,50,Finished,15,+2.241
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,piastri,Oscar Piastri,mclaren,McLaren,81,18,10,10,50,Finished,2,+29.496
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,ricciardo,Daniel Ricciardo,alphatauri,AlphaTauri,3,14,14,14,50,Finished,0,+48.525
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,russell,George Russell,mercedes,Mercedes,63,3,8,8,50,Finished,4,+23.091
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,sainz,Carlos Sainz,ferrari,Ferrari,55,12,6,6,50,Finished,8,+20.834
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,sargeant,Logan Sargeant,williams,Williams,2,6,16,16,50,Finished,0,+50.882
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,stroll,Lance Stroll,aston_martin,Aston Martin,18,19,5,5,50,Finished,10,+20.067
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,20,18,18,46,Retired,0,
+2023,21,2023-11-19,Las Vegas Grand Prix,vegas,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,17,15,15,50,Finished,0,+50.162
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,albon,Alexander Albon,williams,Williams,23,14,14,14,58,Finished,0,+1:13.184
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,alonso,Fernando Alonso,aston_martin,Aston Martin,14,7,7,7,58,Finished,6,+39.512
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,bottas,Valtteri Bottas,alfa,Alfa Romeo,77,18,19,19,57,Lapped,0,+12.411
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,10,13,13,58,Finished,0,+1:10.360
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,hamilton,Lewis Hamilton,mercedes,Mercedes,44,11,9,9,58,Finished,2,+44.424
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,hulkenberg,Nico Hülkenberg,haas,Haas F1 Team,27,8,15,15,58,Finished,0,+1:23.696
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,kevin_magnussen,Kevin Magnussen,haas,Haas F1 Team,20,17,20,20,57,Lapped,0,+14.876
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,leclerc,Charles Leclerc,ferrari,Ferrari,16,2,2,2,58,Finished,18,+17.993
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,max_verstappen,Max Verstappen,red_bull,Red Bull,1,1,1,1,58,Finished,26,1:27:02.624
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,norris,Lando Norris,mclaren,McLaren,4,5,5,5,58,Finished,10,+24.284
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,ocon,Esteban Ocon,alpine,Alpine F1 Team,31,12,12,12,58,Finished,0,+1:06.373
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,perez,Sergio Pérez,red_bull,Red Bull,11,9,4,4,58,Finished,12,+21.453
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,piastri,Oscar Piastri,mclaren,McLaren,81,3,6,6,58,Finished,8,+31.487
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,ricciardo,Daniel Ricciardo,alphatauri,AlphaTauri,3,15,11,11,58,Finished,0,+56.229
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,russell,George Russell,mercedes,Mercedes,63,4,3,3,58,Finished,15,+20.328
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,sainz,Carlos Sainz,ferrari,Ferrari,55,16,18,18,57,Retired,0,
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,sargeant,Logan Sargeant,williams,Williams,2,20,16,16,58,Finished,0,+1:27.791
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,stroll,Lance Stroll,aston_martin,Aston Martin,18,13,10,10,58,Finished,1,+55.632
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,tsunoda,Yuki Tsunoda,alphatauri,AlphaTauri,22,6,8,8,58,Finished,4,+43.088
+2023,22,2023-11-26,Abu Dhabi Grand Prix,yas_marina,zhou,Guanyu Zhou,alfa,Alfa Romeo,24,19,17,17,58,Finished,0,+1:29.422

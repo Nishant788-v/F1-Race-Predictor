@@ -1,0 +1,3 @@
+# Preserve the builder's LF output on Windows as well as Linux.
+data/historical/**/*.csv text eol=lf
+data/historical/metadata.json text eol=lf

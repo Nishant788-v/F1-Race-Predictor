@@ -1,0 +1,507 @@
+season,round,race_date,race_name,circuit_id,driver_id,driver_name,constructor_id,constructor_name,car_number,grid,finish_position,position_text,laps,status,points,finish_time
+2026,1,2026-03-08,Australian Grand Prix,albert_park,albon,Alexander Albon,williams,Williams,23,15,12,12,57,Lapped,0,+56.075
+2026,1,2026-03-08,Australian Grand Prix,albert_park,alonso,Fernando Alonso,aston_martin,Aston Martin,14,17,18,R,21,Retired,0,
+2026,1,2026-03-08,Australian Grand Prix,albert_park,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,2,2,2,58,Finished,18,+2.974
+2026,1,2026-03-08,Australian Grand Prix,albert_park,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,9,8,8,57,Lapped,4,+11.816
+2026,1,2026-03-08,Australian Grand Prix,albert_park,bearman,Oliver Bearman,haas,Haas F1 Team,87,12,7,7,57,Lapped,6,+4.593
+2026,1,2026-03-08,Australian Grand Prix,albert_park,bortoleto,Gabriel Bortoleto,audi,Audi,5,10,9,9,57,Lapped,2,+12.775
+2026,1,2026-03-08,Australian Grand Prix,albert_park,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,19,19,R,15,Retired,0,
+2026,1,2026-03-08,Australian Grand Prix,albert_park,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,16,14,14,56,Lapped,0,+8.487
+2026,1,2026-03-08,Australian Grand Prix,albert_park,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,14,10,10,57,Lapped,1,+29.027
+2026,1,2026-03-08,Australian Grand Prix,albert_park,hadjar,Isack Hadjar,red_bull,Red Bull,6,3,20,R,10,Retired,0,
+2026,1,2026-03-08,Australian Grand Prix,albert_park,hamilton,Lewis Hamilton,ferrari,Ferrari,44,7,4,4,58,Finished,12,+16.144
+2026,1,2026-03-08,Australian Grand Prix,albert_park,hulkenberg,Nico Hülkenberg,audi,Audi,27,11,22,W,0,Did not start,0,
+2026,1,2026-03-08,Australian Grand Prix,albert_park,lawson,Liam Lawson,rb,RB F1 Team,30,8,13,13,57,Lapped,0,+57.173
+2026,1,2026-03-08,Australian Grand Prix,albert_park,leclerc,Charles Leclerc,ferrari,Ferrari,16,4,3,3,58,Finished,15,+15.519
+2026,1,2026-03-08,Australian Grand Prix,albert_park,max_verstappen,Max Verstappen,red_bull,Red Bull,3,20,6,6,58,Finished,8,+54.617
+2026,1,2026-03-08,Australian Grand Prix,albert_park,norris,Lando Norris,mclaren,McLaren,1,6,5,5,58,Finished,10,+51.741
+2026,1,2026-03-08,Australian Grand Prix,albert_park,ocon,Esteban Ocon,haas,Haas F1 Team,31,13,11,11,57,Lapped,0,+29.850
+2026,1,2026-03-08,Australian Grand Prix,albert_park,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,18,16,16,55,Lapped,0,+7.850
+2026,1,2026-03-08,Australian Grand Prix,albert_park,piastri,Oscar Piastri,mclaren,McLaren,81,5,21,W,0,Did not start,0,
+2026,1,2026-03-08,Australian Grand Prix,albert_park,russell,George Russell,mercedes,Mercedes,63,1,1,1,58,Finished,25,1:23:06.801
+2026,1,2026-03-08,Australian Grand Prix,albert_park,sainz,Carlos Sainz,williams,Williams,55,21,15,15,56,Lapped,0,+36.886
+2026,1,2026-03-08,Australian Grand Prix,albert_park,stroll,Lance Stroll,aston_martin,Aston Martin,18,22,17,R,43,Lapped,0,
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,albon,Alexander Albon,williams,Williams,23,22,22,W,0,Did not start,0,
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,alonso,Fernando Alonso,aston_martin,Aston Martin,14,18,17,R,32,Retired,0,
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,1,1,1,56,Finished,25,1:33:15.607
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,15,12,12,55,Lapped,0,+22.828
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,bearman,Oliver Bearman,haas,Haas F1 Team,87,10,5,5,56,Finished,10,+57.268
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,bortoleto,Gabriel Bortoleto,audi,Audi,5,16,21,W,0,Did not start,0,
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,19,13,13,55,Lapped,0,+56.158
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,12,10,10,55,Lapped,1,+12.403
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,7,6,6,56,Finished,8,+59.647
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,hadjar,Isack Hadjar,red_bull,Red Bull,6,9,8,8,56,Finished,4,+1:27.247
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,hamilton,Lewis Hamilton,ferrari,Ferrari,44,3,3,3,56,Finished,15,+25.267
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,hulkenberg,Nico Hülkenberg,audi,Audi,27,11,11,11,55,Lapped,0,+21.109
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,lawson,Liam Lawson,rb,RB F1 Team,30,14,7,7,56,Finished,6,+1:20.588
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,leclerc,Charles Leclerc,ferrari,Ferrari,16,4,4,4,56,Finished,12,+28.894
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,max_verstappen,Max Verstappen,red_bull,Red Bull,3,8,16,R,45,Retired,0,
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,norris,Lando Norris,mclaren,McLaren,1,6,20,W,0,Did not start,0,
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,ocon,Esteban Ocon,haas,Haas F1 Team,31,13,14,14,55,Lapped,0,+1:06.256
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,21,15,15,55,Lapped,0,+1:14.641
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,piastri,Oscar Piastri,mclaren,McLaren,81,5,19,W,0,Did not start,0,
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,russell,George Russell,mercedes,Mercedes,63,2,2,2,56,Finished,18,+5.515
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,sainz,Carlos Sainz,williams,Williams,55,17,9,9,55,Lapped,2,+11.673
+2026,2,2026-03-15,Chinese Grand Prix,shanghai,stroll,Lance Stroll,aston_martin,Aston Martin,18,20,18,R,9,Retired,0,
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,albon,Alexander Albon,williams,Williams,23,17,20,20,51,Lapped,0,+5.067
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,alonso,Fernando Alonso,aston_martin,Aston Martin,14,21,18,18,52,Lapped,0,+26.548
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,1,1,1,53,Finished,25,1:28:03.403
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,10,14,14,53,Finished,0,+59.848
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,bearman,Oliver Bearman,haas,Haas F1 Team,87,18,22,R,20,Retired,0,
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,bortoleto,Gabriel Bortoleto,audi,Audi,5,9,13,13,53,Finished,0,+59.078
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,20,19,19,52,Lapped,0,+42.621
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,15,16,16,53,Finished,0,+1:05.773
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,7,7,7,53,Finished,6,+32.340
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,hadjar,Isack Hadjar,red_bull,Red Bull,6,8,12,12,53,Finished,0,+56.154
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,hamilton,Lewis Hamilton,ferrari,Ferrari,44,6,6,6,53,Finished,8,+25.037
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,hulkenberg,Nico Hülkenberg,audi,Audi,27,13,11,11,53,Finished,0,+52.280
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,lawson,Liam Lawson,rb,RB F1 Team,30,14,9,9,53,Finished,2,+50.180
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,leclerc,Charles Leclerc,ferrari,Ferrari,16,4,3,3,53,Finished,15,+15.270
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,max_verstappen,Max Verstappen,red_bull,Red Bull,3,11,8,8,53,Finished,4,+32.677
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,norris,Lando Norris,mclaren,McLaren,1,5,5,5,53,Finished,10,+23.479
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,ocon,Esteban Ocon,haas,Haas F1 Team,31,12,10,10,53,Finished,1,+51.216
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,19,17,17,53,Finished,0,+1:32.453
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,piastri,Oscar Piastri,mclaren,McLaren,81,3,2,2,53,Finished,18,+13.722
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,russell,George Russell,mercedes,Mercedes,63,2,4,4,53,Finished,12,+15.754
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,sainz,Carlos Sainz,williams,Williams,55,16,15,15,53,Finished,0,+1:05.008
+2026,3,2026-03-29,Japanese Grand Prix,suzuka,stroll,Lance Stroll,aston_martin,Aston Martin,18,22,21,R,30,Retired,0,
+2026,4,2026-05-03,Miami Grand Prix,miami,albon,Alexander Albon,williams,Williams,23,15,10,10,57,Finished,1,+1:30.972
+2026,4,2026-05-03,Miami Grand Prix,miami,alonso,Fernando Alonso,aston_martin,Aston Martin,14,17,15,15,56,Lapped,0,+1:14.964
+2026,4,2026-05-03,Miami Grand Prix,miami,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,1,1,1,57,Finished,25,1:33:19.273
+2026,4,2026-05-03,Miami Grand Prix,miami,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,16,14,14,56,Lapped,0,+44.781
+2026,4,2026-05-03,Miami Grand Prix,miami,bearman,Oliver Bearman,haas,Haas F1 Team,87,12,11,11,56,Lapped,0,+6.400
+2026,4,2026-05-03,Miami Grand Prix,miami,bortoleto,Gabriel Bortoleto,audi,Audi,5,21,12,12,56,Lapped,0,+9.353
+2026,4,2026-05-03,Miami Grand Prix,miami,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,19,18,18,55,Lapped,0,+1:08.255
+2026,4,2026-05-03,Miami Grand Prix,miami,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,8,7,7,57,Finished,6,+1:01.871
+2026,4,2026-05-03,Miami Grand Prix,miami,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,9,21,R,4,Retired,0,
+2026,4,2026-05-03,Miami Grand Prix,miami,hadjar,Isack Hadjar,red_bull,Red Bull,6,22,22,R,4,Retired,0,
+2026,4,2026-05-03,Miami Grand Prix,miami,hamilton,Lewis Hamilton,ferrari,Ferrari,44,6,6,6,57,Finished,8,+53.753
+2026,4,2026-05-03,Miami Grand Prix,miami,hulkenberg,Nico Hülkenberg,audi,Audi,27,10,19,R,7,Retired,0,
+2026,4,2026-05-03,Miami Grand Prix,miami,lawson,Liam Lawson,rb,RB F1 Team,30,11,20,R,6,Retired,0,
+2026,4,2026-05-03,Miami Grand Prix,miami,leclerc,Charles Leclerc,ferrari,Ferrari,16,3,8,8,57,Finished,4,+1:04.245
+2026,4,2026-05-03,Miami Grand Prix,miami,max_verstappen,Max Verstappen,red_bull,Red Bull,3,2,5,5,57,Finished,10,+48.949
+2026,4,2026-05-03,Miami Grand Prix,miami,norris,Lando Norris,mclaren,McLaren,1,4,2,2,57,Finished,18,+3.264
+2026,4,2026-05-03,Miami Grand Prix,miami,ocon,Esteban Ocon,haas,Haas F1 Team,31,14,13,13,56,Lapped,0,+13.873
+2026,4,2026-05-03,Miami Grand Prix,miami,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,20,16,16,56,Lapped,0,+1:17.513
+2026,4,2026-05-03,Miami Grand Prix,miami,piastri,Oscar Piastri,mclaren,McLaren,81,7,3,3,57,Finished,15,+27.092
+2026,4,2026-05-03,Miami Grand Prix,miami,russell,George Russell,mercedes,Mercedes,63,5,4,4,57,Finished,12,+43.051
+2026,4,2026-05-03,Miami Grand Prix,miami,sainz,Carlos Sainz,williams,Williams,55,13,9,9,57,Finished,2,+1:22.072
+2026,4,2026-05-03,Miami Grand Prix,miami,stroll,Lance Stroll,aston_martin,Aston Martin,18,18,17,17,56,Lapped,0,+1:22.631
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,albon,Alexander Albon,williams,Williams,23,18,21,R,11,Retired,0,
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,alonso,Fernando Alonso,aston_martin,Aston Martin,14,19,20,R,23,Retired,0,
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,2,1,1,68,Finished,25,1:28:15.758
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,9,22,W,0,Did not start,0,
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,bearman,Oliver Bearman,haas,Haas F1 Team,87,16,10,10,67,Lapped,1,+59.049
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,bortoleto,Gabriel Bortoleto,audi,Audi,5,13,13,13,66,Lapped,0,+21.156
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,21,16,16,64,Lapped,0,+53.390
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,10,6,6,67,Lapped,8,+19.510
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,14,8,8,67,Lapped,4,+34.572
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,hadjar,Isack Hadjar,red_bull,Red Bull,6,7,5,5,67,Lapped,10,+5.033
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,hamilton,Lewis Hamilton,ferrari,Ferrari,44,5,2,2,68,Finished,18,+10.768
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,hulkenberg,Nico Hülkenberg,audi,Audi,27,11,12,12,66,Lapped,0,+14.182
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,lawson,Liam Lawson,rb,RB F1 Team,30,12,7,7,67,Lapped,6,+34.235
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,leclerc,Charles Leclerc,ferrari,Ferrari,16,8,4,4,68,Finished,12,+44.151
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,max_verstappen,Max Verstappen,red_bull,Red Bull,3,6,3,3,68,Finished,15,+11.276
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,norris,Lando Norris,mclaren,McLaren,1,3,18,R,38,Retired,0,
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,ocon,Esteban Ocon,haas,Haas F1 Team,31,17,14,14,66,Lapped,0,+1:08.635
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,20,17,R,39,Retired,0,
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,piastri,Oscar Piastri,mclaren,McLaren,81,4,11,11,66,Lapped,0,+12.699
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,russell,George Russell,mercedes,Mercedes,63,1,19,R,29,Retired,0,
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,sainz,Carlos Sainz,williams,Williams,55,15,9,9,67,Lapped,2,+58.014
+2026,5,2026-05-24,Canadian Grand Prix,villeneuve,stroll,Lance Stroll,aston_martin,Aston Martin,18,22,15,15,64,Lapped,0,+18.397
+2026,6,2026-06-07,Monaco Grand Prix,monaco,albon,Alexander Albon,williams,Williams,23,11,8,8,78,Finished,4,+33.413
+2026,6,2026-06-07,Monaco Grand Prix,monaco,alonso,Fernando Alonso,aston_martin,Aston Martin,14,21,10,10,78,Finished,1,+41.899
+2026,6,2026-06-07,Monaco Grand Prix,monaco,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,1,1,1,78,Finished,25,2:23:31.243
+2026,6,2026-06-07,Monaco Grand Prix,monaco,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,15,6,6,78,Finished,8,+29.010
+2026,6,2026-06-07,Monaco Grand Prix,monaco,bearman,Oliver Bearman,haas,Haas F1 Team,87,19,20,R,27,Retired,0,
+2026,6,2026-06-07,Monaco Grand Prix,monaco,bortoleto,Gabriel Bortoleto,audi,Audi,5,23,11,11,78,Finished,0,+42.748
+2026,6,2026-06-07,Monaco Grand Prix,monaco,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,20,21,R,15,Retired,0,
+2026,6,2026-06-07,Monaco Grand Prix,monaco,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,14,14,14,78,Finished,0,+48.964
+2026,6,2026-06-07,Monaco Grand Prix,monaco,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,9,7,7,78,Finished,6,+30.369
+2026,6,2026-06-07,Monaco Grand Prix,monaco,hadjar,Isack Hadjar,red_bull,Red Bull,6,5,3,3,78,Finished,15,+23.394
+2026,6,2026-06-07,Monaco Grand Prix,monaco,hamilton,Lewis Hamilton,ferrari,Ferrari,44,3,2,2,78,Finished,18,+6.271
+2026,6,2026-06-07,Monaco Grand Prix,monaco,hulkenberg,Nico Hülkenberg,audi,Audi,27,13,13,13,78,Finished,0,+44.102
+2026,6,2026-06-07,Monaco Grand Prix,monaco,lawson,Liam Lawson,rb,RB F1 Team,30,10,5,5,78,Finished,10,+26.553
+2026,6,2026-06-07,Monaco Grand Prix,monaco,leclerc,Charles Leclerc,ferrari,Ferrari,16,4,17,R,64,Retired,0,
+2026,6,2026-06-07,Monaco Grand Prix,monaco,max_verstappen,Max Verstappen,red_bull,Red Bull,3,2,22,R,0,Retired,0,
+2026,6,2026-06-07,Monaco Grand Prix,monaco,norris,Lando Norris,mclaren,McLaren,1,8,19,R,43,Retired,0,
+2026,6,2026-06-07,Monaco Grand Prix,monaco,ocon,Esteban Ocon,haas,Haas F1 Team,31,17,9,9,78,Finished,2,+37.140
+2026,6,2026-06-07,Monaco Grand Prix,monaco,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,18,15,15,78,Finished,0,+49.153
+2026,6,2026-06-07,Monaco Grand Prix,monaco,piastri,Oscar Piastri,mclaren,McLaren,81,7,4,4,78,Finished,12,+24.261
+2026,6,2026-06-07,Monaco Grand Prix,monaco,russell,George Russell,mercedes,Mercedes,63,6,12,12,78,Finished,0,+43.353
+2026,6,2026-06-07,Monaco Grand Prix,monaco,sainz,Carlos Sainz,williams,Williams,55,12,16,16,70,Retired,0,
+2026,6,2026-06-07,Monaco Grand Prix,monaco,stroll,Lance Stroll,aston_martin,Aston Martin,18,22,18,R,56,Retired,0,
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,albon,Alexander Albon,williams,Williams,23,18,18,R,55,Lapped,0,
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,alonso,Fernando Alonso,aston_martin,Aston Martin,14,22,19,R,37,Retired,0,
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,3,16,16,61,Retired,0,
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,11,9,9,65,Lapped,2,+1:18.074
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,bearman,Oliver Bearman,haas,Haas F1 Team,87,15,17,17,60,Retired,0,
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,bortoleto,Gabriel Bortoleto,audi,Audi,5,12,11,11,64,Lapped,0,+26.687
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,20,21,R,15,Retired,0,
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,13,10,10,65,Lapped,1,+1:19.867
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,14,7,7,65,Lapped,6,+55.789
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,hadjar,Isack Hadjar,red_bull,Red Bull,6,6,6,6,65,Lapped,8,+24.627
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,hamilton,Lewis Hamilton,ferrari,Ferrari,44,2,1,1,66,Finished,25,1:32:28.105
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,hulkenberg,Nico Hülkenberg,audi,Audi,27,9,20,R,29,Retired,0,
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,lawson,Liam Lawson,rb,RB F1 Team,30,8,8,8,65,Lapped,4,+1:12.224
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,leclerc,Charles Leclerc,ferrari,Ferrari,16,10,15,15,62,Retired,0,
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,max_verstappen,Max Verstappen,red_bull,Red Bull,3,5,4,4,66,Finished,12,+40.497
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,norris,Lando Norris,mclaren,McLaren,1,4,3,3,66,Finished,15,+23.719
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,ocon,Esteban Ocon,haas,Haas F1 Team,31,17,13,13,64,Lapped,0,+59.149
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,19,14,14,63,Lapped,0,+7.769
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,piastri,Oscar Piastri,mclaren,McLaren,81,7,5,5,66,Finished,10,+58.661
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,russell,George Russell,mercedes,Mercedes,63,1,2,2,66,Finished,18,+19.561
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,sainz,Carlos Sainz,williams,Williams,55,16,12,12,64,Lapped,0,+27.866
+2026,7,2026-06-14,Barcelona Grand Prix,catalunya,stroll,Lance Stroll,aston_martin,Aston Martin,18,21,22,R,5,Retired,0,
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,albon,Alexander Albon,williams,Williams,23,18,17,17,69,Lapped,0,+28.082
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,alonso,Fernando Alonso,aston_martin,Aston Martin,14,21,18,18,68,Lapped,0,+4.833
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,4,3,3,71,Finished,15,+1.986
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,10,10,10,70,Lapped,1,+19.030
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,bearman,Oliver Bearman,haas,Haas F1 Team,87,13,14,14,70,Lapped,0,+1:02.677
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,bortoleto,Gabriel Bortoleto,audi,Audi,5,12,11,11,70,Lapped,0,+30.315
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,20,22,R,2,Retired,0,
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,16,15,15,70,Lapped,0,+1:05.647
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,11,13,13,70,Lapped,0,+39.251
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,hadjar,Isack Hadjar,red_bull,Red Bull,6,8,6,6,71,Finished,8,+29.399
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,hamilton,Lewis Hamilton,ferrari,Ferrari,44,3,5,5,71,Finished,10,+26.393
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,hulkenberg,Nico Hülkenberg,audi,Audi,27,14,12,12,70,Lapped,0,+38.484
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,lawson,Liam Lawson,rb,RB F1 Team,30,9,9,9,70,Lapped,2,+15.334
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,leclerc,Charles Leclerc,ferrari,Ferrari,16,2,8,8,71,Finished,4,+45.659
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,max_verstappen,Max Verstappen,red_bull,Red Bull,3,5,2,2,71,Finished,18,+1.611
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,norris,Lando Norris,mclaren,McLaren,1,6,7,7,71,Finished,6,+31.505
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,ocon,Esteban Ocon,haas,Haas F1 Team,31,15,16,16,69,Lapped,0,+25.932
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,19,21,R,4,Retired,0,
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,piastri,Oscar Piastri,mclaren,McLaren,81,7,4,4,71,Finished,12,+21.809
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,russell,George Russell,mercedes,Mercedes,63,1,1,1,71,Finished,25,1:26:37.979
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,sainz,Carlos Sainz,williams,Williams,55,17,20,R,23,Retired,0,
+2026,8,2026-06-28,Austrian Grand Prix,red_bull_ring,stroll,Lance Stroll,aston_martin,Aston Martin,18,22,19,R,45,Retired,0,
+2026,9,2026-07-05,British Grand Prix,silverstone,albon,Alexander Albon,williams,Williams,23,16,21,R,43,Retired,0,
+2026,9,2026-07-05,British Grand Prix,silverstone,alonso,Fernando Alonso,aston_martin,Aston Martin,14,23,18,18,51,Lapped,0,+4.980
+2026,9,2026-07-05,British Grand Prix,silverstone,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,1,15,15,52,Finished,0,+8.005
+2026,9,2026-07-05,British Grand Prix,silverstone,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,9,7,7,52,Finished,6,+2.214
+2026,9,2026-07-05,British Grand Prix,silverstone,bearman,Oliver Bearman,haas,Haas F1 Team,87,13,12,12,52,Finished,0,+5.245
+2026,9,2026-07-05,British Grand Prix,silverstone,bortoleto,Gabriel Bortoleto,audi,Audi,5,11,8,8,52,Finished,4,+2.413
+2026,9,2026-07-05,British Grand Prix,silverstone,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,18,16,16,52,Finished,0,+8.162
+2026,9,2026-07-05,British Grand Prix,silverstone,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,19,9,9,52,Finished,2,+3.229
+2026,9,2026-07-05,British Grand Prix,silverstone,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,15,10,10,52,Finished,1,+3.445
+2026,9,2026-07-05,British Grand Prix,silverstone,hadjar,Isack Hadjar,red_bull,Red Bull,6,5,5,5,52,Finished,10,+1.598
+2026,9,2026-07-05,British Grand Prix,silverstone,hamilton,Lewis Hamilton,ferrari,Ferrari,44,3,3,3,52,Finished,15,+0.772
+2026,9,2026-07-05,British Grand Prix,silverstone,hulkenberg,Nico Hülkenberg,audi,Audi,27,12,22,R,36,Retired,0,
+2026,9,2026-07-05,British Grand Prix,silverstone,lawson,Liam Lawson,rb,RB F1 Team,30,10,6,6,52,Finished,8,+2.023
+2026,9,2026-07-05,British Grand Prix,silverstone,leclerc,Charles Leclerc,ferrari,Ferrari,16,2,1,1,52,Finished,25,1:27:11.335
+2026,9,2026-07-05,British Grand Prix,silverstone,max_verstappen,Max Verstappen,red_bull,Red Bull,3,7,20,20,46,Retired,0,
+2026,9,2026-07-05,British Grand Prix,silverstone,norris,Lando Norris,mclaren,McLaren,1,6,4,4,52,Finished,12,+1.149
+2026,9,2026-07-05,British Grand Prix,silverstone,ocon,Esteban Ocon,haas,Haas F1 Team,31,17,13,13,52,Finished,0,+5.512
+2026,9,2026-07-05,British Grand Prix,silverstone,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,20,14,14,52,Finished,0,+7.403
+2026,9,2026-07-05,British Grand Prix,silverstone,piastri,Oscar Piastri,mclaren,McLaren,81,8,11,11,52,Finished,0,+4.014
+2026,9,2026-07-05,British Grand Prix,silverstone,russell,George Russell,mercedes,Mercedes,63,4,2,2,52,Finished,18,+0.427
+2026,9,2026-07-05,British Grand Prix,silverstone,sainz,Carlos Sainz,williams,Williams,55,14,17,17,51,Lapped,0,+4.391
+2026,9,2026-07-05,British Grand Prix,silverstone,stroll,Lance Stroll,aston_martin,Aston Martin,18,22,19,19,51,Lapped,0,+6.750
+2026,10,2026-07-19,Belgian Grand Prix,spa,albon,Alexander Albon,williams,Williams,23,15,15,15,44,Finished,0,+1:44.684
+2026,10,2026-07-19,Belgian Grand Prix,spa,alonso,Fernando Alonso,aston_martin,Aston Martin,14,22,19,19,42,Lapped,0,+20.848
+2026,10,2026-07-19,Belgian Grand Prix,spa,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,1,1,1,44,Finished,25,1:24:42.479
+2026,10,2026-07-19,Belgian Grand Prix,spa,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,7,9,9,44,Finished,2,+50.406
+2026,10,2026-07-19,Belgian Grand Prix,spa,bearman,Oliver Bearman,haas,Haas F1 Team,87,14,14,14,44,Finished,0,+1:34.465
+2026,10,2026-07-19,Belgian Grand Prix,spa,bortoleto,Gabriel Bortoleto,audi,Audi,5,8,8,8,44,Finished,4,+49.140
+2026,10,2026-07-19,Belgian Grand Prix,spa,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,17,18,18,43,Lapped,0,+1:00.979
+2026,10,2026-07-19,Belgian Grand Prix,spa,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,11,10,10,44,Finished,1,+1:16.037
+2026,10,2026-07-19,Belgian Grand Prix,spa,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,10,11,11,44,Finished,0,+1:16.991
+2026,10,2026-07-19,Belgian Grand Prix,spa,hadjar,Isack Hadjar,red_bull,Red Bull,6,21,6,6,44,Finished,8,+23.307
+2026,10,2026-07-19,Belgian Grand Prix,spa,hamilton,Lewis Hamilton,ferrari,Ferrari,44,5,4,4,44,Finished,12,+17.245
+2026,10,2026-07-19,Belgian Grand Prix,spa,hulkenberg,Nico Hülkenberg,audi,Audi,27,12,13,13,44,Finished,0,+1:18.348
+2026,10,2026-07-19,Belgian Grand Prix,spa,lawson,Liam Lawson,rb,RB F1 Team,30,9,12,12,44,Finished,0,+1:17.523
+2026,10,2026-07-19,Belgian Grand Prix,spa,leclerc,Charles Leclerc,ferrari,Ferrari,16,4,2,2,44,Finished,18,+1.952
+2026,10,2026-07-19,Belgian Grand Prix,spa,max_verstappen,Max Verstappen,red_bull,Red Bull,3,2,3,3,44,Finished,15,+11.586
+2026,10,2026-07-19,Belgian Grand Prix,spa,norris,Lando Norris,mclaren,McLaren,1,13,7,7,44,Finished,6,+24.014
+2026,10,2026-07-19,Belgian Grand Prix,spa,ocon,Esteban Ocon,haas,Haas F1 Team,31,16,17,17,44,Finished,0,+1:50.925
+2026,10,2026-07-19,Belgian Grand Prix,spa,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,18,21,R,13,Retired,0,
+2026,10,2026-07-19,Belgian Grand Prix,spa,piastri,Oscar Piastri,mclaren,McLaren,81,6,5,5,44,Finished,10,+18.988
+2026,10,2026-07-19,Belgian Grand Prix,spa,russell,George Russell,mercedes,Mercedes,63,3,22,R,0,Retired,0,
+2026,10,2026-07-19,Belgian Grand Prix,spa,sainz,Carlos Sainz,williams,Williams,55,19,16,16,44,Finished,0,+1:45.856
+2026,10,2026-07-19,Belgian Grand Prix,spa,stroll,Lance Stroll,aston_martin,Aston Martin,18,20,20,R,25,Retired,0,
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,albon,Alexander Albon,williams,Williams,23,19,17,17,68,Lapped,0,+52.729
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,alonso,Fernando Alonso,aston_martin,Aston Martin,14,16,14,14,69,Lapped,0,+1:06.052
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,7,3,3,70,Finished,15,+18.728
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,9,10,10,69,Lapped,1,+51.050
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,bearman,Oliver Bearman,haas,Haas F1 Team,87,17,19,19,68,Lapped,0,+57.198
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,bortoleto,Gabriel Bortoleto,audi,Audi,5,14,11,11,69,Lapped,0,+52.028
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,21,22,R,13,Retired,0,
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,13,15,15,68,Lapped,0,+3.876
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,12,12,12,69,Lapped,0,+53.429
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,hadjar,Isack Hadjar,red_bull,Red Bull,6,8,6,6,70,Finished,8,+55.488
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,hamilton,Lewis Hamilton,ferrari,Ferrari,44,5,5,5,70,Finished,10,+24.540
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,hulkenberg,Nico Hülkenberg,audi,Audi,27,10,9,9,69,Lapped,2,+30.382
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,lawson,Liam Lawson,rb,RB F1 Team,30,11,8,8,69,Lapped,4,+28.033
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,leclerc,Charles Leclerc,ferrari,Ferrari,16,2,4,4,70,Finished,12,+23.840
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,max_verstappen,Max Verstappen,red_bull,Red Bull,3,4,2,2,70,Finished,18,+15.080
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,norris,Lando Norris,mclaren,McLaren,1,1,1,1,70,Finished,25,1:39:56.180
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,ocon,Esteban Ocon,haas,Haas F1 Team,31,15,16,16,68,Lapped,0,+12.859
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,22,21,R,48,Retired,0,
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,piastri,Oscar Piastri,mclaren,McLaren,81,3,20,R,55,Retired,0,
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,russell,George Russell,mercedes,Mercedes,63,6,7,7,70,Finished,6,+57.503
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,sainz,Carlos Sainz,williams,Williams,55,18,18,18,68,Lapped,0,+52.973
+2026,11,2026-07-26,Hungarian Grand Prix,hungaroring,stroll,Lance Stroll,aston_martin,Aston Martin,18,20,13,13,69,Lapped,0,+1:03.828
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,albon,Alexander Albon,williams,Williams,23,16,17,17,66,Retired,0,
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,alonso,Fernando Alonso,aston_martin,Aston Martin,14,18,9,9,71,Lapped,2,+48.393
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,3,2,2,72,Finished,18,+11.536
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,10,12,12,71,Lapped,0,+1:05.680
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,bearman,Oliver Bearman,haas,Haas F1 Team,87,20,21,R,2,Retired,0,
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,bortoleto,Gabriel Bortoleto,audi,Audi,5,9,13,13,71,Lapped,0,+1:06.235
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,21,18,R,61,Retired,0,
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,14,14,14,70,Lapped,0,+20.534
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,11,10,10,71,Lapped,1,+49.640
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,hamilton,Lewis Hamilton,ferrari,Ferrari,44,5,4,4,72,Finished,12,+16.755
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,hulkenberg,Nico Hülkenberg,audi,Audi,27,13,8,8,71,Lapped,4,+36.049
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,lawson,Liam Lawson,red_bull,Red Bull,30,8,7,7,72,Finished,6,+1:19.915
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,leclerc,Charles Leclerc,ferrari,Ferrari,16,6,5,5,72,Finished,10,+17.258
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,max_verstappen,Max Verstappen,red_bull,Red Bull,3,7,22,R,0,Retired,0,
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,norris,Lando Norris,mclaren,McLaren,1,1,1,1,72,Finished,25,2:04:44.859
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,ocon,Esteban Ocon,haas,Haas F1 Team,31,15,19,R,52,Retired,0,
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,22,15,15,70,Lapped,0,+58.582
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,piastri,Oscar Piastri,mclaren,McLaren,81,4,6,6,72,Finished,8,+32.332
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,russell,George Russell,mercedes,Mercedes,63,2,3,3,72,Finished,15,+15.906
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,sainz,Carlos Sainz,williams,Williams,55,17,16,16,70,Lapped,0,+1:10.271
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,stroll,Lance Stroll,aston_martin,Aston Martin,18,19,20,R,45,Retired,0,
+2026,12,2026-08-23,Dutch Grand Prix,zandvoort,tsunoda,Yuki Tsunoda,rb,RB F1 Team,22,12,11,11,71,Lapped,0,+54.322
+2026,13,2026-09-06,Italian Grand Prix,monza,albon,Alexander Albon,williams,Williams,23,20,17,17,52,Lapped,0,+20.268
+2026,13,2026-09-06,Italian Grand Prix,monza,alonso,Fernando Alonso,aston_martin,Aston Martin,14,21,21,R,23,Retired,0,
+2026,13,2026-09-06,Italian Grand Prix,monza,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,19,1,1,53,Finished,25,1:51:15.281
+2026,13,2026-09-06,Italian Grand Prix,monza,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,9,8,8,53,Finished,4,+45.136
+2026,13,2026-09-06,Italian Grand Prix,monza,bearman,Oliver Bearman,haas,Haas F1 Team,87,11,15,15,53,Finished,0,+1:18.958
+2026,13,2026-09-06,Italian Grand Prix,monza,bortoleto,Gabriel Bortoleto,audi,Audi,5,10,11,11,53,Finished,0,+1:05.187
+2026,13,2026-09-06,Italian Grand Prix,monza,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,16,19,19,51,Lapped,0,+12.880
+2026,13,2026-09-06,Italian Grand Prix,monza,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,7,9,9,53,Finished,2,+47.353
+2026,13,2026-09-06,Italian Grand Prix,monza,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,1,7,7,53,Finished,6,+27.351
+2026,13,2026-09-06,Italian Grand Prix,monza,hamilton,Lewis Hamilton,ferrari,Ferrari,44,4,6,6,53,Finished,8,+24.655
+2026,13,2026-09-06,Italian Grand Prix,monza,hulkenberg,Nico Hülkenberg,audi,Audi,27,12,12,12,53,Finished,0,+1:06.187
+2026,13,2026-09-06,Italian Grand Prix,monza,lawson,Liam Lawson,red_bull,Red Bull,30,22,14,14,53,Finished,0,+1:15.609
+2026,13,2026-09-06,Italian Grand Prix,monza,leclerc,Charles Leclerc,ferrari,Ferrari,16,3,22,R,1,Retired,0,
+2026,13,2026-09-06,Italian Grand Prix,monza,max_verstappen,Max Verstappen,red_bull,Red Bull,3,5,3,3,53,Finished,15,+14.718
+2026,13,2026-09-06,Italian Grand Prix,monza,norris,Lando Norris,mclaren,McLaren,1,8,4,4,53,Finished,12,+19.056
+2026,13,2026-09-06,Italian Grand Prix,monza,ocon,Esteban Ocon,haas,Haas F1 Team,31,14,16,16,52,Lapped,0,+6.591
+2026,13,2026-09-06,Italian Grand Prix,monza,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,17,18,18,52,Lapped,0,+1:13.372
+2026,13,2026-09-06,Italian Grand Prix,monza,piastri,Oscar Piastri,mclaren,McLaren,81,6,5,5,53,Finished,10,+19.253
+2026,13,2026-09-06,Italian Grand Prix,monza,russell,George Russell,mercedes,Mercedes,63,2,2,2,53,Finished,18,+3.857
+2026,13,2026-09-06,Italian Grand Prix,monza,sainz,Carlos Sainz,williams,Williams,55,13,13,13,53,Finished,0,+1:14.117
+2026,13,2026-09-06,Italian Grand Prix,monza,stroll,Lance Stroll,aston_martin,Aston Martin,18,18,20,R,26,Retired,0,
+2026,13,2026-09-06,Italian Grand Prix,monza,tsunoda,Yuki Tsunoda,rb,RB F1 Team,22,15,10,10,53,Finished,1,+58.187
+2026,14,2026-09-13,Spanish Grand Prix,madring,albon,Alexander Albon,williams,Williams,23,16,15,15,56,Lapped,0,+1:26.212
+2026,14,2026-09-13,Spanish Grand Prix,madring,alonso,Fernando Alonso,aston_martin,Aston Martin,14,17,17,17,55,Lapped,0,+33.776
+2026,14,2026-09-13,Spanish Grand Prix,madring,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,2,1,1,57,Finished,25,1:34:23.754
+2026,14,2026-09-13,Spanish Grand Prix,madring,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,10,9,9,56,Lapped,2,+10.408
+2026,14,2026-09-13,Spanish Grand Prix,madring,bearman,Oliver Bearman,haas,Haas F1 Team,87,22,16,16,56,Lapped,0,+1:29.963
+2026,14,2026-09-13,Spanish Grand Prix,madring,bortoleto,Gabriel Bortoleto,audi,Audi,5,12,13,13,56,Lapped,0,+28.389
+2026,14,2026-09-13,Spanish Grand Prix,madring,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,19,18,18,54,Lapped,0,+49.246
+2026,14,2026-09-13,Spanish Grand Prix,madring,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,9,7,7,57,Finished,6,+1:34.281
+2026,14,2026-09-13,Spanish Grand Prix,madring,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,14,12,12,56,Lapped,0,+26.152
+2026,14,2026-09-13,Spanish Grand Prix,madring,hamilton,Lewis Hamilton,ferrari,Ferrari,44,4,22,R,6,Retired,0,
+2026,14,2026-09-13,Spanish Grand Prix,madring,hulkenberg,Nico Hülkenberg,audi,Audi,27,11,10,10,56,Lapped,1,+11.298
+2026,14,2026-09-13,Spanish Grand Prix,madring,lawson,Liam Lawson,red_bull,Red Bull,30,8,6,6,57,Finished,8,+1:26.746
+2026,14,2026-09-13,Spanish Grand Prix,madring,leclerc,Charles Leclerc,ferrari,Ferrari,16,5,4,4,57,Finished,12,+29.116
+2026,14,2026-09-13,Spanish Grand Prix,madring,max_verstappen,Max Verstappen,red_bull,Red Bull,3,3,2,2,57,Finished,18,+4.351
+2026,14,2026-09-13,Spanish Grand Prix,madring,norris,Lando Norris,mclaren,McLaren,1,1,3,3,57,Finished,15,+5.089
+2026,14,2026-09-13,Spanish Grand Prix,madring,ocon,Esteban Ocon,haas,Haas F1 Team,31,13,11,11,56,Lapped,0,+15.143
+2026,14,2026-09-13,Spanish Grand Prix,madring,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,18,20,R,31,Retired,0,
+2026,14,2026-09-13,Spanish Grand Prix,madring,piastri,Oscar Piastri,mclaren,McLaren,81,7,8,8,57,Finished,4,+1:35.839
+2026,14,2026-09-13,Spanish Grand Prix,madring,russell,George Russell,mercedes,Mercedes,63,6,5,5,57,Finished,10,+29.829
+2026,14,2026-09-13,Spanish Grand Prix,madring,sainz,Carlos Sainz,williams,Williams,55,20,19,R,43,Retired,0,
+2026,14,2026-09-13,Spanish Grand Prix,madring,stroll,Lance Stroll,aston_martin,Aston Martin,18,21,21,R,12,Retired,0,
+2026,14,2026-09-13,Spanish Grand Prix,madring,tsunoda,Yuki Tsunoda,rb,RB F1 Team,22,15,14,14,56,Lapped,0,+1:00.163
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,albon,Alexander Albon,williams,Williams,23,12,20,R,29,Retired,0,
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,alonso,Fernando Alonso,aston_martin,Aston Martin,14,21,21,R,20,Retired,0,
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,16,5,5,51,Finished,10,+14.512
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,15,7,7,51,Finished,6,+31.159
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,bearman,Oliver Bearman,haas,Haas F1 Team,87,10,9,9,51,Finished,2,+31.929
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,bortoleto,Gabriel Bortoleto,audi,Audi,5,17,15,15,51,Finished,0,+44.230
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,19,16,16,49,Retired,0,
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,9,17,R,36,Retired,0,
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,7,18,R,35,Retired,0,
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,hadjar,Isack Hadjar,red_bull,Red Bull,6,4,3,3,51,Finished,15,+10.704
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,hamilton,Lewis Hamilton,ferrari,Ferrari,44,6,6,6,51,Finished,8,+22.382
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,hulkenberg,Nico Hülkenberg,audi,Audi,27,18,11,11,51,Finished,0,+33.231
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,lawson,Liam Lawson,rb,RB F1 Team,30,11,12,12,51,Finished,0,+34.013
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,leclerc,Charles Leclerc,ferrari,Ferrari,16,2,4,4,51,Finished,12,+14.136
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,max_verstappen,Max Verstappen,red_bull,Red Bull,3,8,2,2,51,Finished,18,+0.196
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,norris,Lando Norris,mclaren,McLaren,1,5,19,R,35,Retired,0,
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,ocon,Esteban Ocon,haas,Haas F1 Team,31,13,8,8,51,Finished,4,+31.189
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,20,14,14,51,Finished,0,+41.400
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,piastri,Oscar Piastri,mclaren,McLaren,81,3,13,13,51,Finished,0,+36.401
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,russell,George Russell,mercedes,Mercedes,63,1,1,1,51,Finished,25,1:38:02.143
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,sainz,Carlos Sainz,williams,Williams,55,14,10,10,51,Finished,1,+32.416
+2026,15,2026-09-26,Azerbaijan Grand Prix,baku,stroll,Lance Stroll,aston_martin,Aston Martin,18,22,22,R,7,Retired,0,
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,albon,Alexander Albon,williams,Williams,23,18,21,R,41,Retired,0,
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,alonso,Fernando Alonso,aston_martin,Aston Martin,14,12,8,8,55,Finished,4,+13.372
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,3,2,2,55,Finished,18,+2.307
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,22,10,10,55,Finished,1,+15.928
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,bearman,Oliver Bearman,haas,Haas F1 Team,87,16,14,14,55,Finished,0,+22.305
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,bortoleto,Gabriel Bortoleto,audi,Audi,5,10,18,18,55,Finished,0,+28.233
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,19,22,R,7,Retired,0,
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,21,13,13,55,Finished,0,+18.997
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,9,16,16,55,Finished,0,+23.315
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,hadjar,Isack Hadjar,red_bull,Red Bull,6,8,5,5,55,Finished,10,+8.571
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,hamilton,Lewis Hamilton,ferrari,Ferrari,44,2,3,3,55,Finished,15,+4.919
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,hulkenberg,Nico Hülkenberg,audi,Audi,27,15,11,11,55,Finished,0,+17.404
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,lawson,Liam Lawson,rb,RB F1 Team,30,11,7,7,55,Finished,6,+12.753
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,leclerc,Charles Leclerc,ferrari,Ferrari,16,4,4,4,55,Finished,12,+7.258
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,max_verstappen,Max Verstappen,red_bull,Red Bull,3,1,1,1,55,Finished,25,1:47:14.808
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,norris,Lando Norris,mclaren,McLaren,1,5,9,9,55,Finished,2,+13.993
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,ocon,Esteban Ocon,haas,Haas F1 Team,31,17,15,15,55,Finished,0,+22.532
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,20,19,19,55,Finished,0,+29.310
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,piastri,Oscar Piastri,mclaren,McLaren,81,6,6,6,55,Finished,8,+9.454
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,russell,George Russell,mercedes,Mercedes,63,7,20,20,49,Retired,0,
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,sainz,Carlos Sainz,williams,Williams,55,13,17,17,55,Finished,0,+25.431
+2026,16,2026-10-04,Bahrain Grand Prix in Malaysia,sepang,stroll,Lance Stroll,aston_martin,Aston Martin,18,14,12,12,55,Finished,0,+18.052
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,albon,Alexander Albon,williams,Williams,23,16,18,18,59,Retired,0,
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,alonso,Fernando Alonso,aston_martin,Aston Martin,14,20,16,16,61,Lapped,0,+1:14.454
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,4,3,3,62,Finished,15,+24.573
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,9,15,15,61,Lapped,0,+1:00.950
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,bearman,Oliver Bearman,haas,Haas F1 Team,87,11,12,12,61,Lapped,0,+5.006
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,bortoleto,Gabriel Bortoleto,audi,Audi,5,14,22,R,7,Retired,0,
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,18,19,19,59,Lapped,0,+17.347
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,15,21,R,29,Retired,0,
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,7,11,11,61,Lapped,0,+2.171
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,hadjar,Isack Hadjar,red_bull,Red Bull,6,22,10,10,62,Finished,1,+1:30.862
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,hamilton,Lewis Hamilton,ferrari,Ferrari,44,3,6,6,62,Finished,8,+53.188
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,hulkenberg,Nico Hülkenberg,audi,Audi,27,10,8,8,62,Finished,4,+1:23.386
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,lawson,Liam Lawson,rb,RB F1 Team,30,8,7,7,62,Finished,6,+1:21.666
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,leclerc,Charles Leclerc,ferrari,Ferrari,16,2,2,2,62,Finished,18,+7.335
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,max_verstappen,Max Verstappen,red_bull,Red Bull,3,1,1,1,62,Finished,25,1:42:00.785
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,norris,Lando Norris,mclaren,McLaren,1,5,4,4,62,Finished,12,+40.506
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,ocon,Esteban Ocon,haas,Haas F1 Team,31,12,13,13,61,Lapped,0,+25.647
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,17,17,17,60,Lapped,0,+20.520
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,piastri,Oscar Piastri,mclaren,McLaren,81,6,5,5,62,Finished,10,+49.644
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,russell,George Russell,mercedes,Mercedes,63,19,9,9,62,Finished,2,+1:24.677
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,sainz,Carlos Sainz,williams,Williams,55,13,14,14,61,Lapped,0,+58.139
+2026,17,2026-10-11,Singapore Grand Prix,marina_bay,stroll,Lance Stroll,aston_martin,Aston Martin,18,21,20,R,36,Retired,0,
+2026,18,2026-10-25,United States Grand Prix,americas,albon,Alexander Albon,williams,Williams,23,17,17,17,55,Lapped,0,+1:02.176
+2026,18,2026-10-25,United States Grand Prix,americas,alonso,Fernando Alonso,aston_martin,Aston Martin,14,12,16,16,55,Lapped,0,+1:00.668
+2026,18,2026-10-25,United States Grand Prix,americas,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,1,1,1,56,Finished,25,1:35:16.650
+2026,18,2026-10-25,United States Grand Prix,americas,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,14,12,12,55,Lapped,0,+6.344
+2026,18,2026-10-25,United States Grand Prix,americas,bearman,Oliver Bearman,haas,Haas F1 Team,87,13,22,R,24,Retired,0,
+2026,18,2026-10-25,United States Grand Prix,americas,bortoleto,Gabriel Bortoleto,audi,Audi,5,21,13,13,55,Lapped,0,+14.197
+2026,18,2026-10-25,United States Grand Prix,americas,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,19,20,R,48,Retired,0,
+2026,18,2026-10-25,United States Grand Prix,americas,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,20,21,R,35,Retired,0,
+2026,18,2026-10-25,United States Grand Prix,americas,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,10,10,10,56,Finished,1,+1:27.516
+2026,18,2026-10-25,United States Grand Prix,americas,hadjar,Isack Hadjar,red_bull,Red Bull,6,3,6,6,56,Finished,8,+34.373
+2026,18,2026-10-25,United States Grand Prix,americas,hamilton,Lewis Hamilton,ferrari,Ferrari,44,5,4,4,56,Finished,12,+18.515
+2026,18,2026-10-25,United States Grand Prix,americas,hulkenberg,Nico Hülkenberg,audi,Audi,27,11,11,11,56,Finished,0,+1:34.945
+2026,18,2026-10-25,United States Grand Prix,americas,lawson,Liam Lawson,rb,RB F1 Team,30,9,9,9,56,Finished,2,+1:19.183
+2026,18,2026-10-25,United States Grand Prix,americas,leclerc,Charles Leclerc,ferrari,Ferrari,16,4,2,2,56,Finished,18,+13.078
+2026,18,2026-10-25,United States Grand Prix,americas,max_verstappen,Max Verstappen,red_bull,Red Bull,3,2,3,3,56,Finished,15,+17.485
+2026,18,2026-10-25,United States Grand Prix,americas,norris,Lando Norris,mclaren,McLaren,1,8,5,5,56,Finished,10,+30.521
+2026,18,2026-10-25,United States Grand Prix,americas,ocon,Esteban Ocon,haas,Haas F1 Team,31,15,14,14,55,Lapped,0,+21.042
+2026,18,2026-10-25,United States Grand Prix,americas,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,18,19,19,55,Lapped,0,+1:22.809
+2026,18,2026-10-25,United States Grand Prix,americas,piastri,Oscar Piastri,mclaren,McLaren,81,7,7,7,56,Finished,6,+52.674
+2026,18,2026-10-25,United States Grand Prix,americas,russell,George Russell,mercedes,Mercedes,63,6,8,8,56,Finished,4,+54.303
+2026,18,2026-10-25,United States Grand Prix,americas,sainz,Carlos Sainz,williams,Williams,55,16,18,18,55,Lapped,0,+1:02.835
+2026,18,2026-10-25,United States Grand Prix,americas,stroll,Lance Stroll,aston_martin,Aston Martin,18,22,15,15,55,Lapped,0,+49.418
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,albon,Alexander Albon,williams,Williams,23,16,11,11,71,Finished,0,+27.562
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,alonso,Fernando Alonso,aston_martin,Aston Martin,14,17,22,R,5,Retired,0,
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,4,3,3,71,Finished,15,+4.006
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,8,18,R,58,Retired,0,
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,bearman,Oliver Bearman,haas,Haas F1 Team,87,14,19,R,47,Retired,0,
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,bortoleto,Gabriel Bortoleto,audi,Audi,5,13,8,8,71,Finished,4,+22.041
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,21,20,R,42,Retired,0,
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,11,15,15,71,Finished,0,+30.204
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,9,17,17,71,Finished,0,+51.483
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,hadjar,Isack Hadjar,red_bull,Red Bull,6,7,9,9,71,Finished,2,+22.503
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,hamilton,Lewis Hamilton,ferrari,Ferrari,44,1,2,2,71,Finished,18,+0.799
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,hulkenberg,Nico Hülkenberg,audi,Audi,27,10,14,14,71,Finished,0,+29.977
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,lawson,Liam Lawson,rb,RB F1 Team,30,22,7,7,71,Finished,6,+20.899
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,leclerc,Charles Leclerc,ferrari,Ferrari,16,3,4,4,71,Finished,12,+10.707
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,max_verstappen,Max Verstappen,red_bull,Red Bull,3,5,1,1,71,Finished,25,2:20:28.772
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,norris,Lando Norris,mclaren,McLaren,1,6,5,5,71,Finished,10,+11.778
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,20,16,16,71,Finished,0,+30.695
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,piastri,Oscar Piastri,mclaren,McLaren,81,12,13,13,71,Finished,0,+29.475
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,russell,George Russell,mercedes,Mercedes,63,2,6,6,71,Finished,8,+12.263
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,ryo_hirakawa,Ryo Hirakawa,haas,Haas F1 Team,50,18,10,10,71,Finished,1,+25.373
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,sainz,Carlos Sainz,williams,Williams,55,15,12,12,71,Finished,0,+28.638
+2026,19,2026-11-01,Mexico City Grand Prix,rodriguez,stroll,Lance Stroll,aston_martin,Aston Martin,18,19,21,R,5,Retired,0,
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,albon,Alexander Albon,williams,Williams,23,9,15,15,70,Lapped,0,+1:04.101
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,alonso,Fernando Alonso,aston_martin,Aston Martin,14,8,12,12,70,Lapped,0,+36.856
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,2,5,5,71,Finished,10,+41.017
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,18,11,11,70,Lapped,0,+19.130
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,bearman,Oliver Bearman,haas,Haas F1 Team,87,6,17,17,70,Lapped,0,+1:31.711
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,bortoleto,Gabriel Bortoleto,audi,Audi,5,19,16,16,70,Lapped,0,+1:16.420
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,17,22,W,0,Did not start,0,
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,13,13,13,70,Lapped,0,+50.488
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,15,14,14,70,Lapped,0,+58.677
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,hadjar,Isack Hadjar,red_bull,Red Bull,6,5,3,3,71,Finished,15,+24.485
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,hamilton,Lewis Hamilton,ferrari,Ferrari,44,20,9,9,70,Lapped,2,+4.427
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,hulkenberg,Nico Hülkenberg,audi,Audi,27,4,10,10,70,Lapped,1,+17.105
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,lawson,Liam Lawson,rb,RB F1 Team,30,3,7,7,71,Finished,6,+1:15.402
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,leclerc,Charles Leclerc,ferrari,Ferrari,16,14,8,8,71,Finished,4,+1:18.586
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,max_verstappen,Max Verstappen,red_bull,Red Bull,3,21,2,2,71,Finished,18,+14.602
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,norris,Lando Norris,mclaren,McLaren,1,1,1,1,71,Finished,25,1:35:23.504
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,22,18,18,69,Lapped,0,+27.120
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,piastri,Oscar Piastri,mclaren,McLaren,81,10,6,6,71,Finished,8,+56.475
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,rafael_camara,Rafael Camara,haas,Haas F1 Team,51,11,20,20,69,Lapped,0,+51.715
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,russell,George Russell,mercedes,Mercedes,63,7,4,4,71,Finished,12,+33.991
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,sainz,Carlos Sainz,williams,Williams,55,12,19,19,69,Lapped,0,+32.463
+2026,20,2026-11-08,Brazilian Grand Prix,interlagos,stroll,Lance Stroll,aston_martin,Aston Martin,18,16,21,R,30,Retired,0,
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,albon,Alexander Albon,williams,Williams,23,14,22,W,0,Did not start,0,
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,alonso,Fernando Alonso,aston_martin,Aston Martin,14,18,19,19,49,Retired,0,
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,6,4,4,50,Finished,12,+2.574
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,5,20,R,19,Retired,0,
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,bearman,Oliver Bearman,haas,Haas F1 Team,87,22,13,13,50,Finished,0,+28.843
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,bortoleto,Gabriel Bortoleto,audi,Audi,5,13,12,12,50,Finished,0,+28.602
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,19,18,18,50,Finished,0,+1:11.673
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,9,6,6,50,Finished,8,+7.955
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,8,5,5,50,Finished,10,+2.927
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,hadjar,Isack Hadjar,red_bull,Red Bull,6,4,15,15,50,Finished,0,+46.488
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,hamilton,Lewis Hamilton,ferrari,Ferrari,44,11,7,7,50,Finished,6,+12.795
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,hulkenberg,Nico Hülkenberg,audi,Audi,27,12,11,11,50,Finished,0,+22.720
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,lawson,Liam Lawson,rb,RB F1 Team,30,23,14,14,50,Finished,0,+36.588
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,leclerc,Charles Leclerc,ferrari,Ferrari,16,10,10,10,50,Finished,1,+17.554
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,max_verstappen,Max Verstappen,red_bull,Red Bull,3,1,1,1,50,Finished,25,1:27:39.624
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,norris,Lando Norris,mclaren,McLaren,1,3,2,2,50,Finished,18,+0.639
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,16,21,R,17,Retired,0,
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,piastri,Oscar Piastri,mclaren,McLaren,81,17,3,3,50,Finished,15,+1.529
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,rafael_camara,Rafael Camara,haas,Haas F1 Team,51,15,16,16,50,Finished,0,+47.814
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,russell,George Russell,mercedes,Mercedes,63,2,9,9,50,Finished,2,+13.192
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,sainz,Carlos Sainz,williams,Williams,55,20,8,8,50,Finished,4,+12.938
+2026,21,2026-11-22,Las Vegas Grand Prix,vegas,stroll,Lance Stroll,aston_martin,Aston Martin,18,21,17,17,50,Finished,0,+1:08.353
+2026,22,2026-11-29,Qatar Grand Prix,losail,albon,Alexander Albon,williams,Williams,23,17,17,17,55,Lapped,0,+16.844
+2026,22,2026-11-29,Qatar Grand Prix,losail,alonso,Fernando Alonso,aston_martin,Aston Martin,14,19,20,R,34,Retired,0,
+2026,22,2026-11-29,Qatar Grand Prix,losail,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,2,1,1,57,Finished,25,1:23:58.209
+2026,22,2026-11-29,Qatar Grand Prix,losail,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,8,22,R,12,Retired,0,
+2026,22,2026-11-29,Qatar Grand Prix,losail,bearman,Oliver Bearman,haas,Haas F1 Team,87,11,11,11,56,Lapped,0,+29.410
+2026,22,2026-11-29,Qatar Grand Prix,losail,bortoleto,Gabriel Bortoleto,audi,Audi,5,13,10,10,56,Lapped,1,+27.015
+2026,22,2026-11-29,Qatar Grand Prix,losail,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,21,19,19,54,Lapped,0,+16.321
+2026,22,2026-11-29,Qatar Grand Prix,losail,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,14,13,13,56,Lapped,0,+45.128
+2026,22,2026-11-29,Qatar Grand Prix,losail,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,12,14,14,56,Lapped,0,+46.003
+2026,22,2026-11-29,Qatar Grand Prix,losail,hadjar,Isack Hadjar,red_bull,Red Bull,6,5,8,8,57,Finished,4,+59.323
+2026,22,2026-11-29,Qatar Grand Prix,losail,hamilton,Lewis Hamilton,ferrari,Ferrari,44,9,6,6,57,Finished,8,+57.518
+2026,22,2026-11-29,Qatar Grand Prix,losail,hulkenberg,Nico Hülkenberg,audi,Audi,27,15,12,12,56,Lapped,0,+36.611
+2026,22,2026-11-29,Qatar Grand Prix,losail,lawson,Liam Lawson,rb,RB F1 Team,30,10,9,9,56,Lapped,2,+22.479
+2026,22,2026-11-29,Qatar Grand Prix,losail,leclerc,Charles Leclerc,ferrari,Ferrari,16,7,7,7,57,Finished,6,+58.001
+2026,22,2026-11-29,Qatar Grand Prix,losail,max_verstappen,Max Verstappen,red_bull,Red Bull,3,6,4,4,57,Finished,12,+34.254
+2026,22,2026-11-29,Qatar Grand Prix,losail,norris,Lando Norris,mclaren,McLaren,1,3,5,5,57,Finished,10,+39.131
+2026,22,2026-11-29,Qatar Grand Prix,losail,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,22,18,18,55,Lapped,0,+1:09.861
+2026,22,2026-11-29,Qatar Grand Prix,losail,piastri,Oscar Piastri,mclaren,McLaren,81,4,3,3,57,Finished,15,+33.017
+2026,22,2026-11-29,Qatar Grand Prix,losail,rafael_camara,Rafael Camara,haas,Haas F1 Team,51,18,16,16,56,Lapped,0,+1:35.662
+2026,22,2026-11-29,Qatar Grand Prix,losail,russell,George Russell,mercedes,Mercedes,63,1,2,2,57,Finished,18,+31.476
+2026,22,2026-11-29,Qatar Grand Prix,losail,sainz,Carlos Sainz,williams,Williams,55,16,15,15,56,Lapped,0,+1:18.293
+2026,22,2026-11-29,Qatar Grand Prix,losail,stroll,Lance Stroll,aston_martin,Aston Martin,18,20,21,R,25,Retired,0,
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,albon,Alexander Albon,williams,Williams,23,17,17,17,57,Lapped,0,+29.295
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,alonso,Fernando Alonso,aston_martin,Aston Martin,14,19,16,16,57,Lapped,0,+28.556
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,antonelli,Andrea Kimi Antonelli,mercedes,Mercedes,12,2,3,3,58,Finished,15,+2.315
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,arvid_lindblad,Arvid Lindblad,rb,RB F1 Team,41,9,22,R,0,Retired,0,
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,bearman,Oliver Bearman,haas,Haas F1 Team,87,14,10,10,58,Finished,1,+1:23.174
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,bortoleto,Gabriel Bortoleto,audi,Audi,5,16,20,R,36,Retired,0,
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,bottas,Valtteri Bottas,cadillac,Cadillac F1 Team,77,21,21,R,23,Retired,0,
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,colapinto,Franco Colapinto,alpine,Alpine F1 Team,43,13,11,11,58,Finished,0,+1:25.366
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,gasly,Pierre Gasly,alpine,Alpine F1 Team,10,11,9,9,58,Finished,2,+1:14.443
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,hadjar,Isack Hadjar,red_bull,Red Bull,6,1,8,8,58,Finished,4,+23.772
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,hamilton,Lewis Hamilton,ferrari,Ferrari,44,6,6,6,58,Finished,8,+15.802
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,hulkenberg,Nico Hülkenberg,audi,Audi,27,12,12,12,58,Finished,0,+1:26.310
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,lawson,Liam Lawson,rb,RB F1 Team,30,10,13,13,58,Finished,0,+1:26.852
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,leclerc,Charles Leclerc,ferrari,Ferrari,16,8,7,7,58,Finished,6,+17.050
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,max_verstappen,Max Verstappen,red_bull,Red Bull,3,4,1,1,58,Finished,25,1:27:36.635
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,norris,Lando Norris,mclaren,McLaren,1,7,5,5,58,Finished,10,+13.790
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,perez,Sergio Pérez,cadillac,Cadillac F1 Team,11,22,19,19,56,Lapped,0,+11.733
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,piastri,Oscar Piastri,mclaren,McLaren,81,5,2,2,58,Finished,18,+1.672
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,rafael_camara,Rafael Camara,haas,Haas F1 Team,51,18,15,15,57,Lapped,0,+27.573
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,russell,George Russell,mercedes,Mercedes,63,3,4,4,58,Finished,12,+9.533
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,sainz,Carlos Sainz,williams,Williams,55,15,14,14,57,Lapped,0,+25.512
+2026,23,2026-12-06,Abu Dhabi Grand Prix,yas_marina,stroll,Lance Stroll,aston_martin,Aston Martin,18,20,18,18,57,Lapped,0,+47.508
