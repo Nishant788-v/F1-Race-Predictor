@@ -1,6 +1,6 @@
 # F1 Race Outcome Prediction & Strategy Simulator
 
-**Current Version:** V0.4 — Automated F1 Data Integration (Jolpica F1 API + C++17 Analysis)
+**Current Version:** V0.5 — Historical Data Infrastructure (Jolpica F1 API + C++17 Analysis)
 
 ## Project Vision
 
@@ -15,14 +15,15 @@ The application combines a modular C++17 terminal interface with a standard-libr
 - **Driver Module (`Driver.h`, `Driver.cpp`)**: Encapsulates driver identity and season/career statistics for the local snapshot (`drivers.csv`).
 - **Circuit Module (`Circuit.h`, `Circuit.cpp`)**: Encapsulates circuit characteristics for the local snapshot (`circuits.csv`).
 - **Python Data Integration (`scripts/update_standings.py`, `scripts/fetch_race_results.py`)**: Fetches and validates Jolpica F1 API data, stages a complete update, revalidates its generated artifacts, then publishes live driver standings, constructor standings, race calendars, completed race results, and update metadata.
+- **Historical Data Builder (`scripts/build_historical_dataset.py`)** stores one row per driver per Grand Prix in `data/historical/`. The [verified 2022–2026 snapshot](HISTORICAL_DATA.md) covers 115 races and 2,344 driver results.
 - **C++ Coordinator (`main.cpp`)**: Coordinates local CSV driver/circuit analysis (Options 1–13), triggers Python data updates for a user-selected season (Option 14), reads generated live standings/race files (Options 15–18), and continues working offline with local CSV data if the API is unavailable.
 - **Automated Tests**:
-  - Python tests (`scripts/test_update_standings.py`) using `unittest`.
+  - Python tests for the updater, historical builder and saved dataset use `unittest`.
   - C++ tests (`tests/test_v02.cpp`, `tests/test_v03.cpp`, `tests/test_v04.cpp`) using standard C++ assertions and CTest integration.
 
 ## Technologies Used
 
-### Implemented in V0.4
+### Implemented through V0.5
 - **C++17** (Standard Library only; no external C++ libraries)
 - **Python 3** (Standard Library only: `urllib.request`, `json`, `csv`, `argparse`, `datetime`, `pathlib`, `unittest`)
 - **Jolpica F1 API** (`https://api.jolpi.ca/ergast/f1/`)
@@ -82,8 +83,11 @@ F1-Race-Predictor/
 ├── scripts/
 │   ├── update_standings.py            # Fetches & validates live standings + metadata
 │   ├── fetch_race_results.py          # Fetches calendar & paginated race results
+│   ├── build_historical_dataset.py    # Builds the multi-season dataset
+│   ├── test_build_historical_dataset.py
 │   └── test_update_standings.py       # Python unit tests (mocked API & edge cases)
 ├── data/
+│   ├── historical/                    # Combined results, metadata and seasons/<year>/
 │   ├── live_driver_standings.csv      # Generated live driver standings
 │   ├── live_constructor_standings.csv # Generated live constructor standings
 │   ├── standings_metadata.json        # API source, season, round, UTC timestamp
@@ -140,6 +144,13 @@ To fetch only calendar and race results:
 python scripts/fetch_race_results.py --season 2026
 ```
 
+### 1a. Build the V0.5 historical dataset
+```powershell
+python scripts/build_historical_dataset.py --seasons 2022 2023 2024 2025 2026
+```
+
+This downloads only source-confirmed results, validates them before publication, and replaces `data/historical/` as one staged dataset. See [HISTORICAL_DATA.md](HISTORICAL_DATA.md) for the schema, limitations, and validation details.
+
 ### 2. Run the C++ application
 From the repository root directory:
 ```sh
@@ -189,5 +200,6 @@ GitHub Actions runs the Python test suite, CMake configure/build, and CTest on e
 - **V0.1 (Completed):** Basic C++ OOP driver management system.
 - **V0.2 (Completed):** CSV-based driver loading, validation, filtering, and championship analysis.
 - **V0.3 (Completed):** Tracks & circuits management (`Circuit` class and `circuits.csv`).
-- **V0.4 (Current):** Automated F1 data integration via Python + Jolpica F1 API (`live_driver_standings.csv`, `live_constructor_standings.csv`, `race_results/`, `standings_metadata.json`).
-- **V0.5+ (Planned):** Race & strategy simulation, telemetry/weather modeling, and machine learning race outcome prediction.
+- **V0.4 (Completed):** Automated F1 data integration via Python + Jolpica F1 API (`live_driver_standings.csv`, `live_constructor_standings.csv`, `race_results/`, `standings_metadata.json`).
+- **V0.5 (Current):** Historical race-results infrastructure for 2022–2026. It is a data foundation only; it does not yet make predictions or simulations.
+- **V0.6 (Suggested):** Feature engineering and an offline model-evaluation baseline using the validated historical dataset.
