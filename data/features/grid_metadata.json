@@ -1,0 +1,52 @@
+{
+  "source": "data/historical/driver_race_results.csv",
+  "source_sha256": "e77ed76aa8de81102094f5db7ab345054a423643537e4d36e88a24a76ccd2554",
+  "csv_sha256": "5604b4092ee304d40fcc9c323e57f648646d77f278d67dc00ab87fa109edb82c",
+  "feature_schema_version": "0.6.5",
+  "generated_at_utc": "2026-12-28T12:58:37+00:00",
+  "feature_definitions": {
+    "avg_grid_last_5": "Mean eligible grid in five prior appearances",
+    "avg_grid_last_10": "Mean eligible grid in ten prior appearances",
+    "best_grid_last_5": "Lowest eligible grid in five prior appearances",
+    "grid_std_last_10": "Population SD of eligible grids in ten prior appearances, minimum two",
+    "front_row_rate_last_10": "P1-2 / eligible grids in ten prior appearances",
+    "top_5_grid_rate_last_10": "P1-5 / eligible grids in ten prior appearances",
+    "top_10_grid_rate_last_10": "P1-10 / eligible grids in ten prior appearances",
+    "pole_start_count_last_10": "Eligible P1 starts in ten prior appearances, blank without observations",
+    "grid_prior_valid_count": "Starts with a positive in-field grid in ten prior appearances"
+  },
+  "total_records": 2344,
+  "races": 115,
+  "unique_drivers": 34,
+  "unique_constructors": 14,
+  "unique_circuits": 27,
+  "constructor_races": 1173,
+  "single_driver_races": 2,
+  "history": {
+    "none": 34,
+    "one": 34,
+    "two_or_more": 2276
+  },
+  "validation": {
+    "unique_driver_race_keys": true,
+    "one_row_per_input": true,
+    "context_aligned": true,
+    "chronological": true,
+    "missing_by_feature": {
+      "avg_grid_last_5": 34,
+      "avg_grid_last_10": 34,
+      "best_grid_last_5": 34,
+      "grid_std_last_10": 68,
+      "front_row_rate_last_10": 34,
+      "top_5_grid_rate_last_10": 34,
+      "top_10_grid_rate_last_10": 34,
+      "pole_start_count_last_10": 34,
+      "grid_prior_valid_count": 0
+    }
+  },
+  "eligibility": {
+    "valid_grids": 2310,
+    "non_starts": 20,
+    "invalid_grid_starts": 14
+  }
+}

@@ -306,3 +306,236 @@ Keep races together when splitting chronologically.
   we have no sample from which to calculate performance.
 - **Why keep driver and team IDs separate?** Drivers change teams. Combining
   the IDs into one history would lose earlier driver results after a transfer.
+
+## Driver performance windows (V0.6.4–V0.6.8)
+
+These five datasets share the eight driver-race context columns and keep their
+46 measurements separate. Each has 2,344 rows for 115 GPs, 34 drivers, 14
+constructor IDs and 27 circuits from 2022–2026. They use only the
+[historical results](data/historical/driver_race_results.csv).
+
+Think of a window as a queue of race entries. For a driver about to race,
+take the last five or ten recorded appearances, then apply the eligibility
+rule inside that window. A withdrawal uses a slot. A missed race with no row
+uses none. A short history uses what exists. A valid count can be zero.
+An undefined rate or average is blank. The two points standard deviations
+use a queue of starts instead, explained below.
+
+In Pandas, sort by date, group by driver ID, use `shift(1)`, then group again
+before `rolling`. This protects both ends of a window. Today's result is still
+unknown, and yesterday's result from a different driver cannot enter it.
+A driver keeps their history across years and transfers. For team rates
+aggregate by GP and constructor first. For comparisons, establish both sides
+of the pair before shifting. No current grid or race outcome is a feature.
+
+For each eligible list x, the mean is sum(x) / n. The median is the middle
+sorted value, or the average of the two middle values. Population standard
+deviation (SD) is √(sum((x − mean(x))²) / n). We use `ddof=0` because we
+describe the observed window. Across these builders, SD, range and mean
+absolute deviation require at least two eligible observations. One observation
+is enough for a minimum, maximum, median or mean.
+
+### V0.6.4 — Reliability
+
+The [reliability CSV](data/features/reliability_features.csv) uses the 33 statuses
+reviewed above. Of 2,324 starts, 1,994 were finished or lapped, 10 were DSQs
+and 320 were retirements. Status takes precedence over the display marker for
+reliability. A DSQ breaks a streak and counts toward starts since a DNF, but
+adds neither a finish nor a DNF. Finish and DNF rates therefore need not sum
+to one. The 20 non-starts never break or extend a streak.
+
+| Retirement evidence | Count | Status labels |
+| --- | ---: | --- |
+| Mechanical | 35 | Cooling system, Differential, Engine, Fuel leak, Fuel pressure, Fuel pump, Gearbox, Hydraulics, Mechanical, Oil leak, Power Unit, Turbo, Water leak, Water pressure, Water pump |
+| Incident | 34 | Accident, Collision, Collision damage, Spun off |
+| Unspecified or ambiguous | 251 | Retired (244), Front wing, Power loss, Suspension, Undertray, Vibrations |
+
+A damaged component can result from contact. Ambiguous causes count only in
+total DNFs. These are observed rates. They establish neither driver fault nor
+a calibrated probability for the next race.
+
+| Feature | History and calculation |
+| --- | --- |
+| driver_dnf_rate_last_5, driver_dnf_rate_last_10 | All DNFs / starts in the prior 5 or 10 appearances |
+| driver_finish_rate_last_10 | Finished and lapped results / starts in the prior 10 appearances |
+| consecutive_finishes | Number of uninterrupted finishes looking back over starts, initially 0 |
+| races_since_last_dnf | Count of starts strictly after the last DNF, initially blank, 0 directly after a DNF |
+| driver_mechanical_dnf_rate, driver_incident_dnf_rate | Corresponding cause count / all earlier driver starts |
+| team_mechanical_dnf_rate_last_10 | Mechanical retirements / summed starts across the constructor's previous 10 GPs |
+| reliability_prior_starts | All earlier driver starts in this archive |
+
+Before Spain 2022, Verstappen had Fuel pressure in Bahrain, a win in Saudi
+Arabia, Fuel leak in Australia and two wins. His DNF rate was 2/5 = 0.40,
+his finish streak was two, and Red Bull had three mechanical retirements in
+ten starts (0.30). A driver with no known DNF has a blank distance even after
+many finishes. There are 169 such rows.
+
+### V0.6.5 — Starting grid
+
+The [grid CSV](data/features/grid_features.csv) uses 2,310 starts with slots
+from 1 through the number of recorded drivers. It excludes 20 non-starts
+and 14 starts with unusable slots. For example, Zhou's zero grid at Imola
+2022 and Bortoleto's P23 in a 22-driver Monaco 2026 field are excluded.
+A later retirement or DSQ leaves a usable start intact. Penalties can change
+starting order, and the archive lacks a dedicated pit-lane flag. The grid
+alone cannot establish qualifying pace.
+
+| Feature | History and calculation |
+| --- | --- |
+| avg_grid_last_5, avg_grid_last_10 | Mean eligible slot in the prior 5 or 10 appearances |
+| best_grid_last_5 | Smallest eligible slot in the prior 5 |
+| grid_std_last_10 | Population SD of eligible slots in the prior 10 |
+| front_row_rate_last_10, top_5_grid_rate_last_10, top_10_grid_rate_last_10 | Count of slots ≤ 2, 5 or 10 divided by valid slots in the prior 10 |
+| pole_start_count_last_10 | Eligible P1 starts in the prior 10, blank when no grid is available |
+| grid_prior_valid_count | Eligible slots in the prior 10 |
+
+Before Spain 2022, Leclerc's grids were 1, 2, 1, 2, 1. He averaged 7/5 = 1.4,
+started on the front row five times and took three P1 starts. His SD was 0.49.
+
+### V0.6.6 — Racecraft
+
+The [racecraft CSV](data/features/racecraft_features.csv) reuses V0.6.3's
+`positions_gained` function. Require an eligible grid, a finished or lapped
+status and numeric classification. The change x = grid − finish is positive
+for improvement. Of 1,979 eligible results, 1,075 gained, 582 lost and 322
+held position. The other 365 have no usable change.
+
+| Feature | History and calculation |
+| --- | --- |
+| avg_positions_gained_last_5, avg_positions_gained_last_10 | Mean x in the prior 5 or 10 appearances |
+| median_positions_gained_last_10 | Median x in the prior 10 |
+| position_gain_rate_last_10, position_loss_rate_last_10, position_retention_rate_last_10 | Counts of x > 0, x < 0 or x = 0 divided by eligible changes in the prior 10 |
+| best_recovery_last_10 | Maximum positive x in the prior 10, blank without a gain |
+| worst_position_change_last_10 | Minimum eligible x in the prior 10, even if positive |
+| positions_gained_std_last_10 | Population SD of x in the prior 10 |
+| racecraft_prior_valid_count | Eligible changes in the prior 10 |
+
+Before Spain 2022, Hamilton's changes were +2, +5, +1, +1, 0. The mean was
+9/5 = +1.8 and the gain rate was 4/5. Strategy, safety cars, other drivers'
+retirements and car performance all affect these changes. A five-position
+gain does not imply five on-track overtakes.
+
+### V0.6.7 — Teammates
+
+The [teammate CSV](data/features/teammate_features.csv) compares drivers
+within (season, round, constructor_id). There must be exactly two eligible
+drivers for each type of comparison. Finish comparisons require two finished
+or lapped results with numeric classification. Grid comparisons independently
+require two eligible starts. An incomplete pair contributes no comparison.
+
+With two eligible values, the pair total minus my value gives my teammate's
+value. Pandas `transform` broadcasts this total to each row without creating
+a many-to-many join. Only then do we shift and roll by driver. The last ten
+appearances follow the driver through team changes and replacements. They
+can include several previous teammates.
+
+| Feature | Formula within those ten appearances |
+| --- | --- |
+| teammate_win_rate_last_10 | Count finishing ahead / eligible finish pairs |
+| teammate_avg_finish_gap_last_10 | Mean of teammate finish − driver finish over finish pairs |
+| teammate_avg_points_gap_last_10 | Mean of driver points − teammate points over finish pairs |
+| teammate_grid_win_rate_last_10 | Count starting ahead / eligible grid pairs |
+| teammate_avg_grid_gap_last_10 | Mean of teammate grid − driver grid over grid pairs |
+| teammate_points_share_last_10 | Sum of driver points / sum of pair points over finish pairs, blank if zero denominator |
+| teammate_comparison_count, teammate_grid_comparison_count | Number of eligible finish pairs and grid pairs respectively |
+
+The snapshot has 858 comparable finish pairs, including 241 with zero combined
+points, and 1,140 grid pairs. Here are individual observations that enter the
+driver's history only at the next appearance. A positive gap favors the first driver.
+
+| GP | Pair | Finishes | Finish gap | Points gap |
+| --- | --- | --- | ---: | ---: |
+| Bahrain 2024 | Norris / Piastri | 6 / 8 | +2 | +4 |
+| Bahrain 2024 | Hamilton / Russell | 7 / 5 | −2 | −4 |
+| Australia 2025 | Hamilton / Leclerc | 10 / 8 | −2 | −3 |
+| Bahrain 2024 | Verstappen / Pérez | 1 / 2 | +1 | +8 |
+| China 2025 | Verstappen / Lawson | 4 / 12 | +8 | +12 |
+| Japan 2025 | Verstappen / Tsunoda | 1 / 12 | +11 | +25 |
+
+Before Miami 2025, Norris finished ahead in six of ten comparisons with
+Piastri. Their respective finish gaps averaged +1.4 and −1.4. The comparison
+can favor races where both cars survived, so check how many pairs qualified.
+
+### V0.6.8 — Consistency
+
+The [consistency CSV](data/features/consistency_features.csv) has two samples.
+Use the same numeric finish rule as teammate comparisons (1,992 eligible,
+352 excluded). Two Lapped rows with R markers count as finishes for reliability
+but lack a usable classification here. Points use all 2,324 starts, including
+recorded zeros, retirements and DSQs. DNS and withdrawals do not displace
+earlier starts in the points window. Calculate that rolling statistic at
+each start, carry it through non-starts, then shift by one driver appearance.
+
+| Feature | History and calculation |
+| --- | --- |
+| finish_std_last_5, finish_std_last_10 | Population SD of eligible finishes in the prior 5 or 10 appearances |
+| points_std_last_5, points_std_last_10 | Population SD of GP points in the prior 5 or 10 starts |
+| median_finish_last_10 | Median eligible finish in the prior 10 appearances |
+| best_finish_last_10, worst_finish_last_10 | Minimum and maximum eligible finishes in the prior 10 |
+| finish_range_last_10 | Maximum minus minimum eligible finish in the prior 10 |
+| avg_absolute_finish_deviation_last_10 | Mean of absolute distances from the mean eligible finish in the prior 10 |
+| consistency_prior_valid_count | Eligible finishes in the prior 10 appearances |
+
+Before Spain 2022, Verstappen's three eligible finishes were all P1. His
+finish SD was zero, while his points of 0, 25, 0, 26, 26 had an SD of 12.58.
+Repeated P18 finishes also produce zero finish SD. Read spread together with
+typical performance, reliability and sample size. Before Miami 2025, Leclerc
+had nine eligible finishes, a median of P4, and a range of 8 − 2 = 6.
+
+### PowerShell for the five new builders
+
+Run from the repository root with Python on PATH. Each preview reads a saved
+CSV after checking its manifest. The columns follow the feature tables in order.
+N counts valid observations in ten appearances, GridN counts grid pairs, and
+MAD here means mean absolute deviation from the mean. Rates are fractions.
+Only previews round to two decimals.
+
+```powershell
+python scripts/build_reliability_features.py --driver norris --season 2025
+python scripts/build_grid_features.py --driver max_verstappen --season 2025
+python scripts/build_racecraft_features.py --driver hamilton --season 2025
+python scripts/build_teammate_features.py --team mclaren --season 2025
+python scripts/build_consistency_features.py --driver leclerc --season 2025
+python scripts/build_grid_features.py --circuit monaco --all
+python scripts/build_consistency_features.py --preview
+```
+
+To regenerate only the five pairs and run the checks, use the following commands.
+If needed, substitute `& $py` for `python` using the Store path above.
+
+```powershell
+foreach ($name in 'reliability','grid','racecraft','teammate','consistency') {
+    python "scripts/build_${name}_features.py"
+    if ($LASTEXITCODE) { throw "Build failed for $name" }
+    python "scripts/test_${name}_features.py" -v
+    if ($LASTEXITCODE) { throw "Checks failed for $name" }
+    Get-Content "data/features/${name}_metadata.json"
+}
+python -m unittest discover -s scripts -p "test_*.py" -v
+```
+
+The source checksum is rechecked before publication. Each manifest records
+sample counts, missing fields, definitions and hashes. Rebuilding updates the
+timestamp. Tests compare two fresh CSVs with the saved one. A separate replay
+uses dictionaries, lists and Python's statistics module. It compares each
+race's identities, context, blanks and numeric values to 12 decimal places
+before adding any of that GP's rows to history. This covers 107,824 feature
+cells. The rollback and single-writer guidance above applies to all five pairs.
+
+### Interview practice and interpretation
+
+- **Why shift before rolling?** The row for a race must be calculated using
+  what was known before the race. A current result would reveal the answer.
+- **Why keep an ineligible appearance in the window?** Dropping it first would
+  reach farther back than the stated five or ten appearances.
+- **What does a hash map do here?** A dictionary looks up a driver's history
+  by ID in average constant time. A bounded deque can discard the oldest entry
+  in constant time for fixed windows.
+- **Why use a ratio of point totals?** A 1–0 result and a 25–18 result have
+  different point totals. Summing first gives 26/44 of the available points.
+- **Why distinguish zero from missing?** No eligible starts give no evidence
+  about a rate. Zero DNFs in ten starts is an observed result.
+- **How might a future model use these measurements?** Starting order can
+  help interpret net gains. Finish variation and retirement history can help
+  interpret an average finish. Keep observation counts, evaluate in date
+  order and fit missing-value handling only on the training period.

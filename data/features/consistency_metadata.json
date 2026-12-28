@@ -1,0 +1,55 @@
+{
+  "source": "data/historical/driver_race_results.csv",
+  "source_sha256": "e77ed76aa8de81102094f5db7ab345054a423643537e4d36e88a24a76ccd2554",
+  "csv_sha256": "6afc243058611cdac2cacc78dd35acccc106f35e70575de99bf5356105100e99",
+  "feature_schema_version": "0.6.8",
+  "generated_at_utc": "2026-12-28T13:01:26+00:00",
+  "feature_definitions": {
+    "finish_std_last_5": "Population SD of eligible finishes in five prior appearances, minimum two",
+    "finish_std_last_10": "Population SD of eligible finishes in ten prior appearances, minimum two",
+    "points_std_last_5": "Population SD of GP points in five prior starts, minimum two",
+    "points_std_last_10": "Population SD of GP points in ten prior starts, minimum two",
+    "median_finish_last_10": "Median eligible finish in ten prior appearances",
+    "best_finish_last_10": "Best eligible finish in ten prior appearances",
+    "worst_finish_last_10": "Worst eligible finish in ten prior appearances",
+    "finish_range_last_10": "Worst minus best eligible finish in ten prior appearances, minimum two",
+    "avg_absolute_finish_deviation_last_10": "Mean absolute distance from mean eligible finish in prior ten, minimum two",
+    "consistency_prior_valid_count": "Eligible finishes in ten prior appearances"
+  },
+  "total_records": 2344,
+  "races": 115,
+  "unique_drivers": 34,
+  "unique_constructors": 14,
+  "unique_circuits": 27,
+  "constructor_races": 1173,
+  "single_driver_races": 2,
+  "history": {
+    "none": 41,
+    "one": 43,
+    "two_or_more": 2260
+  },
+  "validation": {
+    "unique_driver_race_keys": true,
+    "one_row_per_input": true,
+    "context_aligned": true,
+    "chronological": true,
+    "missing_by_feature": {
+      "finish_std_last_5": 94,
+      "finish_std_last_10": 84,
+      "points_std_last_5": 68,
+      "points_std_last_10": 68,
+      "median_finish_last_10": 41,
+      "best_finish_last_10": 41,
+      "worst_finish_last_10": 41,
+      "finish_range_last_10": 84,
+      "avg_absolute_finish_deviation_last_10": 84,
+      "consistency_prior_valid_count": 0
+    }
+  },
+  "eligibility": {
+    "eligible_finishes": 1992,
+    "excluded_finishes": 352,
+    "points_starts": 2324,
+    "non_starters": 20
+  }
+}

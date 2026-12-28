@@ -6,7 +6,9 @@ import io
 import json
 import os
 import tempfile
+from collections import defaultdict
 from contextlib import redirect_stdout, redirect_stderr
+from itertools import groupby
 from pathlib import Path
 from unittest.mock import patch
 
@@ -60,6 +62,7 @@ class PairChecks:
     def test_current_race_and_teammate_leakage(self):
         # Change the third race so both teammates already have history to protect.
         self.data.loc[5, ["points", "finish_position", "status"]] = [12, 17, "Retired"]
+        self.data.loc[5, "grid"] = 2
         actual = self.spec.compute_features(self.data)
         pd.testing.assert_frame_equal(actual.head(8), self.expected.head(8))
         self.assertFalse(actual.equals(self.expected))
@@ -67,12 +70,14 @@ class PairChecks:
     def test_future_leakage(self):
         later = self.data.season.eq(2025)
         self.data.loc[later, ["points", "finish_position"]] = [99, 7]
+        self.data.loc[later, ["status", "grid"]] = ["Retired", 0]
         actual = self.spec.compute_features(self.data)
         pd.testing.assert_frame_equal(actual[~later], self.expected[~later])
 
     def test_constructor_isolation(self):
         other = self.data.constructor_id.eq("blue")
         self.data.loc[other, "points"] = 12
+        self.data.loc[other, ["status", "grid"]] = ["Engine", 0]
         pd.testing.assert_frame_equal(self.spec.compute_features(self.data)[~other],
                                       self.expected[~other])
 
@@ -149,3 +154,96 @@ class PairChecks:
             else:
                 self.assertAlmostEqual(float(saved[field]), value, places=12,
                                        msg=f"{field} for {source['race_date']} {source['driver_id']}")
+
+
+def reference_finish(row):
+    status = row["status"]
+    if row["position_text"].isdigit() and (status in ("Finished", "Lapped") or status.startswith("+")):
+        return int(row["finish_position"])
+    return None
+
+
+def reference_grid(row):
+    slot = int(row["grid"])
+    if row["status"] not in ("Withdrew", "Did not start") and 1 <= slot <= row["field_size"]:
+        return slot
+    return None
+
+
+def season_sample():
+    """Four drivers, one missed race, a transfer and a season boundary."""
+    rows = []
+    for i in range(14):
+        year, rd = 2024 + i // 7, i % 7 + 1
+        for j, driver in enumerate("abcd"):
+            if i == 3 and driver == "b":
+                continue
+            team = ("rrss" if i < 7 else "srrs")[j]
+            pos = 1 + (i + j) % 4
+            rows.append(dict(season=year, round=rd, race_date=f"{year}-05-0{rd}",
+                             race_name=f"GP {rd}", circuit_id="track", driver_id=driver,
+                             driver_name=driver.upper(), constructor_id=team, grid=j+1,
+                             position_text=str(pos), finish_position=pos,
+                             points=4-pos, status="Finished"))
+    return pd.DataFrame(rows)
+
+
+class PerformanceChecks(PairChecks):
+    """Replay races in plain Python. Only publish results to history after the GP."""
+
+    def compare_history(self, source, saved):
+        self.assertEqual(len(saved), len(source))
+        drivers, teams = defaultdict(list), defaultdict(list)
+        ordered = sorted(source, key=lambda r: (r["race_date"], r["driver_id"]))
+        for _, group in groupby(zip(ordered, saved), lambda pair: pair[0]["race_date"]):
+            race = list(group)
+            entries = defaultdict(list)
+            for row, actual in race:
+                driver, team = row["driver_id"], row["constructor_id"]
+                expected = self.reference(drivers[driver], teams[team])
+                self.check_row(row, actual, expected)
+                entries[team].append(dict(row, field_size=len(race)))
+            for team, members in entries.items():
+                teams[team].append(members)
+                for row in members:
+                    others = [r for r in members if r is not row]
+                    drivers[row["driver_id"]].append(dict(row, others=others))
+
+    def test_all_saved_values_independently(self):
+        self.compare_history(records(common.SOURCE), records(common.OUTPUT / self.spec.CSV))
+
+    def test_changed_source_blocks_publication(self):
+        raw = common.SOURCE.read_bytes()
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.object(Path, "read_bytes", side_effect=[raw, raw + b"\n"]):
+                with self.assertRaisesRegex(ValueError, "Source checksum"):
+                    common.build(self.spec, folder=Path(tmp))
+            self.assertEqual(list(Path(tmp).iterdir()), [])
+
+    def test_historical_event_dependencies(self):
+        frame = season_sample()
+        baseline = self.spec.compute_features(frame)
+        frame.loc[0, ["status", "grid", "points", "finish_position"]] = ["Engine", 0, 0, 4]
+        after = self.spec.compute_features(frame)
+        pd.testing.assert_frame_equal(after.iloc[:4], baseline.iloc[:4])
+        self.assertFalse(after.iloc[4].equals(baseline.iloc[4]))
+        # Unrelated drivers on the other team before the mid-season transfer.
+        unrelated = frame.season.eq(2024) & frame.constructor_id.eq("s")
+        pd.testing.assert_frame_equal(after[unrelated], baseline[unrelated])
+        if self.spec.VERSION not in ("0.6.4", "0.6.7"):
+            others = frame.driver_id.ne("a")
+            pd.testing.assert_frame_equal(after[others], baseline[others])
+        if self.spec.VERSION != "0.6.4":
+            pd.testing.assert_frame_equal(after.tail(8), baseline.tail(8))
+
+    def test_windows_transfer_missed_race_and_season_boundary(self):
+        frame = season_sample()
+        actual = self.spec.compute_features(frame)
+        saved = list(csv.DictReader(io.StringIO(actual.to_csv(index=False))))
+        source = list(csv.DictReader(io.StringIO(frame.to_csv(index=False))))
+        self.compare_history(source, saved)
+
+    def test_missing_columns(self):
+        for field in ("status", "constructor_id", "points", "finish_position"):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.spec.compute_features(self.data.drop(columns=field))

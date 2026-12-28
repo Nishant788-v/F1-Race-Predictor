@@ -1,2 +1,12 @@
 driver_form_features.csv text eol=lf
 driver_form_metadata.json text eol=lf
+reliability_features.csv text eol=lf
+reliability_metadata.json text eol=lf
+grid_features.csv text eol=lf
+grid_metadata.json text eol=lf
+racecraft_features.csv text eol=lf
+racecraft_metadata.json text eol=lf
+teammate_features.csv text eol=lf
+teammate_metadata.json text eol=lf
+consistency_features.csv text eol=lf
+consistency_metadata.json text eol=lf

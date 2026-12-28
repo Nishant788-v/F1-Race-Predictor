@@ -1,0 +1,57 @@
+{
+  "source": "data/historical/driver_race_results.csv",
+  "source_sha256": "e77ed76aa8de81102094f5db7ab345054a423643537e4d36e88a24a76ccd2554",
+  "csv_sha256": "480243f539c9452e2773cb134fc06471ea353b511b64f35d7dba3505b8a2fb75",
+  "feature_schema_version": "0.6.4",
+  "generated_at_utc": "2026-12-28T12:57:48+00:00",
+  "feature_definitions": {
+    "driver_dnf_rate_last_5": "DNFs / starts in five prior appearances",
+    "driver_dnf_rate_last_10": "DNFs / starts in ten prior appearances",
+    "driver_finish_rate_last_10": "Finished or lapped / starts in ten prior appearances",
+    "consecutive_finishes": "Unbroken finish streak among earlier starts, skipping DNS",
+    "races_since_last_dnf": "Starts after the latest prior DNF, blank if unknown",
+    "driver_mechanical_dnf_rate": "Identified mechanical DNFs / all prior starts",
+    "driver_incident_dnf_rate": "Identified incident DNFs / all prior starts",
+    "team_mechanical_dnf_rate_last_10": "Mechanical DNFs / team starts in ten prior team races",
+    "reliability_prior_starts": "All recorded earlier starts by the driver"
+  },
+  "total_records": 2344,
+  "races": 115,
+  "unique_drivers": 34,
+  "unique_constructors": 14,
+  "unique_circuits": 27,
+  "constructor_races": 1173,
+  "single_driver_races": 2,
+  "history": {
+    "none": 34,
+    "one": 34,
+    "two_or_more": 2276
+  },
+  "validation": {
+    "unique_driver_race_keys": true,
+    "one_row_per_input": true,
+    "context_aligned": true,
+    "chronological": true,
+    "missing_by_feature": {
+      "driver_dnf_rate_last_5": 34,
+      "driver_dnf_rate_last_10": 34,
+      "driver_finish_rate_last_10": 34,
+      "consecutive_finishes": 0,
+      "races_since_last_dnf": 169,
+      "driver_mechanical_dnf_rate": 34,
+      "driver_incident_dnf_rate": 34,
+      "team_mechanical_dnf_rate_last_10": 28,
+      "reliability_prior_starts": 0
+    }
+  },
+  "eligibility": {
+    "starts": 2324,
+    "non_starters": 20,
+    "finishes": 1994,
+    "disqualified": 10,
+    "dnfs": 320,
+    "mechanical": 35,
+    "incident": 34,
+    "unspecified_or_ambiguous": 251
+  }
+}

@@ -1,14 +1,23 @@
 # F1 Race Outcome Prediction & Strategy Simulator
 
-**Current Version:** V0.6.3 — Circuit-specific performance
+**Current Version:** V0.6.8 — Driver consistency
 
 [Feature guide and worked examples](FEATURE_ENGINEERING.md) · [Driver form](data/features/driver_form_features.csv) · [Constructor strength](data/features/constructor_features.csv) · [Circuit history](data/features/circuit_features.csv)
 
-PodiumPredict has three offline feature builders for Python 3.11+ with the packages in
+PodiumPredict has eight offline feature builders for Python 3.11+ with the packages in
 `requirements-features.txt`. Driver and constructor form use up to five earlier GPs.
 Circuit history uses every earlier visit by that driver or constructor to that circuit
 since 2022. Each CSV has one pre-race row per driver and GP. Only a command with
-no arguments rebuilds its feature pair. A filter, `--preview` or `--all` reads saved data.
+no arguments rebuilds its feature pair. Filters and `--preview` read saved data.
+The five new datasets add 46 features, bringing the total to 68 across separate CSVs.
+
+| Dataset | What the pre-race history measures |
+| --- | --- |
+| [Reliability](data/features/reliability_features.csv) | Retirements, finish streaks and identified causes |
+| [Starting grid](data/features/grid_features.csv) | Eligible starting positions, spread and front-row rates |
+| [Racecraft](data/features/racecraft_features.csv) | Net grid-to-finish changes |
+| [Teammates](data/features/teammate_features.csv) | Comparable finishes, starts and points against previous teammates |
+| [Consistency](data/features/consistency_features.csv) | Finish and points variation, median and range |
 
 ```powershell
 python scripts/build_driver_form_features.py --preview
@@ -21,6 +30,11 @@ python scripts/build_circuit_features.py --preview
 python scripts/build_circuit_features.py --driver norris --season 2025
 python scripts/build_circuit_features.py --circuit monaco --all
 python scripts/build_circuit_features.py --driver max_verstappen --circuit suzuka
+python scripts/build_reliability_features.py --driver norris --season 2025
+python scripts/build_grid_features.py --driver max_verstappen --season 2025
+python scripts/build_racecraft_features.py --driver hamilton --season 2025
+python scripts/build_teammate_features.py --team mclaren --season 2025
+python scripts/build_consistency_features.py --driver leclerc --season 2025
 ```
 
 ## Project Vision
@@ -111,6 +125,11 @@ F1-Race-Predictor/
 │   ├── build_driver_form_features.py  # Recent driver form
 │   ├── build_constructor_features.py  # Recent team form
 │   ├── build_circuit_features.py      # Driver and team circuit history
+│   ├── build_reliability_features.py  # Starts, finishes and retirement causes
+│   ├── build_grid_features.py         # Starting grid history
+│   ├── build_racecraft_features.py    # Net position changes
+│   ├── build_teammate_features.py     # Comparable pairs per constructor and GP
+│   ├── build_consistency_features.py  # Finish and points dispersion
 │   ├── feature_common.py              # Shared validation, publication and preview
 │   ├── feature_checks.py              # Shared test helpers
 │   ├── test_*_features.py             # Builder tests and independent calculations
@@ -238,4 +257,9 @@ GitHub Actions runs the Python test suite, CMake configure/build, and CTest on e
 - **V0.5 (Completed):** Historical race results for 2022–2026.
 - **V0.6.1 (Completed):** Pre-race driver form features and read-only terminal previews.
 - **V0.6.2 (Completed):** Constructor strength from prior race totals, positions, wins, podiums and retirement rates.
-- **V0.6.3 (Current):** Circuit history for drivers and constructors, including eligible grid-to-finish changes.
+- **V0.6.3 (Completed):** Circuit history for drivers and constructors, including eligible grid-to-finish changes.
+- **V0.6.4 (Completed):** Driver and team reliability analysis.
+- **V0.6.5 (Completed):** Starting grid performance.
+- **V0.6.6 (Completed):** Racecraft and net position changes.
+- **V0.6.7 (Completed):** Teammate comparisons.
+- **V0.6.8 (Current):** Driver consistency.
