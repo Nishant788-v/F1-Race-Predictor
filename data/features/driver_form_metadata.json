@@ -1,0 +1,21 @@
+{
+  "source": "data/historical/driver_race_results.csv",
+  "source_sha256": "e77ed76aa8de81102094f5db7ab345054a423643537e4d36e88a24a76ccd2554",
+  "csv_sha256": "c057d28b5a94b6db9c6ec4b839004c5f3cd354c0a025daf878b1af44d3d3851e",
+  "feature_schema_version": "0.6.1",
+  "generated_at_utc": "2026-12-27T18:25:18+00:00",
+  "window_size": 5,
+  "total_records": 2344,
+  "unique_drivers": 34,
+  "history": {
+    "none": 34,
+    "partial": 131,
+    "full": 2179
+  },
+  "validation": {
+    "unique_driver_race_keys": true,
+    "one_row_per_input": true,
+    "chronological": true,
+    "rows_with_missing_metrics": 34
+  }
+}

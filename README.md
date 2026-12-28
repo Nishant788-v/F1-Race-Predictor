@@ -1,6 +1,16 @@
 # F1 Race Outcome Prediction & Strategy Simulator
 
-**Current Version:** V0.5 — Historical Data Infrastructure (Jolpica F1 API + C++17 Analysis)
+**Current Version:** V0.6.1 — Driver Form Feature Engineering
+
+[Driver form guide](FEATURE_ENGINEERING.md) · [Saved features](data/features/driver_form_features.csv)
+
+The offline builder uses each driver's previous five Grand Prix appearances. Run it with Python 3.11+ and the packages in `requirements-features.txt`. Both preview commands read the saved data without rebuilding.
+
+```powershell
+python scripts/build_driver_form_features.py
+python scripts/build_driver_form_features.py --preview
+python scripts/build_driver_form_features.py --driver norris --season 2025
+```
 
 ## Project Vision
 
@@ -161,6 +171,9 @@ From the repository root directory:
 ## Testing Instructions
 
 ### Python Automated Tests
+
+The full suite needs the [feature dependencies](FEATURE_ENGINEERING.md#powershell-setup). The V0.4 and V0.5 scripts still use only the standard library.
+
 ```sh
 python -m unittest discover -s scripts -p "test_*.py" -v
 ```
@@ -201,5 +214,5 @@ GitHub Actions runs the Python test suite, CMake configure/build, and CTest on e
 - **V0.2 (Completed):** CSV-based driver loading, validation, filtering, and championship analysis.
 - **V0.3 (Completed):** Tracks & circuits management (`Circuit` class and `circuits.csv`).
 - **V0.4 (Completed):** Automated F1 data integration via Python + Jolpica F1 API (`live_driver_standings.csv`, `live_constructor_standings.csv`, `race_results/`, `standings_metadata.json`).
-- **V0.5 (Current):** Historical race-results infrastructure for 2022–2026. It is a data foundation only; it does not yet make predictions or simulations.
-- **V0.6 (Suggested):** Feature engineering and an offline model-evaluation baseline using the validated historical dataset.
+- **V0.5 (Completed):** Historical race results for 2022–2026.
+- **V0.6.1 (Current):** Pre-race driver form features and read-only terminal previews.
