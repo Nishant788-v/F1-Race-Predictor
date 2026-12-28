@@ -1,3 +1,7 @@
 # Preserve the builder's LF output on Windows as well as Linux.
 data/historical/**/*.csv text eol=lf
 data/historical/metadata.json text eol=lf
+data/features/constructor_features.csv text eol=lf
+data/features/constructor_metadata.json text eol=lf
+data/features/circuit_features.csv text eol=lf
+data/features/circuit_metadata.json text eol=lf

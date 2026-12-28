@@ -1,0 +1,42 @@
+{
+  "source": "data/historical/driver_race_results.csv",
+  "source_sha256": "e77ed76aa8de81102094f5db7ab345054a423643537e4d36e88a24a76ccd2554",
+  "csv_sha256": "c1b93e5ce432f2e49882a961ae8806bce7a67dbb809ce71bbc5e57a06adfa56a",
+  "feature_schema_version": "0.6.2",
+  "generated_at_utc": "2026-12-28T11:52:08+00:00",
+  "feature_definitions": {
+    "team_avg_points_last_5": "Mean of constructor GP points totals over up to five prior races",
+    "team_avg_finish_last_5": "Mean of race means of recorded finish positions in that window",
+    "team_wins_last_5": "Races won in that window",
+    "team_podiums_last_5": "Individual top-three finishes in that window",
+    "team_dnf_rate_last_5": "Retirements / starts in that window. Exclude DNS and withdrawals. DSQ counts as a start.",
+    "team_prior_races_count": "Earlier constructor appearances capped at five"
+  },
+  "total_records": 2344,
+  "races": 115,
+  "unique_drivers": 34,
+  "unique_constructors": 14,
+  "unique_circuits": 27,
+  "constructor_races": 1173,
+  "single_driver_races": 2,
+  "history": {
+    "none": 28,
+    "partial": 112,
+    "full": 2204,
+    "window_size": 5
+  },
+  "validation": {
+    "unique_driver_race_keys": true,
+    "one_row_per_input": true,
+    "context_aligned": true,
+    "chronological": true,
+    "missing_by_feature": {
+      "team_avg_points_last_5": 28,
+      "team_avg_finish_last_5": 28,
+      "team_wins_last_5": 28,
+      "team_podiums_last_5": 28,
+      "team_dnf_rate_last_5": 28,
+      "team_prior_races_count": 0
+    }
+  }
+}
