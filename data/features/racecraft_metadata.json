@@ -1,0 +1,56 @@
+{
+  "source": "data/historical/driver_race_results.csv",
+  "source_sha256": "e77ed76aa8de81102094f5db7ab345054a423643537e4d36e88a24a76ccd2554",
+  "csv_sha256": "1c9600e57a6deb195b21bd7540a742b3a1015ec47298de42466b5bc027ed3a2c",
+  "feature_schema_version": "0.6.6",
+  "generated_at_utc": "2026-12-28T12:59:14+00:00",
+  "feature_definitions": {
+    "avg_positions_gained_last_5": "Mean eligible grid minus finish in five prior appearances",
+    "avg_positions_gained_last_10": "Mean eligible grid minus finish in ten prior appearances",
+    "median_positions_gained_last_10": "Median eligible change in ten prior appearances",
+    "position_gain_rate_last_10": "Positive changes / eligible changes in ten prior appearances",
+    "position_loss_rate_last_10": "Negative changes / eligible changes in ten prior appearances",
+    "position_retention_rate_last_10": "Unchanged positions / eligible changes in ten prior appearances",
+    "best_recovery_last_10": "Largest positive change in ten prior appearances, blank if none",
+    "worst_position_change_last_10": "Minimum eligible change in ten prior appearances",
+    "positions_gained_std_last_10": "Population SD of eligible changes in ten prior appearances, minimum two",
+    "racecraft_prior_valid_count": "Eligible grid and finish pairs in ten prior appearances"
+  },
+  "total_records": 2344,
+  "races": 115,
+  "unique_drivers": 34,
+  "unique_constructors": 14,
+  "unique_circuits": 27,
+  "constructor_races": 1173,
+  "single_driver_races": 2,
+  "history": {
+    "none": 41,
+    "one": 43,
+    "two_or_more": 2260
+  },
+  "validation": {
+    "unique_driver_race_keys": true,
+    "one_row_per_input": true,
+    "context_aligned": true,
+    "chronological": true,
+    "missing_by_feature": {
+      "avg_positions_gained_last_5": 41,
+      "avg_positions_gained_last_10": 41,
+      "median_positions_gained_last_10": 41,
+      "position_gain_rate_last_10": 41,
+      "position_loss_rate_last_10": 41,
+      "position_retention_rate_last_10": 41,
+      "best_recovery_last_10": 75,
+      "worst_position_change_last_10": 41,
+      "positions_gained_std_last_10": 84,
+      "racecraft_prior_valid_count": 0
+    }
+  },
+  "eligibility": {
+    "eligible": 1979,
+    "excluded": 365,
+    "gains": 1075,
+    "losses": 582,
+    "unchanged": 322
+  }
+}

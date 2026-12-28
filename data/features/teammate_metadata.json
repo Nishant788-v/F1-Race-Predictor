@@ -1,0 +1,57 @@
+{
+  "source": "data/historical/driver_race_results.csv",
+  "source_sha256": "e77ed76aa8de81102094f5db7ab345054a423643537e4d36e88a24a76ccd2554",
+  "csv_sha256": "af78c7e1cd7eee6dab137a3193beaa6d2b2b3f0893812029bb0ea17f80db3c26",
+  "feature_schema_version": "0.6.7",
+  "generated_at_utc": "2026-12-28T13:00:29+00:00",
+  "feature_definitions": {
+    "teammate_win_rate_last_10": "Finishes ahead / comparable finishes in ten prior appearances",
+    "teammate_avg_finish_gap_last_10": "Mean teammate minus driver finish for comparable finishes in prior ten",
+    "teammate_avg_points_gap_last_10": "Mean driver minus teammate GP points for comparable finishes in prior ten",
+    "teammate_grid_win_rate_last_10": "Starts ahead / comparable grids in ten prior appearances",
+    "teammate_avg_grid_gap_last_10": "Mean teammate minus driver grid for comparable starts in prior ten",
+    "teammate_points_share_last_10": "Sum of driver points / pair points across comparable finishes in prior ten",
+    "teammate_comparison_count": "Eligible finish pairs in ten prior appearances",
+    "teammate_grid_comparison_count": "Eligible grid pairs in ten prior appearances"
+  },
+  "total_records": 2344,
+  "races": 115,
+  "unique_drivers": 34,
+  "unique_constructors": 14,
+  "unique_circuits": 27,
+  "constructor_races": 1173,
+  "single_driver_races": 2,
+  "history": {
+    "finish": {
+      "none": 44,
+      "one": 52,
+      "two_or_more": 2248
+    },
+    "grid": {
+      "none": 34,
+      "one": 36,
+      "two_or_more": 2274
+    }
+  },
+  "validation": {
+    "unique_driver_race_keys": true,
+    "one_row_per_input": true,
+    "context_aligned": true,
+    "chronological": true,
+    "missing_by_feature": {
+      "teammate_win_rate_last_10": 44,
+      "teammate_avg_finish_gap_last_10": 44,
+      "teammate_avg_points_gap_last_10": 44,
+      "teammate_grid_win_rate_last_10": 34,
+      "teammate_avg_grid_gap_last_10": 34,
+      "teammate_points_share_last_10": 178,
+      "teammate_comparison_count": 0,
+      "teammate_grid_comparison_count": 0
+    }
+  },
+  "eligibility": {
+    "finish_pairs": 858,
+    "grid_pairs": 1140,
+    "zero_point_pairs": 241
+  }
+}

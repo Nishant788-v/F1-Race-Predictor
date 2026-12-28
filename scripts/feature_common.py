@@ -64,6 +64,57 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def prior_window(values, groups, width, operation, minimum=1):
+    """Shift first. Ineligible (missing) observations still occupy window slots."""
+    prior = values.groupby(groups, sort=False).shift()
+    window = prior.groupby(groups, sort=False).rolling(width, min_periods=minimum)
+    result = window.agg(operation) if isinstance(operation, str) else window.apply(operation, raw=True)
+    return result.droplevel(0).reindex(values.index)
+
+
+def ratio(numerator, denominator):
+    return numerator / denominator.where(denominator > 0)
+
+
+def eligible_grid(data):
+    """Keep only recorded starts within the observed field, including later DNFs."""
+    grid = data.grid.astype(str)
+    if not grid.str.fullmatch(r"[0-9]+").all():
+        raise ValueError("Expected non-negative integer grid positions")
+    grid = pd.to_numeric(grid)
+    size = data.groupby(["season", "round"]).driver_id.transform("size")
+    return grid.where(data.started & grid.between(1, size))
+
+
+def population_std(values):
+    return np.nanstd(values, ddof=0)
+
+
+def eligible_finish(data):
+    classification = data.position_text.astype(str)
+    if not classification.str.fullmatch(r"[1-9]\d*|R|D|W|N").all():
+        raise ValueError("Invalid position_text")
+    return data.finish_position.where(data.finished & classification.str.isnumeric())
+
+
+def valid_count(values, drivers):
+    return prior_window(values.notna().astype(int), drivers, 10, "sum").fillna(0).astype(int)
+
+
+def history_counts(count):
+    return {"none": int(count.eq(0).sum()), "one": int(count.eq(1).sum()),
+            "two_or_more": int(count.ge(2).sum())}
+
+
+def feature_rows(data, definitions, columns, **eligibility):
+    """Attach aligned series in schema order and keep sample counts out of the CSV."""
+    result = data[CONTEXT].copy()
+    for name, column in zip(definitions, columns, strict=True):
+        result[name] = column
+    result.attrs["eligibility"] = {key: int(value) for key, value in eligibility.items()}
+    return result
+
+
 def read_pair(folder, spec):
     raw = (folder / spec.CSV).read_bytes()
     meta = json.loads((folder / spec.META).read_text(encoding="utf-8"))
@@ -157,6 +208,10 @@ def build(spec, source=SOURCE, folder=OUTPUT):
             "missing_by_feature": metrics.isna().sum().to_dict(),
         },
     }
+    if "eligibility" in features.attrs:
+        meta["eligibility"] = features.attrs["eligibility"]
+    if digest(source.read_bytes()) != meta["source_sha256"]:
+        raise ValueError("Source checksum changed during generation")
     publish(folder, spec, payload, meta)
     return meta
 
@@ -193,7 +248,7 @@ def main(spec, argv=None):
         table = rows[["season", "round", "circuit_id", "driver_id", "constructor_id",
                       *spec.DEFINITIONS]].copy()
         for name in spec.DEFINITIONS:
-            if "avg" in name or "rate" in name:
+            if any(part in name for part in ("avg", "rate", "std", "median", "share")):
                 table[name] = table[name].map(lambda v: f"{float(v):.2f}" if v != "" else "-")
             else:
                 table[name] = table[name].replace("", "-")
