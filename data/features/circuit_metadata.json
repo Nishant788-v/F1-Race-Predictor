@@ -1,0 +1,51 @@
+{
+  "source": "data/historical/driver_race_results.csv",
+  "source_sha256": "e77ed76aa8de81102094f5db7ab345054a423643537e4d36e88a24a76ccd2554",
+  "csv_sha256": "292b4c427c12212186c1521fee6552b6744e5ea3fc41002d82f81ad08bb99fee",
+  "feature_schema_version": "0.6.3",
+  "generated_at_utc": "2026-12-28T11:52:10+00:00",
+  "feature_definitions": {
+    "circuit_avg_finish": "Mean recorded finish over prior driver appearances here",
+    "circuit_avg_points": "Mean GP points over prior driver appearances here",
+    "circuit_wins": "Prior driver victories here",
+    "circuit_podiums": "Prior driver top-three finishes here",
+    "circuit_prior_races_count": "All earlier driver appearances at this circuit",
+    "circuit_avg_positions_gained": "Mean prior grid minus finish here for numeric finished/lapped classifications with grid in 1..recorded field size",
+    "team_circuit_avg_points": "Mean constructor GP points total over earlier races here",
+    "team_circuit_avg_finish": "Mean of constructor race mean finishes over earlier races here",
+    "team_circuit_wins": "Prior constructor victories here",
+    "team_circuit_podiums": "Prior individual podiums for this constructor here",
+    "team_circuit_prior_races_count": "All earlier constructor races at this circuit"
+  },
+  "total_records": 2344,
+  "races": 115,
+  "unique_drivers": 34,
+  "unique_constructors": 14,
+  "unique_circuits": 27,
+  "constructor_races": 1173,
+  "single_driver_races": 2,
+  "history": {
+    "no_driver_history": 790,
+    "no_constructor_history": 720,
+    "driver_history_without_eligible_gain": 124
+  },
+  "validation": {
+    "unique_driver_race_keys": true,
+    "one_row_per_input": true,
+    "context_aligned": true,
+    "chronological": true,
+    "missing_by_feature": {
+      "circuit_avg_finish": 790,
+      "circuit_avg_points": 790,
+      "circuit_wins": 790,
+      "circuit_podiums": 790,
+      "circuit_prior_races_count": 0,
+      "circuit_avg_positions_gained": 914,
+      "team_circuit_avg_points": 720,
+      "team_circuit_avg_finish": 720,
+      "team_circuit_wins": 720,
+      "team_circuit_podiums": 720,
+      "team_circuit_prior_races_count": 0
+    }
+  }
+}

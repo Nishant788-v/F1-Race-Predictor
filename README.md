@@ -1,15 +1,26 @@
 # F1 Race Outcome Prediction & Strategy Simulator
 
-**Current Version:** V0.6.1 — Driver Form Feature Engineering
+**Current Version:** V0.6.3 — Circuit-specific performance
 
-[Driver form guide](FEATURE_ENGINEERING.md) · [Saved features](data/features/driver_form_features.csv)
+[Feature guide and worked examples](FEATURE_ENGINEERING.md) · [Driver form](data/features/driver_form_features.csv) · [Constructor strength](data/features/constructor_features.csv) · [Circuit history](data/features/circuit_features.csv)
 
-The offline builder uses each driver's previous five Grand Prix appearances. Run it with Python 3.11+ and the packages in `requirements-features.txt`. Both preview commands read the saved data without rebuilding.
+PodiumPredict has three offline feature builders for Python 3.11+ with the packages in
+`requirements-features.txt`. Driver and constructor form use up to five earlier GPs.
+Circuit history uses every earlier visit by that driver or constructor to that circuit
+since 2022. Each CSV has one pre-race row per driver and GP. Only a command with
+no arguments rebuilds its feature pair. A filter, `--preview` or `--all` reads saved data.
 
 ```powershell
-python scripts/build_driver_form_features.py
 python scripts/build_driver_form_features.py --preview
 python scripts/build_driver_form_features.py --driver norris --season 2025
+python scripts/build_constructor_features.py
+python scripts/build_constructor_features.py --preview
+python scripts/build_constructor_features.py --team mclaren --season 2025
+python scripts/build_circuit_features.py
+python scripts/build_circuit_features.py --preview
+python scripts/build_circuit_features.py --driver norris --season 2025
+python scripts/build_circuit_features.py --circuit monaco --all
+python scripts/build_circuit_features.py --driver max_verstappen --circuit suzuka
 ```
 
 ## Project Vision
@@ -28,7 +39,7 @@ The application combines a modular C++17 terminal interface with a standard-libr
 - **Historical Data Builder (`scripts/build_historical_dataset.py`)** stores one row per driver per Grand Prix in `data/historical/`. The [verified 2022–2026 snapshot](HISTORICAL_DATA.md) covers 115 races and 2,344 driver results.
 - **C++ Coordinator (`main.cpp`)**: Coordinates local CSV driver/circuit analysis (Options 1–13), triggers Python data updates for a user-selected season (Option 14), reads generated live standings/race files (Options 15–18), and continues working offline with local CSV data if the API is unavailable.
 - **Automated Tests**:
-  - Python tests for the updater, historical builder and saved dataset use `unittest`.
+  - Python tests for the updater, historical builder and features use `unittest`. Independent calculations check every saved feature against the archive.
   - C++ tests (`tests/test_v02.cpp`, `tests/test_v03.cpp`, `tests/test_v04.cpp`) using standard C++ assertions and CTest integration.
 
 ## Technologies Used
@@ -39,6 +50,9 @@ The application combines a modular C++17 terminal interface with a standard-libr
 - **Jolpica F1 API** (`https://api.jolpi.ca/ergast/f1/`)
 - **CSV & JSON Storage** (`drivers.csv`, `circuits.csv`, `data/`)
 - **CMake & CTest** (`CMakeLists.txt`) and **g++**
+
+### Offline features (V0.6)
+- Pandas groups and shifts race results before calculating rolling or expanding statistics. NumPy helps validate numeric inputs and outputs.
 
 ### Planned for Future Versions (Not Yet Implemented)
 - Race & strategy simulation engine, FastF1 telemetry/tyre/weather integration, and machine learning outcome prediction.
@@ -94,10 +108,17 @@ F1-Race-Predictor/
 │   ├── update_standings.py            # Fetches & validates live standings + metadata
 │   ├── fetch_race_results.py          # Fetches calendar & paginated race results
 │   ├── build_historical_dataset.py    # Builds the multi-season dataset
+│   ├── build_driver_form_features.py  # Recent driver form
+│   ├── build_constructor_features.py  # Recent team form
+│   ├── build_circuit_features.py      # Driver and team circuit history
+│   ├── feature_common.py              # Shared validation, publication and preview
+│   ├── feature_checks.py              # Shared test helpers
+│   ├── test_*_features.py             # Builder tests and independent calculations
 │   ├── test_build_historical_dataset.py
 │   └── test_update_standings.py       # Python unit tests (mocked API & edge cases)
 ├── data/
 │   ├── historical/                    # Combined results, metadata and seasons/<year>/
+│   ├── features/                      # Pre-race CSVs and their JSON manifests
 │   ├── live_driver_standings.csv      # Generated live driver standings
 │   ├── live_constructor_standings.csv # Generated live constructor standings
 │   ├── standings_metadata.json        # API source, season, round, UTC timestamp
@@ -215,4 +236,6 @@ GitHub Actions runs the Python test suite, CMake configure/build, and CTest on e
 - **V0.3 (Completed):** Tracks & circuits management (`Circuit` class and `circuits.csv`).
 - **V0.4 (Completed):** Automated F1 data integration via Python + Jolpica F1 API (`live_driver_standings.csv`, `live_constructor_standings.csv`, `race_results/`, `standings_metadata.json`).
 - **V0.5 (Completed):** Historical race results for 2022–2026.
-- **V0.6.1 (Current):** Pre-race driver form features and read-only terminal previews.
+- **V0.6.1 (Completed):** Pre-race driver form features and read-only terminal previews.
+- **V0.6.2 (Completed):** Constructor strength from prior race totals, positions, wins, podiums and retirement rates.
+- **V0.6.3 (Current):** Circuit history for drivers and constructors, including eligible grid-to-finish changes.
