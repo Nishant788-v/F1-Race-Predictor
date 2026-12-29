@@ -1,0 +1,69 @@
+index,group,label,feature
+1,Driver form,Driver points · 5,avg_points_last_5
+2,Driver form,Driver finish · 5,avg_finish_last_5
+3,Driver form,Wins · 5,wins_last_5
+4,Driver form,Podiums · 5,podiums_last_5
+5,Driver form,Driver races · 5,prior_races_count
+6,Constructor strength,Team points · 5,team_avg_points_last_5
+7,Constructor strength,Team finish · 5,team_avg_finish_last_5
+8,Constructor strength,Team wins · 5,team_wins_last_5
+9,Constructor strength,Team podiums · 5,team_podiums_last_5
+10,Constructor strength,Team DNF rate · 5,team_dnf_rate_last_5
+11,Constructor strength,Team races · 5,team_prior_races_count
+12,Circuit performance,Track finish,circuit_avg_finish
+13,Circuit performance,Track points,circuit_avg_points
+14,Circuit performance,Track wins,circuit_wins
+15,Circuit performance,Track podiums,circuit_podiums
+16,Circuit performance,Track races,circuit_prior_races_count
+17,Circuit performance,Track places gained,circuit_avg_positions_gained
+18,Circuit performance,Team track points,team_circuit_avg_points
+19,Circuit performance,Team track finish,team_circuit_avg_finish
+20,Circuit performance,Team track wins,team_circuit_wins
+21,Circuit performance,Team track podiums,team_circuit_podiums
+22,Circuit performance,Team track races,team_circuit_prior_races_count
+23,Reliability,DNF rate · 5,driver_dnf_rate_last_5
+24,Reliability,DNF rate · 10,driver_dnf_rate_last_10
+25,Reliability,Finish rate · 10,driver_finish_rate_last_10
+26,Reliability,Finish streak,consecutive_finishes
+27,Reliability,Starts since DNF,races_since_last_dnf
+28,Reliability,Mechanical DNF rate,driver_mechanical_dnf_rate
+29,Reliability,Incident DNF rate,driver_incident_dnf_rate
+30,Reliability,Team mechanical rate · 10,team_mechanical_dnf_rate_last_10
+31,Reliability,Prior starts,reliability_prior_starts
+32,Grid performance,Mean grid · 5,avg_grid_last_5
+33,Grid performance,Mean grid · 10,avg_grid_last_10
+34,Grid performance,Best grid · 5,best_grid_last_5
+35,Grid performance,Grid SD · 10,grid_std_last_10
+36,Grid performance,Front row rate · 10,front_row_rate_last_10
+37,Grid performance,Top 5 grid rate · 10,top_5_grid_rate_last_10
+38,Grid performance,Top 10 grid rate · 10,top_10_grid_rate_last_10
+39,Grid performance,Pole starts · 10,pole_start_count_last_10
+40,Grid performance,Valid grids · 10,grid_prior_valid_count
+41,Racecraft,Places gained · 5,avg_positions_gained_last_5
+42,Racecraft,Places gained · 10,avg_positions_gained_last_10
+43,Racecraft,Median gain · 10,median_positions_gained_last_10
+44,Racecraft,Gain rate · 10,position_gain_rate_last_10
+45,Racecraft,Loss rate · 10,position_loss_rate_last_10
+46,Racecraft,Hold rate · 10,position_retention_rate_last_10
+47,Racecraft,Best recovery · 10,best_recovery_last_10
+48,Racecraft,Worst change · 10,worst_position_change_last_10
+49,Racecraft,Change SD · 10,positions_gained_std_last_10
+50,Racecraft,Valid changes · 10,racecraft_prior_valid_count
+51,Teammate comparison,Teammate win rate · 10,teammate_win_rate_last_10
+52,Teammate comparison,Finish gap · 10,teammate_avg_finish_gap_last_10
+53,Teammate comparison,Points gap · 10,teammate_avg_points_gap_last_10
+54,Teammate comparison,Grid win rate · 10,teammate_grid_win_rate_last_10
+55,Teammate comparison,Grid gap · 10,teammate_avg_grid_gap_last_10
+56,Teammate comparison,Points share · 10,teammate_points_share_last_10
+57,Teammate comparison,Finish pairs · 10,teammate_comparison_count
+58,Teammate comparison,Grid pairs · 10,teammate_grid_comparison_count
+59,Consistency,Finish SD · 5,finish_std_last_5
+60,Consistency,Finish SD · 10,finish_std_last_10
+61,Consistency,Points SD · 5,points_std_last_5
+62,Consistency,Points SD · 10,points_std_last_10
+63,Consistency,Median finish · 10,median_finish_last_10
+64,Consistency,Best finish · 10,best_finish_last_10
+65,Consistency,Worst finish · 10,worst_finish_last_10
+66,Consistency,Finish range · 10,finish_range_last_10
+67,Consistency,Mean abs. deviation · 10,avg_absolute_finish_deviation_last_10
+68,Consistency,Valid finishes · 10,consistency_prior_valid_count
