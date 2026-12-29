@@ -8,3 +8,5 @@ highly_correlated_features.csv text eol=lf
 undefined_correlation_pairs.csv text eol=lf
 feature_group_correlations.csv text eol=lf
 correlation_metadata.json text eol=lf
+leakage_*.csv text eol=lf
+leakage_audit_summary.json text eol=lf

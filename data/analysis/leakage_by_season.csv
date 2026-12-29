@@ -1,0 +1,6 @@
+season,method,records_checked,values_checked,missing_checks,exact_matches,numeric_differences,missing_mismatches,max_difference,mismatches,status,current_mutation_mismatches,future_values_checked,future_mismatches,limitation
+2022,Pre-start replay,440,29920,5412,29430,490,0,1.7763568394002505e-15,0,PASS,0,1049920,0,"Retrospective archive, no publication or correction times"
+2023,Pre-start replay,440,29920,1003,29273,647,0,8.881784197001252e-16,0,PASS,0,810560,0,"Retrospective archive, no publication or correction times"
+2024,Pre-start replay,479,32572,908,31850,722,0,1.7763568394002505e-15,0,PASS,0,621520,0,"Retrospective archive, no publication or correction times"
+2025,Pre-start replay,479,32572,846,31911,661,0,1.7763568394002505e-15,0,PASS,0,360944,0,"Retrospective archive, no publication or correction times"
+2026,Pre-start replay,506,34408,1163,33732,676,0,1.7763568394002505e-15,0,PASS,0,104720,0,"Retrospective archive, no publication or correction times"

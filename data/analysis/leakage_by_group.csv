@@ -1,0 +1,9 @@
+group,features,method,records_checked,values_checked,missing_checks,exact_matches,numeric_differences,missing_mismatches,max_difference,mismatches,status,current_mutation_mismatches,future_values_checked,future_mismatches,limitation
+driver_form,5,Pre-start replay,2344,11720,136,11720,0,0,0.0,0,PASS,0,216740,0,"Retrospective archive, no publication or correction times"
+constructor,6,Pre-start replay,2344,14064,140,14064,0,0,0.0,0,PASS,0,260088,0,"Retrospective archive, no publication or correction times"
+circuit,11,Pre-start replay,2344,25784,6954,25784,0,0,0.0,0,PASS,0,476828,0,"Retrospective archive, no publication or correction times"
+reliability,9,Pre-start replay,2344,21096,367,21096,0,0,0.0,0,PASS,0,390132,0,"Retrospective archive, no publication or correction times"
+grid,9,Pre-start replay,2344,21096,306,20566,530,0,1.7763568394002505e-15,0,PASS,0,390132,0,"Retrospective archive, no publication or correction times"
+racecraft,10,Pre-start replay,2344,23440,446,23039,401,0,1.7763568394002505e-15,0,PASS,0,433480,0,"Retrospective archive, no publication or correction times"
+teammate,8,Pre-start replay,2344,18752,378,18752,0,0,0.0,0,PASS,0,346784,0,"Retrospective archive, no publication or correction times"
+consistency,10,Pre-start replay,2344,23440,605,21175,2265,0,1.7763568394002505e-15,0,PASS,0,433480,0,"Retrospective archive, no publication or correction times"
