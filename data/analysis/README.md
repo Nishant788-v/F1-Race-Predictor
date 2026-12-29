@@ -132,3 +132,63 @@ The 29 large method gaps deserve inspection. The largest is for mechanical DNF r
 - **Dependence and causation.** There are 2,344 driver results from only 115 races. Drivers recur, teammates share team statistics, and adjacent rolling windows reuse many results. Car performance can affect both grid and finish. A correlation cannot establish that changing one measurement would cause another to change.
 - **Different samples.** Shared counts range from 1,271 to 2,344. Circuit pairs favor repeat visitors. Coefficients may differ partly because they describe different drivers and races. Pairwise deletion keeps observations available to other comparisons.
 - **Evaluation.** These full-archive numbers describe the past. They cannot demonstrate predictive value. For later evaluation, split chronologically by whole race, fit any selection rule only on each training split, and compare retained and reduced feature sets on later races.
+
+## Step 6. Can we calculate these features before the race?
+
+Data leakage happens when an evaluation gives a predictor information it would lack in real use. That shortcut can make accuracy look better than it will be on a new Grand Prix. Our cutoff is **immediately before the Grand Prix starts**.
+
+| Information | Treatment |
+| --- | --- |
+| Earlier races | Only results of completed earlier GPs enter history, across season boundaries. |
+| Current event | Season, round and date order the races. We assume the entered driver, constructor and circuit IDs are known. Names are display context. |
+| Current grid and results | Even the current grid stays out of these historical measures. Finish, points, winner, podium, retirement, time and laps stay hidden until every driver has been evaluated. |
+| Future information | Later entries, transfers, circuits, results and final season standings are unavailable. |
+| Uncertain availability | The archive records retrospective entries and results. It lacks original publication times, entry-list snapshots and a history of corrections. |
+
+**Lando Norris at Miami on 4 May 2025.** His previous five finishes were P1, P2, P2, P3 and P4, an average of 2.4. The points were 25, 18, 18, 15 and 12, giving 88 / 5 = 17.6. Including his Miami P2 and 18 points would replace the Australian victory and give 16.2 points. That would answer a different question, using a result still unknown at the cutoff.
+
+- **Target leakage** would give away the answer, for example by including Miami finishing position or winner points in a feature used to predict that finish.
+- **Temporal leakage** can hide inside a season mean, a global scaling factor or a blank filled from a later race.
+- **Rolling-window leakage** occurs if the current result enters the window. Shift within each driver before rolling. For a team, aggregate the whole GP before shifting so Oscar Piastri's Miami win cannot enter Norris's pre-start team form.
+- **Cross-driver contamination** can happen if a rolling window continues into the next driver. Only intentional team and teammate statistics should use a partner's earlier results. Driver history follows transfers. Constructor history stays with the constructor ID.
+
+### How to run and read the audit
+
+From the project root in PowerShell, the first command runs the full audit. `--full` is equivalent. The other commands inspect saved reports read-only and check input and report hashes.
+
+```powershell
+python scripts/audit_data_leakage.py
+python scripts/audit_data_leakage.py --summary
+python scripts/audit_data_leakage.py --by-feature
+python scripts/audit_data_leakage.py --by-group
+python scripts/audit_data_leakage.py --by-season
+python scripts/audit_data_leakage.py --driver norris
+python scripts/audit_data_leakage.py --season 2025
+python scripts/audit_data_leakage.py --failures
+```
+
+1. The auditor validates the eight saved families, checks SHA-256 digests, and verifies the combined file by season, round and driver. It checks the exact schema and aligns all eight context columns. A plausible column name alone cannot establish when a statistic was calculated.
+2. `scripts/historical_replay.py` uses Python lists and dictionaries to reconstruct each statistic independently. Its prediction function receives just three IDs. It scores everyone in the GP before adding any results from that GP to history. The last five **appearances**, last five **starts** and last five **team races** can contain different races. A DNS uses an appearance slot but contributes no start.
+3. The auditor reruns all production builders and the combined join on copies. For each GP it rotates the result bundles, including the grid, winner and podium, and introduces an engine retirement. A separate Miami check swaps Piastri's P1 with George Russell's P3 while keeping Norris's P2 fixed. Both McLaren drivers still have 36.0 average team points. All 1,360 pre-start values for the 20 drivers stay unchanged.
+4. Across 19 early, middle, late and year-end cutoffs, it changes later results, teams, teammate pairings and circuit visits. It also removes the later races entirely. Both experiments must preserve every earlier feature. There is no later race to remove after the final GP.
+5. In a two-season example, one earlier finish becomes an engine retirement. The independent replay and production builders agree on all 249 changed cells, including effects that persist across a missed race, a DNS and a transfer. Some statistics can stay equal even when the inputs change. For example, both [0, 8, 8] and [0, 0, 8] have the same spread around their respective means. CI exercises the full archived replay and representative production mutations. The exhaustive production reruns are local.
+
+### Results and limitations
+
+The replay checked 115 GPs and 2,344 rows across all 68 features. Of 159,392 cells, 156,196 matched exactly, including all 9,332 blanks. The other 3,196 differed by at most 1.78 × 10⁻¹⁵, within the absolute tolerance of 10⁻¹². A blank versus zero always fails. Current-race mutations gave zero mismatches, as did the 2,947,664 earlier-cell comparisons across the overlapping future experiments. Those comparisons reuse rows.
+
+- [Feature](leakage_by_feature.csv), [group](leakage_by_group.csv) and [season](leakage_by_season.csv) tables give replay totals, missing checks, numerical differences and separate mutation counts. The status covers replay and the current and future probes.
+- [Test results](leakage_test_results.csv) list each check. For the seven deliberate errors, PASS means the auditor caught the injected problem. `detected_cells` counts the differences, and `mismatches` counts failed detection. The controls cover current and next points, season averages, a six-race window, a different driver, global scaling and future filling. Only disposable copies are affected.
+- [Summary](leakage_audit_summary.json) records hashes, driver results, tolerance and partition boundaries. PASS applies to executed checks. FAIL flags a discrepancy. Original availability remains INCONCLUSIVE. Future model preprocessing is NOT TESTED. Finite experiments cannot rule out every possible leak or recover what was published on a particular day.
+
+### Future evaluation by whole Grand Prix
+
+| Role | Seasons | GPs | Driver rows |
+| --- | --- | ---: | ---: |
+| Training | 2022–2024 | 68 | 1,359 |
+| Validation | 2025 | 24 | 479 |
+| Final retrospective evaluation | 2026 | 23 | 506 |
+
+The auditor checks unique identities and strict date boundaries. Each season belongs to one partition, keeping each GP together. Random row splits could put teammates from the same GP on opposite sides or train on future races to predict earlier ones. For a rolling evaluation, an earlier validation race can enter history once its result is known.
+
+Fit imputation, scaling and feature selection on the training partition alone. Use validation for model choices. Full-archive correlations remain exploratory. The team has already inspected 2026, so it is a retrospective benchmark. Reserve genuinely unseen future races for a stronger prospective test. No training sets or fitted models are produced here.
