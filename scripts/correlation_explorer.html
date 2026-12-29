@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>PodiumPredict — Correlation explorer</title>
+<style>
+:root{color-scheme:dark;--ink:#f5f6fa;--muted:#b6bfce;--line:#343b47;--red:#ff6556;--panel:#171b22;
+ --bg:#101217;--mono:Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 'Segoe UI',Arial,sans-serif}
+main{max-width:1480px;margin:auto;padding:0 clamp(14px,3vw,48px) 30px}
+header,.row,.key,.tabs,.tools,.legend{display:flex;align-items:center;gap:16px}
+header,.row{justify-content:space-between}
+header{height:60px;border-bottom:1px solid var(--line)}
+.brand{font:bold italic 17px Arial;letter-spacing:.4px}
+.brand:before{content:"";display:inline-block;transform:skew(-24deg);background:var(--red);width:7px;
+ height:16px;box-shadow:10px 0 var(--red),20px 0 var(--red);margin:0 32px 0 4px;vertical-align:-2px}
+.brand span{color:var(--red)}
+.kicker,legend,label,.stats,small{font:12px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(23px,2.2vw,31px);margin:19px 0 15px;letter-spacing:-.6px}
+h2{font-size:18px;margin:0}p{color:var(--muted);margin:6px 0}
+button,input,select{color:var(--ink);font:14px 'Segoe UI',Arial,sans-serif;background:var(--panel);
+ border:1px solid #475061;padding:8px 12px;min-height:36px;border-radius:3px;min-width:0}
+button,select{cursor:pointer}button:hover{background:#29303b}button:focus-visible,input:focus-visible,select:focus-visible,
+#grid:focus-visible{outline:2px solid #f9ce65;outline-offset:2px}
+.tabs{gap:0}.tabs button{padding-inline:20px;border-radius:0}
+.tabs button[aria-pressed=true]{background:#303642;border-bottom:3px solid var(--red);padding-bottom:6px;font-weight:600}
+.tools{align-items:end;flex-wrap:wrap;gap:12px;padding:0 0 20px;border-bottom:1px solid var(--line)}
+.tools label{display:grid;gap:7px;flex:1 0 155px}
+.tools label:first-child{flex:1.5 1 210px}
+.tools input,.tools select{width:100%;text-transform:none;letter-spacing:0}
+input::placeholder{color:#afb7c5}
+#reset{background:transparent}
+.workspace{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(360px,1fr);gap:clamp(16px,2.6vw,42px);margin-top:18px}
+.panel,aside{min-width:0}
+.panel .row{flex-wrap:wrap;gap:10px}
+#zoom{min-height:30px;padding:4px 12px;font-size:13px}
+.legend{gap:11px;font:12px var(--mono);color:var(--muted);flex-wrap:wrap;margin:12px 0}
+#ramp{display:inline-block;width:min(190px,32vw);height:10px;position:relative}
+#ramp:after{content:"";position:absolute;height:14px;left:50%;top:-2px;border-left:1px solid white}
+.amber{background:#ffcc57;color:#161a20;display:inline-block;font-weight:bold;width:15px;text-align:center}
+#viewport{overflow:auto;max-height:max(460px,calc(100vh - 350px));scrollbar-color:#566170 var(--bg);padding:3px}
+#grid{display:grid;width:max-content;isolation:isolate;align-content:start;margin:auto;position:relative;
+ grid-template-columns:var(--left) repeat(var(--cols),var(--dx));grid-template-rows:var(--top) repeat(var(--rows),var(--dy))}
+.cell{box-shadow:inset -1px -1px 0 #10121758;cursor:crosshair;display:grid;place-items:center;
+ font:700 12px/1 var(--mono);color:#0c0e10}
+.cell.newcol{border-left:1px solid #b5bac4}.cell.newrow{border-top:1px solid #b5bac4}
+.cell.mask{background:#181c23!important;cursor:default}
+.cell.active,.cell:not(.mask):hover{outline:2px solid white;z-index:1}
+.xlabel,.ylabel,.corner{background:var(--bg);color:var(--muted);font-size:12px;position:sticky;z-index:2;display:flex;align-items:center}
+.xlabel{top:0;justify-content:center;border-bottom:2px solid #586170;margin:0 1px 3px}
+.ylabel{left:0;justify-content:flex-end;border-right:2px solid #586170;margin:1px 4px 1px 0;padding-right:10px;gap:8px}
+.ylabel b{font:12px var(--mono);color:#f1f3f8}
+.xlabel.long{writing-mode:vertical-rl;transform:rotate(180deg);justify-content:start;padding-top:8px;border:none}
+.corner{left:0;top:0;z-index:3;font:11px var(--mono);color:#99a6b9}
+#detail{padding:16px 19px;background:var(--panel);border-top:2px solid var(--red)}
+#detail h2{margin-top:4px;font-size:17px;overflow-wrap:anywhere}
+#detail code{font:13px var(--mono);color:var(--muted);overflow-wrap:anywhere}
+#detail .row{margin-bottom:12px}
+#detail .pair{margin:12px 0}
+#coefficient{font:600 clamp(19px,1.55vw,25px) var(--mono);letter-spacing:-.4px;overflow-wrap:anywhere}
+#classification{font-weight:600;margin:4px 0 13px}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);padding-top:11px}
+.counts strong{display:block;font:20px var(--mono)}
+aside>h2{margin:20px 0 5px}.hint{font-size:13px;margin:12px 0}
+#list{max-height:330px;overflow:auto;scrollbar-color:#566170 var(--bg)}
+#list button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;
+ border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 2px;background:transparent;font-size:14px}
+#list button:hover{background:var(--panel)}
+#list b{font:600 15px var(--mono)}#list span{display:block;color:var(--muted);margin-top:2px}
+#tip{position:fixed;z-index:5;pointer-events:none;padding:10px 14px;background:#050709;border:1px solid #77808f;
+ font:13px/1.6 var(--mono);max-width:min(94vw,455px);overflow-wrap:anywhere;white-space:pre-line}
+#empty{padding:40px 0}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.stats{font-size:10px;letter-spacing:0;text-align:right}
+ #viewport{max-height:66vh}.tools{gap:10px}.tools label,.tools label:first-child{flex:1 1 43%}
+ .tools input,.tools select{font-size:16px;padding-inline:6px}#detail{padding:14px}.title{flex-wrap:wrap;gap:0;margin-bottom:15px}
+ .title h1{margin-bottom:10px}.ylabel{padding-right:4px;gap:4px}.brand{font-size:14px}.legend{gap:6px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">PODIUM<span>PREDICT</span></div><div class="stats" id="stats"></div></header>
+<div class="row title"><h1>Correlation explorer</h1>
+<div class="tabs" aria-label="Correlation method"><button id="pearson" aria-pressed="true">Pearson</button>
+<button id="spearman" aria-pressed="false">Spearman</button></div></div>
+<div class="tools">
+<label>Find a row<input id="search" type="search" placeholder="Feature name or ID" autocomplete="off"></label>
+<label>Row group<select id="rows"></select></label>
+<label>Column group<select id="cols"></select></label>
+<label>Minimum magnitude<select id="threshold">
+<option value="0">All correlations</option><option value="0.3">0.30 and above</option>
+<option value="0.5">0.50 and above</option><option value="0.7">0.70 and above</option>
+<option value="0.9">0.90 and above</option><option value="0.95">0.95 and above</option>
+</select></label><button id="reset">Reset filters</button></div>
+<div class="workspace">
+<section class="panel">
+<div class="row"><h2 id="heading" aria-live="polite"></h2><button id="zoom" aria-pressed="false">+ Detail view</button></div>
+<div class="legend"><span>−1</span><span id="ramp"></span><span>+1</span><span>Centre 0</span>
+<span class="amber">×</span><span>Undefined</span></div>
+<div id="viewport"><div id="grid" tabindex="0" role="grid" aria-label="Correlation matrix. Navigate using arrow keys."></div></div>
+<p id="empty" hidden>No matching pairs. Change a filter or reset.</p>
+<p class="hint">Hover to inspect. Click, tap or use arrow keys to select a pair. Detail view adds feature labels and scrolling.</p>
+</section>
+<aside>
+<div id="detail">
+<div class="row"><strong id="method"></strong><small id="pin">Selected pair</small></div>
+<div id="coefficient"></div><div id="classification"></div>
+<div class="pair"><small id="groupA"></small><h2 id="a"></h2><code id="idA"></code></div>
+<div class="pair"><small id="groupB"></small><h2 id="b"></h2><code id="idB"></code></div>
+<div class="counts"><div><small>Valid rows</small><strong id="valid"></strong></div>
+<div><small>Missing rows</small><strong id="missing"></strong></div></div></div>
+<h2>Strongest matches</h2>
+<p class="hint">Ranked by magnitude. Select a pair to locate it.</p>
+<div id="list"></div>
+</aside>
+</div>
+</main>
+<div id="tip" hidden></div>
+<script id="data" type="application/json"><!--DATA--></script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const d=JSON.parse(el("data").textContent), grid=el("grid"), tip=el("tip"), viewport=el("viewport");
+const all=d.names.map((_,i)=>i), fmt=n=>n.toLocaleString("en-US");
+const groupNames=["Driver","Team","Circuit","Reliability","Grid","Racecraft","Teammate","Consistency"];
+const groupCode=i=>String(d.owner[i]+1).padStart(2,"0");
+let method="pearson", zoom=false, selected=[0,1], rows=[], cols=[], active;
+el("stats").textContent=fmt(d.records)+" results  /  "+all.length+" features";
+el("ramp").style.background="linear-gradient(90deg,"+d.palette.join(",")+")";
+for(const id of ["rows","cols"]){
+  el(id).add(new Option("All groups",""));
+  d.groups.forEach((name,i)=>el(id).add(new Option(name,String(i))));
+}
+const rgb=d.palette.map(hex=>hex.slice(1).match(/../g).map(v=>parseInt(v,16)));
+function colour(n){
+  if(n===null) return d.missing;
+  const p=(n+1)*2,i=Math.min(3,Math.floor(p));
+  return "rgb("+rgb[i].map((v,k)=>Math.round(v+(rgb[i+1][k]-v)*(p-i))).join(",")+")";
+}
+const signed=n=>n===null?"Undefined":(n>0?"+":"")+String(n);
+const ink=n=>n===null?d.missing:n>0?d.palette[4]:n<0?d.palette[0]:"#fff";
+function classification(i,j,n){
+  if(n===null) return d.counts[i][j]<d.minimum?"Insufficient rows":"Constant on shared rows";
+  if(i===j) return "Self-correlation";
+  return d.bands.find(([,cut])=>Math.abs(n)>=cut)[0]+(n>0?" positive":n<0?" negative":"");
+}
+function describe(i,j){
+  const n=d[method][i][j],count=d.counts[i][j];
+  return [d.names[i],d.names[j],signed(n)+"  /  "+classification(i,j,n),
+          fmt(count)+" valid · "+fmt(d.records-count)+" missing"].join("\n");
+}
+function select(i,j,scroll=false){
+  const cell=el("p"+i+"-"+j);
+  if(!cell||cell.classList.contains("mask"))return;
+  if(active) active.classList.remove("active");
+  selected=[i,j];active=cell;cell.classList.add("active");
+  grid.setAttribute("aria-activedescendant",cell.id);
+  cell.setAttribute("aria-label",describe(i,j));
+  if(scroll)cell.scrollIntoView({block:"nearest",inline:"nearest"});
+  const n=d[method][i][j],count=d.counts[i][j];
+  el("coefficient").textContent=signed(n);el("coefficient").style.color=ink(n);
+  el("classification").textContent=classification(i,j,n);
+  for(const [side,k] of [["A",i],["B",j]]){
+    el("group"+side).textContent=d.groups[d.owner[k]];
+    el(side.toLowerCase()).textContent=d.labels[k];
+    el("id"+side).textContent=d.names[k];
+  }
+  el("valid").textContent=fmt(count);el("missing").textContent=fmt(d.records-count);
+}
+function axis(ids,horizontal,long){
+  for(let k=0;k<ids.length;){
+    const i=ids[k],head=document.createElement("div");
+    let end=k+1;
+    if(!long)while(end<ids.length&&d.owner[ids[end]]===d.owner[i])end++;
+    head.className=(horizontal?"xlabel":"ylabel")+(long?" long":"");
+    const span=(k+2)+" / span "+(end-k);
+    head.style.gridColumn=horizontal?span:"1";head.style.gridRow=horizontal?"1":span;
+    if(long)head.textContent=d.labels[i];
+    else if(horizontal)head.textContent=groupCode(i);
+    else head.innerHTML="<b>"+groupCode(i)+"</b>"+groupNames[d.owner[i]];
+    grid.append(head);k=end;
+  }
+}
+function draw(){
+  tip.hidden=true;
+  viewport.hidden=false;
+  const query=el("search").value.trim().toLowerCase().replaceAll("_"," ");
+  const match=(i,id)=>el(id).value===""||d.owner[i]===Number(el(id).value);
+  rows=all.filter(i=>match(i,"rows")&&(d.names[i].replaceAll("_"," ")+" "+d.labels[i]).toLowerCase().includes(query));
+  cols=all.filter(i=>match(i,"cols"));
+  const min=+el("threshold").value;
+  const visible=(i,j)=>!min||(i!==j&&d[method][i][j]!==null&&Math.abs(d[method][i][j])>=min);
+  if(min){
+    rows=rows.filter(i=>cols.some(j=>visible(i,j)));
+    cols=cols.filter(j=>rows.some(i=>visible(i,j)));
+  }
+  const longRows=zoom||rows.length<=12, longCols=zoom||cols.length<=12;
+  const left=longRows?185:106, top=longCols?176:28;
+  const space=viewport.clientWidth-left-12;
+  const available=Math.max(460,innerHeight-350)-top-8;
+  const tile=zoom?28:Math.max(6,Math.min(45,space/Math.max(1,cols.length),available/Math.max(1,rows.length)));
+  const dx=longCols?Math.max(tile,25):tile,dy=longRows?Math.max(24,tile):tile;
+  grid.style.cssText="--cols:"+cols.length+";--rows:"+rows.length+";--left:"+left+"px;--top:"+top+"px;--dx:"+dx+"px;--dy:"+dy+"px";
+  viewport.style.scrollPadding=top+"px 0 0 "+left+"px";
+  grid.replaceChildren();grid.removeAttribute("aria-activedescendant");
+  const pairs=[],seen=new Set(),body=document.createDocumentFragment();
+  let first=null;
+  if(rows.length&&cols.length){
+    const corner=document.createElement("div");corner.className="corner";corner.textContent=longRows?"FEATURE":"GROUP";
+    grid.append(corner);axis(rows,false,longRows);axis(cols,true,longCols);
+    rows.forEach((i,y)=>cols.forEach((j,x)=>{
+      const n=d[method][i][j],on=visible(i,j),cell=document.createElement("div");
+      cell.className="cell"+(on?"":" mask")+(x&&d.owner[j]!==d.owner[cols[x-1]]?" newcol":"")+
+        (y&&d.owner[i]!==d.owner[rows[y-1]]?" newrow":"");
+      cell.id="p"+i+"-"+j;cell.dataset.i=i;cell.dataset.j=j;
+      cell.style.gridArea=(y+2)+" / "+(x+2);cell.style.backgroundColor=colour(n);
+      cell.setAttribute("role","gridcell");
+      if(on&&n===null){cell.textContent="×";cell.style.fontSize=Math.min(dx,dy,17)+"px"}
+      if(on&&!first)first=[i,j];
+      const key=Math.min(i,j)*all.length+Math.max(i,j);
+      if(on&&i!==j&&!seen.has(key)){
+        seen.add(key);if(n!==null)pairs.push([i,j,n]);
+      }
+      body.append(cell);
+    }));
+  }
+  grid.append(body);
+  viewport.scrollTop=viewport.scrollLeft=0;
+  el("heading").textContent=rows.length+" × "+cols.length+" matrix  ·  "+fmt(seen.size)+" distinct pairs";
+  el("method").textContent=method==="pearson"?"Pearson r":"Spearman ρ";
+  el("empty").hidden=!!first;viewport.hidden=!first;el("detail").hidden=!first;
+  const list=el("list");list.replaceChildren();
+  pairs.sort((a,b)=>Math.abs(b[2])-Math.abs(a[2]));
+  for(const [i,j,n] of pairs.slice(0,20)){
+    const item=document.createElement("button");
+    item.innerHTML="<div>"+d.labels[i]+"<span>"+d.labels[j]+"</span></div><b style='color:"+ink(n)+"'>"+
+      (n>0?"+":"")+n.toFixed(4)+"</b>";
+    item.onclick=()=>select(i,j,true);
+    list.append(item);
+  }
+  if(!pairs.length)list.textContent="No defined pairs in this view.";
+  if(first){
+    const previous=el("p"+selected.join("-"));
+    select(...(previous&&!previous.classList.contains("mask")?selected:pairs.length?pairs[0].slice(0,2):first));
+  }
+}
+function methodView(name){
+  method=name;
+  for(const m of ["pearson","spearman"])el(m).setAttribute("aria-pressed",m===name);
+  draw();
+}
+function setZoom(value){
+  zoom=value;el("zoom").textContent=zoom?"− Overview":"+ Detail view";
+  el("zoom").setAttribute("aria-pressed",zoom);
+}
+for(const m of ["pearson","spearman"])el(m).onclick=()=>methodView(m);
+for(const id of ["rows","cols","threshold"])el(id).onchange=draw;
+el("search").oninput=draw;
+el("zoom").onclick=()=>{setZoom(!zoom);draw();select(...selected,true)};
+el("reset").onclick=()=>{
+  for(const id of ["rows","cols","search"])el(id).value="";
+  el("threshold").value="0";selected=[0,1];setZoom(false);methodView("pearson");
+};
+grid.onpointermove=event=>{
+  const cell=event.target;
+  if(!cell.matches(".cell:not(.mask)")||event.pointerType==="touch"){tip.hidden=true;return}
+  tip.textContent=describe(+cell.dataset.i,+cell.dataset.j);tip.hidden=false;
+  tip.style.left=Math.max(4,Math.min(event.clientX+16,innerWidth-tip.offsetWidth-10))+"px";
+  tip.style.top=(event.clientY+tip.offsetHeight+20<innerHeight?event.clientY+15:event.clientY-tip.offsetHeight-15)+"px";
+};
+grid.onclick=event=>{
+  const cell=event.target;
+  if(cell.matches(".cell:not(.mask)")){tip.hidden=true;select(+cell.dataset.i,+cell.dataset.j)}
+};
+grid.onpointerleave=viewport.onscroll=()=>tip.hidden=true;
+grid.onkeydown=event=>{
+  const moves={ArrowDown:[1,0],ArrowUp:[-1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};
+  if(!moves[event.key])return;
+  event.preventDefault();
+  const [dy,dx]=moves[event.key];
+  let y=rows.indexOf(selected[0]),x=cols.indexOf(selected[1]);
+  while(true){
+    x+=dx;y+=dy;
+    if(x<0||y<0||x>=cols.length||y>=rows.length)break;
+    const cell=el("p"+rows[y]+"-"+cols[x]);
+    if(!cell.classList.contains("mask")){select(rows[y],cols[x],true);break}
+  }
+};
+let resize;
+window.onresize=()=>{clearTimeout(resize);resize=setTimeout(draw,120)};
+draw();
+</script>
+</body>
+</html>

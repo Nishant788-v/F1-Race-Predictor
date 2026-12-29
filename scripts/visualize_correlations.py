@@ -8,6 +8,7 @@ import math
 import statistics
 from dataclasses import dataclass
 from itertools import accumulate, combinations, combinations_with_replacement
+from pathlib import Path
 
 import numpy as np
 
@@ -64,6 +65,7 @@ class Reports:
     high: list
     undefined: list
     hashes: dict
+    bands: dict
 
 
 def records(raw):
@@ -150,7 +152,7 @@ def load_reports(data_dir=DATA):
         raise ValueError("Record or undefined pair count mismatch")
     hashes = {**checksums, "correlation_metadata.json": common.digest(raw)}
     return Reports(meta["records"], meta["min_observations"], meta["high_threshold"],
-                   matrices, groups, pairs, high, undefined, hashes)
+                   matrices, groups, pairs, high, undefined, hashes, meta["absolute_lower_bounds"])
 
 
 def rank_pairs(pairs, direction, method="pearson"):
@@ -189,9 +191,24 @@ def publish(reports, files, output=OUTPUT):
     publish_reports(output, files)
 
 
+def explorer(reports):
+    """Inline the full-precision tables. JSON null represents an undefined coefficient."""
+    data = {
+        "names": NAMES, "labels": LABELS, "groups": GROUP_LABELS, "owner": OWNER,
+        "records": reports.records, "palette": SIGNED, "missing": MISSING,
+        "bands": sorted(reports.bands.items(), key=lambda item: -item[1]),
+        "minimum": reports.minimum,
+        **{key: np.where(np.isfinite(table), table, None).tolist()
+           for key, table in reports.matrices.items()},
+    }
+    payload = json.dumps(data, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
+    template = Path(__file__).with_name("correlation_explorer.html").read_text(encoding="utf-8")
+    return template.replace("<!--DATA-->", payload).encode()
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    options = ("pearson", "spearman", "groups", "top", "redundancy", "coverage", "all")
+    options = ("pearson", "spearman", "groups", "top", "redundancy", "coverage", "interactive", "all")
     for option in options:
         parser.add_argument("--" + option, action="store_true")
     args = parser.parse_args(argv)
@@ -203,8 +220,11 @@ def main(argv=None):
         print(f"Verified {len(NAMES)} features, {len(reports.pairs):,} pairs, "
               f"{len(reports.high)} flagged, {len(reports.undefined)} undefined")
         files = {"feature_labels.csv": label_key()}
-        from correlation_charts import render
-        files.update(render(reports, selected))
+        if "interactive" in selected:
+            files["correlation_explorer.html"] = explorer(reports)
+        if selected - {"interactive"}:
+            from correlation_charts import render
+            files.update(render(reports, selected))
         publish(reports, files)
         for name in files:
             print(f"  {name:<43} {len(files[name]):>9,} bytes")
