@@ -1,0 +1,263 @@
+{
+  "cells": 159392,
+  "combined_sha256": "2fd7c44934744e41b01e1e8d58983857ff464b143f9e8f93200f2d209438c178",
+  "complete_features": [
+    "prior_races_count",
+    "team_prior_races_count",
+    "circuit_prior_races_count",
+    "team_circuit_prior_races_count",
+    "consecutive_finishes",
+    "reliability_prior_starts",
+    "grid_prior_valid_count",
+    "racecraft_prior_valid_count",
+    "teammate_comparison_count",
+    "teammate_grid_comparison_count",
+    "consistency_prior_valid_count"
+  ],
+  "complete_rows": 1227,
+  "dropna_loss_pct": 47.6536,
+  "features": 68,
+  "incomplete_rows": 1117,
+  "missing_by_reason": {
+    "first_constructor_appearance": 168,
+    "first_constructor_at_circuit": 2880,
+    "first_driver_at_circuit": 3950,
+    "insufficient_observations": 327,
+    "invalid_grid": 13,
+    "no_driver_history": 1394,
+    "no_eligible_finish": 223,
+    "no_finish_pair": 40,
+    "no_positive_recovery": 34,
+    "no_recorded_dnf": 169,
+    "unexpected": 0,
+    "unresolved": 0,
+    "zero_pair_points": 134
+  },
+  "missing_count": 9332,
+  "missing_pct": 5.8547,
+  "most_missing_features": [
+    "circuit_avg_positions_gained"
+  ],
+  "reasons_by_feature": {
+    "avg_absolute_finish_deviation_last_10": {
+      "insufficient_observations": 43,
+      "no_driver_history": 34,
+      "no_eligible_finish": 7
+    },
+    "avg_finish_last_5": {
+      "no_driver_history": 34
+    },
+    "avg_grid_last_10": {
+      "no_driver_history": 34
+    },
+    "avg_grid_last_5": {
+      "no_driver_history": 34
+    },
+    "avg_points_last_5": {
+      "no_driver_history": 34
+    },
+    "avg_positions_gained_last_10": {
+      "no_driver_history": 34,
+      "no_eligible_finish": 7
+    },
+    "avg_positions_gained_last_5": {
+      "no_driver_history": 34,
+      "no_eligible_finish": 7
+    },
+    "best_finish_last_10": {
+      "no_driver_history": 34,
+      "no_eligible_finish": 7
+    },
+    "best_grid_last_5": {
+      "no_driver_history": 34
+    },
+    "best_recovery_last_10": {
+      "no_driver_history": 34,
+      "no_eligible_finish": 7,
+      "no_positive_recovery": 34
+    },
+    "circuit_avg_finish": {
+      "first_driver_at_circuit": 790
+    },
+    "circuit_avg_points": {
+      "first_driver_at_circuit": 790
+    },
+    "circuit_avg_positions_gained": {
+      "first_driver_at_circuit": 790,
+      "invalid_grid": 13,
+      "no_eligible_finish": 111
+    },
+    "circuit_podiums": {
+      "first_driver_at_circuit": 790
+    },
+    "circuit_wins": {
+      "first_driver_at_circuit": 790
+    },
+    "driver_dnf_rate_last_10": {
+      "no_driver_history": 34
+    },
+    "driver_dnf_rate_last_5": {
+      "no_driver_history": 34
+    },
+    "driver_finish_rate_last_10": {
+      "no_driver_history": 34
+    },
+    "driver_incident_dnf_rate": {
+      "no_driver_history": 34
+    },
+    "driver_mechanical_dnf_rate": {
+      "no_driver_history": 34
+    },
+    "finish_range_last_10": {
+      "insufficient_observations": 43,
+      "no_driver_history": 34,
+      "no_eligible_finish": 7
+    },
+    "finish_std_last_10": {
+      "insufficient_observations": 43,
+      "no_driver_history": 34,
+      "no_eligible_finish": 7
+    },
+    "finish_std_last_5": {
+      "insufficient_observations": 53,
+      "no_driver_history": 34,
+      "no_eligible_finish": 7
+    },
+    "front_row_rate_last_10": {
+      "no_driver_history": 34
+    },
+    "grid_std_last_10": {
+      "insufficient_observations": 34,
+      "no_driver_history": 34
+    },
+    "median_finish_last_10": {
+      "no_driver_history": 34,
+      "no_eligible_finish": 7
+    },
+    "median_positions_gained_last_10": {
+      "no_driver_history": 34,
+      "no_eligible_finish": 7
+    },
+    "podiums_last_5": {
+      "no_driver_history": 34
+    },
+    "points_std_last_10": {
+      "insufficient_observations": 34,
+      "no_driver_history": 34
+    },
+    "points_std_last_5": {
+      "insufficient_observations": 34,
+      "no_driver_history": 34
+    },
+    "pole_start_count_last_10": {
+      "no_driver_history": 34
+    },
+    "position_gain_rate_last_10": {
+      "no_driver_history": 34,
+      "no_eligible_finish": 7
+    },
+    "position_loss_rate_last_10": {
+      "no_driver_history": 34,
+      "no_eligible_finish": 7
+    },
+    "position_retention_rate_last_10": {
+      "no_driver_history": 34,
+      "no_eligible_finish": 7
+    },
+    "positions_gained_std_last_10": {
+      "insufficient_observations": 43,
+      "no_driver_history": 34,
+      "no_eligible_finish": 7
+    },
+    "races_since_last_dnf": {
+      "no_recorded_dnf": 169
+    },
+    "team_avg_finish_last_5": {
+      "first_constructor_appearance": 28
+    },
+    "team_avg_points_last_5": {
+      "first_constructor_appearance": 28
+    },
+    "team_circuit_avg_finish": {
+      "first_constructor_at_circuit": 720
+    },
+    "team_circuit_avg_points": {
+      "first_constructor_at_circuit": 720
+    },
+    "team_circuit_podiums": {
+      "first_constructor_at_circuit": 720
+    },
+    "team_circuit_wins": {
+      "first_constructor_at_circuit": 720
+    },
+    "team_dnf_rate_last_5": {
+      "first_constructor_appearance": 28
+    },
+    "team_mechanical_dnf_rate_last_10": {
+      "first_constructor_appearance": 28
+    },
+    "team_podiums_last_5": {
+      "first_constructor_appearance": 28
+    },
+    "team_wins_last_5": {
+      "first_constructor_appearance": 28
+    },
+    "teammate_avg_finish_gap_last_10": {
+      "no_driver_history": 34,
+      "no_finish_pair": 10
+    },
+    "teammate_avg_grid_gap_last_10": {
+      "no_driver_history": 34
+    },
+    "teammate_avg_points_gap_last_10": {
+      "no_driver_history": 34,
+      "no_finish_pair": 10
+    },
+    "teammate_grid_win_rate_last_10": {
+      "no_driver_history": 34
+    },
+    "teammate_points_share_last_10": {
+      "no_driver_history": 34,
+      "no_finish_pair": 10,
+      "zero_pair_points": 134
+    },
+    "teammate_win_rate_last_10": {
+      "no_driver_history": 34,
+      "no_finish_pair": 10
+    },
+    "top_10_grid_rate_last_10": {
+      "no_driver_history": 34
+    },
+    "top_5_grid_rate_last_10": {
+      "no_driver_history": 34
+    },
+    "wins_last_5": {
+      "no_driver_history": 34
+    },
+    "worst_finish_last_10": {
+      "no_driver_history": 34,
+      "no_eligible_finish": 7
+    },
+    "worst_position_change_last_10": {
+      "no_driver_history": 34,
+      "no_eligible_finish": 7
+    }
+  },
+  "records": 2344,
+  "report_sha256": {
+    "missing_data_by_circuit.csv": "0669c09bc1af436a48d7c2fb7068cb35ba9a3457dce3a10aa07f6d25a5046816",
+    "missing_data_by_constructor.csv": "d2d7e018a40f2b70b315f97a597429c13596ad777297aaab4312a636c0b0fea3",
+    "missing_data_by_driver.csv": "2a1408c607890ab8caf56b2b75846317b9cf4e16345f18ca17ebb7ab647272a6",
+    "missing_data_by_group.csv": "7a253355dc493127b51a507fa9c9432ebea8557e82bc7b719b09c77c820648a4",
+    "missing_data_by_record.csv": "5499db5bf8843009e0239d8ffc02b8734c917e326f9af965aaf2466a6e8f5320",
+    "missing_data_by_season.csv": "d5713396bec097fa1776a23983859cd2a231e84972053f38d1da6e66a7209b99",
+    "missing_data_summary.csv": "45efd4ced3e9214ccf0a095b32b83d8999e223b3e5d4e52b5160519e824270b2"
+  },
+  "schema_version": "0.6.9",
+  "source_sha256": "e77ed76aa8de81102094f5db7ab345054a423643537e4d36e88a24a76ccd2554",
+  "validation": {
+    "all_reports_reconcile": true,
+    "classified_cells": 9332,
+    "standard_library_counts_match": true
+  }
+}
