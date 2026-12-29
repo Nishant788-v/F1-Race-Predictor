@@ -10,3 +10,5 @@ teammate_features.csv text eol=lf
 teammate_metadata.json text eol=lf
 consistency_features.csv text eol=lf
 consistency_metadata.json text eol=lf
+combined_features.csv text eol=lf
+combined_metadata.json text eol=lf
