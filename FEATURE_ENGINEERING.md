@@ -1,8 +1,10 @@
 # Pre-race features for PodiumPredict
 
+**V0.6.9** · [Integration and validation](#v069-integration-and-validation) · [Inspect or regenerate](#inspect-or-regenerate) · [Future evaluation](#future-evaluation)
+
 ## Driver form before a Grand Prix
 
-Feature engineering turns raw observations into inputs a model could use. Here the question is “What did this driver achieve in their last five starts recorded in the dataset?” A five-result window gives recent races equal weight and drops older races. It reacts faster than a career average but can be noisy. Five is a design choice, not an experimentally proven best window.
+Feature engineering turns raw observations into inputs a model could use. Here the question is “What did this driver achieve in their last five recorded appearances?” A five-result window gives recent races equal weight and drops older races. It reacts faster than a career average but can be noisy. Five is a design choice. Other windows may perform differently.
 
 ## PowerShell setup
 
@@ -19,7 +21,6 @@ python -m venv build\.venv
 Use the environment's python.exe directly if activation is restricted.
 
 ```powershell
-python scripts/build_driver_form_features.py
 python scripts/build_driver_form_features.py --preview
 python scripts/build_driver_form_features.py --driver norris --season 2025
 python scripts/build_driver_form_features.py --driver max_verstappen
@@ -29,7 +30,7 @@ Get-Content data/features/driver_form_metadata.json
 
 With no arguments the builder reads `data/historical/driver_race_results.csv` offline. Any filter or `--preview` reads the saved CSV and checks its hash against the manifest. A driver filter shows every matching appearance. Without a driver the preview shows up to 20 rows. A dash means missing. Only the preview rounds to two decimal places.
 
-## What is available before race day?
+## What is available immediately before the start?
 
 Imagine standing on the grid in Miami on 4 May 2025. Norris's result there is still unknown. These are his five most recent Grand Prix results from the [source CSV](data/historical/driver_race_results.csv).
 
@@ -218,21 +219,17 @@ At Suzuka, Pérez added 18, 0 and 18 points. Red Bull's totals were 43, 26
 and 44, averaging 37.67. The race finish means were 1.5, 10 and 1.5,
 averaging 4.33. There were three wins and five individual podiums.
 
-## Using and checking the new builders
+## Checking constructor and circuit history
 
-Run from the repository root in PowerShell. On this Windows installation the
-existing Store interpreter was visible through the user PATH outside the sandbox.
-Use the absolute executable if the terminal cannot resolve `python`.
+Run these previews from the repository root in PowerShell. If you use a virtual environment, select its interpreter first.
 
 ```powershell
-$py = "$env:LOCALAPPDATA\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe"
+$py = (Get-Command python.exe).Source
 & $py -c "import sys, pandas, numpy; print(sys.version, pandas.__version__, numpy.__version__)"
-& $py scripts/build_constructor_features.py
 & $py scripts/build_constructor_features.py --preview
 & $py scripts/build_constructor_features.py --team mclaren --season 2025
 & $py scripts/build_constructor_features.py --all
 & $py scripts/test_constructor_features.py -v
-& $py scripts/build_circuit_features.py
 & $py scripts/build_circuit_features.py --preview
 & $py scripts/build_circuit_features.py --driver norris --season 2025
 & $py scripts/build_circuit_features.py --circuit monaco
@@ -268,19 +265,18 @@ each feature, including blanks, before adding new outcomes.
 
 ### Local regression checks
 
-The full suite below includes both independent checks. The frontend command
-uses existing dependencies and directs output into the ignored build folder.
+Run these commands from the project root with the feature dependencies, g++ and the [frontend dependencies](frontend/README.md) already installed. Build outputs go under the ignored build directory.
 
 ```powershell
-& $py -m unittest discover -s scripts -p "test_*.py" -v
+python -m unittest discover -s scripts -p "test_*.py" -v
 New-Item -ItemType Directory -Force build | Out-Null
 foreach ($v in '02','03','04') {
-    g++ -std=c++17 -Wall -Wextra -Wpedantic -DF1_NO_MAIN "tests/test_v$v.cpp" main.cpp Driver.cpp Circuit.cpp -o "build/v063-test$v.exe"
+    g++ -std=c++17 -Wall -Wextra -Wpedantic -DF1_NO_MAIN "tests/test_v$v.cpp" main.cpp Driver.cpp Circuit.cpp -o "build/test-v$v.exe"
     if ($LASTEXITCODE) { throw "Compile failed for $v" }
-    & ".\build\v063-test$v.exe"
+    & ".\build\test-v$v.exe"
     if ($LASTEXITCODE) { throw "Test failed for $v" }
 }
-npm.cmd --prefix frontend run build -- --outDir ../build/v063-frontend-check
+npm.cmd --prefix frontend run build -- --outDir ../build/frontend-production
 git diff --check
 git status --short --branch
 ```
@@ -291,8 +287,7 @@ The archive begins in 2022. A driver with one excellent result may look better
 than one with four consistent finishes. A fast car, weather, reliability or
 one unusual race can dominate a small sample. You cannot isolate driver skill
 from these averages. A future model could use the counts alongside the estimates
-to distinguish sparse evidence from an established pattern. Join the three
-tables by driver-race key and verify context before attaching outcomes separately.
+to distinguish sparse evidence from an established pattern. V0.6.9 joins all eight tables by driver-race key and verifies context. Any future labels belong in a separate table.
 Keep races together when splitting chronologically.
 
 - **Why use a deque for constructor form?** Appending to a full bounded queue
@@ -482,7 +477,7 @@ Repeated P18 finishes also produce zero finish SD. Read spread together with
 typical performance, reliability and sample size. Before Miami 2025, Leclerc
 had nine eligible finishes, a median of P4, and a range of 8 − 2 = 6.
 
-### PowerShell for the five new builders
+### Preview reliability through consistency
 
 Run from the repository root with Python on PATH. Each preview reads a saved
 CSV after checking its manifest. The columns follow the feature tables in order.
@@ -500,19 +495,7 @@ python scripts/build_grid_features.py --circuit monaco --all
 python scripts/build_consistency_features.py --preview
 ```
 
-To regenerate only the five pairs and run the checks, use the following commands.
-If needed, substitute `& $py` for `python` using the Store path above.
-
-```powershell
-foreach ($name in 'reliability','grid','racecraft','teammate','consistency') {
-    python "scripts/build_${name}_features.py"
-    if ($LASTEXITCODE) { throw "Build failed for $name" }
-    python "scripts/test_${name}_features.py" -v
-    if ($LASTEXITCODE) { throw "Checks failed for $name" }
-    Get-Content "data/features/${name}_metadata.json"
-}
-python -m unittest discover -s scripts -p "test_*.py" -v
-```
+Each builder writes its own pair when run without arguments. See [regeneration](#inspect-or-regenerate) before refreshing any files.
 
 The source checksum is rechecked before publication. Each manifest records
 sample counts, missing fields, definitions and hashes. Rebuilding updates the
@@ -539,3 +522,112 @@ cells. The rollback and single-writer guidance above applies to all five pairs.
   help interpret net gains. Finish variation and retirement history can help
   interpret an average finish. Keep observation counts, evaluate in date
   order and fit missing-value handling only on the training period.
+
+## V0.6.9 Integration and validation
+
+The [combined dataset](data/features/combined_features.csv) answers a question about one driver immediately before a particular Grand Prix. The eight builders supply different pieces of that answer. This section follows the row for Lando Norris at Miami 2025 from its identity through the final checks.
+
+### 1. Validate the eight inputs
+
+A driver ID alone matches many races. Season and round alone match every entrant in one race. Taken together, `(season, round, driver_id)` must identify exactly one entry. For Norris that key is `(2025, 6, norris)`. A team change leaves the driver ID intact.
+
+[Input validation](scripts/validate_feature_inputs.py) uses the historical results as the list of expected entries. It checks each CSV and its metadata against the schema and SHA-256 checksums. It rejects duplicate, missing or extra identities, conflicting context, invalid numeric values, unexpected blanks and overlapping feature names. A file can contain the right number of rows and still have a duplicate in place of another driver. Comparing the actual keys catches that error. A checksum detects changed bytes. It cannot establish that a formula is correct.
+
+### 2. Join one row at a time
+
+[Integration](scripts/build_combined_features.py) starts with the eight context fields from history, sorted by race date and driver ID. Each merge adds only the matching feature columns with Pandas `validate="one_to_one"`. This prevents duplicate matches from multiplying rows. The [manifest](data/features/combined_metadata.json) records column order, source files and hashes. A [separate CSV reader](scripts/verify_combined_features.py) looks up every key and compares the original numeric text and empty fields.
+
+| Snapshot measure | Verified value |
+| --- | ---: |
+| Driver-race records, 2022–2026 | 2,344 |
+| Grands Prix | 115 |
+| Drivers / constructor IDs / circuits | 34 / 14 / 27 |
+| Context columns + calculated features | 8 + 68 = 76 |
+| Feature cells | 2,344 × 68 = 159,392 |
+| Legitimate missing values | 9,332 |
+
+The columns follow release order from driver form through consistency. Read three fields on the same Miami row to see why the grouping matters.
+
+| Feature | History available before round 6 | Value |
+| --- | --- | ---: |
+| `avg_points_last_5` | Norris's points in the five earlier GPs, 88 / 5 | 17.6 |
+| `team_avg_points_last_5` | McLaren's combined totals in the same five GPs, 180 / 5 | 36.0 |
+| `circuit_avg_points` | Norris's Miami points in 2022, 2023 and 2024, (0 + 0 + 25) / 3 | 8.33 |
+
+A recent window moves forward with each appearance. The circuit average expands only on visits to Miami. The team total uses one observation per GP even when two drivers score. The combined file contains neither the current classification nor a prediction target.
+
+### 3. Explain the blanks
+
+The [missing-data analysis](data/analysis/missing_data_metadata.json) assigns one reason to each blank using historical eligibility rules. All 9,332 were accounted for, with zero unresolved or unexpected blanks. First recorded driver and constructor visits to circuits account for 3,950 + 2,880 = 6,830 of them.
+
+Before Bahrain 2022, Norris's recorded history count is zero and his average is blank. In contrast, his zero points at Miami in 2022 count toward the later Miami average. Replacing a blank with zero would turn missing evidence into an observed score.
+
+The cell rate is 9,332 / 159,392 = **5.85%**. The share of rows with at least one blank is 1,117 / 2,344 = **47.65%**. Deleting these rows would leave only 1,227 entries and bias the sample toward established drivers and repeat visits. The snapshot retains every row and feature.
+
+### 4. Compare relationships
+
+Ignoring the diagonal and reversed duplicates gives 68 × 67 / 2 = **2,278 pairs**. For each pair, use only rows where both values exist. The minimum of 30 shared observations is an exploratory choice. Different pairs can therefore describe different groups of drivers and races.
+
+- **Pearson** measures linear association. Subtract each column's mean to obtain deviations `dx` and `dy`. Compute `sum(dx × dy) / sqrt(sum(dx²) × sum(dy²))`. The numerator is negative when one value tends to be above its mean while the other is below. The denominator accounts for their different scales.
+- **Spearman** applies Pearson to ranks within the same available rows. Ties share the average rank. Two drivers tied for second and third would each receive 2.5. Ranking captures a consistent direction even when the changes are uneven.
+
+Across 2,310 shared entries, five-race average points and average finish have Pearson **−0.9105** and Spearman **−0.9459**. More points generally go with a smaller finish number. A strong negative relationship can still indicate overlapping information.
+
+The [pair report](data/analysis/feature_correlation_pairs.csv) flags 24 pairs at an absolute coefficient of 0.90 or higher under either method. Four pairs are undefined because one column is constant on the shared rows, making the denominator zero. Overlapping windows, repeated drivers and shared cars limit interpretation. The archive contains 115 races, so treating all 2,344 rows as independent races would overstate the evidence.
+
+### 5. Read the visualizations
+
+Open the downloaded [offline explorer](data/visualizations/correlation_explorer.html) and search for `avg_points_last_5`. Select its intersection with `team_avg_points_last_5`. The two measures share 2,302 observations. Their Pearson correlation is +0.9096. A driver contributes directly to the team's total, so part of the association follows from the definition.
+
+The [signed matrix](data/visualizations/pearson_heatmap.svg) shows direction. The [group heatmap](data/visualizations/pearson_group_heatmap.png) averages absolute coefficients across distinct feature pairs, including distinct pairs within a group on the diagonal. Check the [coverage chart](data/visualizations/observation_coverage.png) for sample sizes. The [gallery](data/visualizations/README.md) explains the scales, labels and optional Matplotlib exports.
+
+### 6. Check the prediction cutoff
+
+The [independent replay](scripts/historical_replay.py) visits each GP chronologically. For the target race, it gives the calculation only the driver, constructor and circuit IDs. It records the GP's results after every entrant has been evaluated. That order prevents a teammate's current finish from entering the other driver's team history.
+
+The [audit](data/analysis/leakage_audit_summary.json) matched 156,196 cells exactly, including every blank. The largest of 3,196 rounding differences was 1.78 × 10⁻¹⁵, below the absolute tolerance of 10⁻¹². A missing value compared with a number always fails.
+
+The [production checks](data/analysis/leakage_test_results.csv) changed current results at all 115 GPs, then altered or removed future races at 19 cutoffs. Earlier features stayed unchanged. For instance, swapping Piastri's Miami win with Russell's third place left Norris's pre-race team average at 36.0. Seven deliberate errors in disposable copies confirmed the audit could detect examples of leakage and incorrect windows.
+
+These tests assume the recorded entries were known before the start. The archive lacks dated entry-list snapshots, original publication times and correction histories. Replay cannot prove what a historical observer saw or rule out every possible leak. Model preprocessing has yet to be implemented or tested.
+
+### Future evaluation
+
+| Proposed role | Seasons | Whole GPs | Rows |
+| --- | --- | ---: | ---: |
+| Training | 2022–2024 | 68 | 1,359 |
+| Validation | 2025 | 24 | 479 |
+| Retrospective evaluation | 2026 | 23 | 506 |
+
+The auditor checks unique identities and strict date boundaries. Keep everyone from a GP together. Random row splits could place teammates on opposite sides or use a later race to predict an earlier one. As each race finishes, its result can enter the next race's historical window.
+
+Learn any imputation, scaling and feature selection from training data alone. Use validation to compare choices. The full-archive correlations are exploratory and cannot determine the final inputs. Since 2026 has already been explored, reserve new, unseen races for a prospective evaluation. This plan creates no training sets or models.
+
+### Inspect or regenerate
+
+The following commands only read existing inputs. The [analysis notes](data/analysis/README.md) cover the other filters and checks.
+
+```powershell
+python scripts/validate_feature_inputs.py
+python scripts/verify_combined_features.py
+python scripts/build_combined_features.py --driver norris --season 2025 --round 6
+python scripts/analyze_missing_data.py --summary
+python scripts/analyze_feature_correlations.py --summary
+python scripts/verify_feature_correlations.py
+python scripts/audit_data_leakage.py --by-group
+python scripts/audit_data_leakage.py --failures
+```
+
+**Regeneration writes files.** Work in a separate checkout if you want to keep the published snapshot intact. Rebuilding even one family changes its metadata timestamp. Validate the eight families again and refresh downstream files in order. Stop if a check fails. Static chart generation requires Matplotlib. The full production mutation audit takes longer than the routine test suite.
+
+```powershell
+$steps = @(
+    'validate_feature_inputs', 'build_combined_features', 'verify_combined_features',
+    'analyze_missing_data', 'analyze_feature_correlations', 'verify_feature_correlations',
+    'visualize_correlations', 'audit_data_leakage'
+)
+foreach ($step in $steps) {
+    python "scripts/$step.py"
+    if ($LASTEXITCODE) { throw "Failed at $step" }
+}
+```
