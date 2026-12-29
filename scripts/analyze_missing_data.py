@@ -4,10 +4,7 @@ import argparse
 import csv
 import io
 import json
-import os
-import shutil
 from collections import Counter, defaultdict
-from uuid import uuid4
 
 import pandas as pd
 
@@ -16,6 +13,7 @@ import build_combined_features as combined
 import build_teammate_features as teammate
 import feature_common as common
 import validate_feature_inputs as inputs
+from analysis_common import publish_reports
 
 DATA = combined.DATA
 GROUPS = combined.GROUPS
@@ -250,37 +248,7 @@ def publish(folder, tables, metadata):
     hashes = {name: common.digest(raw) for name, raw in files.items()}
     files[META] = (json.dumps({**metadata, "report_sha256": hashes}, indent=2, sort_keys=True)
                    + "\n").encode()
-    if folder.resolve() != folder.absolute():
-        raise ValueError("Use a direct analysis directory")
-    folder.mkdir(parents=True, exist_ok=True)
-    previous = {}
-    # Inherit the project directory's permissions on Windows.
-    stage = folder / f".analysis-{uuid4().hex}"
-    stage.mkdir()
-    try:
-        for name, raw in files.items():
-            target = folder / name
-            if target.is_symlink():
-                raise ValueError(f"Refusing to replace symbolic link {target}")
-            previous[name] = target.read_bytes() if target.exists() else None
-            (stage / name).write_bytes(raw)
-            if (stage / name).read_bytes() != raw:
-                raise ValueError(f"Staging failed for {name}")
-        replaced = []
-        try:
-            for name in files:
-                os.replace(stage / name, folder / name)
-                replaced.append(name)
-        except OSError:
-            for name in reversed(replaced):
-                if previous[name] is None:
-                    (folder / name).unlink()
-                else:
-                    (stage / name).write_bytes(previous[name])
-                    os.replace(stage / name, folder / name)
-            raise
-    finally:
-        shutil.rmtree(stage)
+    publish_reports(folder, files)
 
 
 def show_summary(tables, meta):

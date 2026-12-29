@@ -1,2 +1,10 @@
 missing_data_*.csv text eol=lf
 missing_data_metadata.json text eol=lf
+pearson_correlation_matrix.csv text eol=lf
+spearman_correlation_matrix.csv text eol=lf
+correlation_observation_counts.csv text eol=lf
+feature_correlation_pairs.csv text eol=lf
+highly_correlated_features.csv text eol=lf
+undefined_correlation_pairs.csv text eol=lf
+feature_group_correlations.csv text eol=lf
+correlation_metadata.json text eol=lf

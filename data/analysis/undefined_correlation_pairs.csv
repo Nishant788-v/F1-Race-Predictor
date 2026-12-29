@@ -1,0 +1,5 @@
+feature_a,feature_b,group_a,group_b,valid_count,missing_count,status,pearson,spearman,abs_pearson,abs_spearman,pearson_class,spearman_class,potential_redundancy,method_gap,large_method_gap
+team_prior_races_count,team_circuit_avg_points,constructor,circuit,1624,720,constant,,,,,Undefined,Undefined,False,,False
+team_prior_races_count,team_circuit_avg_finish,constructor,circuit,1624,720,constant,,,,,Undefined,Undefined,False,,False
+team_prior_races_count,team_circuit_wins,constructor,circuit,1624,720,constant,,,,,Undefined,Undefined,False,,False
+team_prior_races_count,team_circuit_podiums,constructor,circuit,1624,720,constant,,,,,Undefined,Undefined,False,,False

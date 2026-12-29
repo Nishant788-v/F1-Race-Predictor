@@ -1,0 +1,78 @@
+{
+  "absolute_lower_bounds": {
+    "High": 0.9,
+    "Moderate": 0.5,
+    "Strong": 0.7,
+    "Very high": 0.95,
+    "Very weak": 0.0,
+    "Weak": 0.3
+  },
+  "class_counts": {
+    "pearson": {
+      "High": 11,
+      "Moderate": 171,
+      "Strong": 153,
+      "Undefined": 4,
+      "Very high": 8,
+      "Very weak": 1629,
+      "Weak": 302
+    },
+    "spearman": {
+      "High": 12,
+      "Moderate": 190,
+      "Strong": 155,
+      "Undefined": 4,
+      "Very high": 9,
+      "Very weak": 1653,
+      "Weak": 255
+    }
+  },
+  "combined_metadata_sha256": "bd900c558962fe1f2f02d8ecbdedaf45a8a6104caaa290fa394613d9f9d0d804",
+  "combined_sha256": "2fd7c44934744e41b01e1e8d58983857ff464b143f9e8f93200f2d209438c178",
+  "constant_features": [],
+  "features": 68,
+  "flagged_pairs": 24,
+  "generated_at_utc": "2026-12-29T12:09:58.076779+00:00",
+  "high_threshold": 0.9,
+  "insufficient_features": [],
+  "large_gap_pairs": 29,
+  "method_gap_threshold": 0.2,
+  "min_observations": 30,
+  "missing_policy": "pairwise complete",
+  "near_constant_features": {},
+  "near_constant_mode_share": 0.95,
+  "pairs": 2278,
+  "perfect_pairs": {
+    "pearson": [],
+    "spearman": []
+  },
+  "perfect_tolerance": 1e-12,
+  "rank_method": "average ties after pairwise exclusion",
+  "records": 2344,
+  "report_sha256": {
+    "correlation_observation_counts.csv": "4e70d8ad3f6db17dfbb6dec1271ad1559cab7492b0c3e5e693b43b7885994fce",
+    "feature_correlation_pairs.csv": "eb7a707719841b5e1ebd694dbc2c21d071cb593adb98d1ba0314d5b5438b6d47",
+    "feature_group_correlations.csv": "f1a7bcb1a16c5a376fc9a2f61186ae512bc1e04dd7af5dc887fc34d688e8bc6c",
+    "highly_correlated_features.csv": "620d94ef482609693e745d4a7a86b32e3fdc97c030ee5242dd4d05ecba72c8c0",
+    "pearson_correlation_matrix.csv": "893b7ada07e19ec98b97696acc9c4051c3320da6269184e513a19aecb4413b7c",
+    "spearman_correlation_matrix.csv": "c553bfb4dd9ba17ff60e13fd27b19f8f11157c79c2644b295a485821ede7bb92",
+    "undefined_correlation_pairs.csv": "1fb970e5fa6bd3fd0e59f4f713a6b2b237868060699fb4457554e06a6c64f7f9"
+  },
+  "schema_version": "0.6.9",
+  "valid_range": [
+    1271,
+    2344
+  ],
+  "verification": {
+    "absolute_tolerance": 1e-12,
+    "coefficients_checked": 4556,
+    "features": 68,
+    "max_absolute_error": {
+      "pearson": 3.3306690738754696e-16,
+      "spearman": 1.1102230246251565e-16
+    },
+    "mismatches": 0,
+    "pairs_checked": 2278,
+    "undefined_pairs": 4
+  }
+}

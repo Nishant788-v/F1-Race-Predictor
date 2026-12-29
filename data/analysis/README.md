@@ -1,4 +1,6 @@
-# Missing data in the combined pre-race features
+# Analyzing the combined pre-race features
+
+## Step 3. Missing data
 
 Run `python scripts/analyze_missing_data.py` from the repository root to regenerate the seven CSV reports and JSON metadata. Use `--summary`, `--by-feature`, `--by-group`, `--by-season`, `--by-driver`, `--by-constructor`, `--by-circuit`, `--by-record` or `--driver norris` for read-only views. Run the input validator and combined verifier first when refreshing the source archive.
 
@@ -42,3 +44,91 @@ Keep the original observations. Compare approaches on later races using only ear
 | Unexpected or unresolved | Investigate the source and rule before using a substitute. |
 
 Fit medians separately inside each chronological training split. Using later races to estimate an earlier missing value would leak information. No report changes the dataset or performs imputation.
+
+## Step 4. Correlations between features
+
+Run these from the repository root. The first command publishes the correlation reports. The verifier and all display options are read-only.
+
+```powershell
+python scripts/analyze_feature_correlations.py
+python scripts/verify_feature_correlations.py
+python scripts/analyze_feature_correlations.py --summary
+python scripts/analyze_feature_correlations.py --top 20
+python scripts/analyze_feature_correlations.py --positive
+python scripts/analyze_feature_correlations.py --negative
+python scripts/analyze_feature_correlations.py --threshold 0.90
+python scripts/analyze_feature_correlations.py --group reliability
+python scripts/analyze_feature_correlations.py --feature avg_points_last_5
+python scripts/analyze_feature_correlations.py --method spearman --top 20
+python scripts/analyze_feature_correlations.py --summary --min-observations 100
+```
+
+Views recalculate from the combined CSV. Pearson is the default. Combine filters to narrow the results. A group matches either side of a pair. Tables sort by absolute strength and preserve the sign. A threshold or single-feature filter displays all matches unless limited by `--top`. The other lists default to ten. Using `--min-observations` alone regenerates the reports with that minimum.
+
+### What is being measured?
+
+Imagine three drivers with recent average grid positions of 2, 5 and 8, and average finishes of 3, 6 and 9. When grid position increases by three, finish position also increases by three. Pearson correlation is +1. Lower numbers are better for both. Average points usually move in the opposite direction to finish position, giving a negative correlation.
+
+For two columns X and Y, keep just the rows where both have a value. Compute their means on those same rows. Pearson measures how closely the observations follow a straight line.
+
+$$
+r = \frac{\sum_i (x_i-\bar{x})(y_i-\bar{y})}
+{\sqrt{\sum_i (x_i-\bar{x})^2\sum_i (y_i-\bar{y})^2}}
+$$
+
+The numerator is positive when both values tend to be above their own means together or below them together. The denominator accounts for how spread out the two columns are. A constant column makes that denominator zero, so the coefficient is undefined. Zero correlation means no linear trend and can coexist with a curved relationship.
+
+Spearman measures how consistently the order of one column follows or reverses the other, even along a curve.
+
+$$
+\rho_s = r(\operatorname{rank}(X),\operatorname{rank}(Y))
+$$
+
+Rank after excluding missing observations for this pair. For podium counts of 0, 1, 1 and 3 the ranks are 1, 2.5, 2.5 and 4. Both drivers with one podium share the average of ranks 2 and 3. A formula assuming no ties would give misleading results for many F1 count features.
+
+### How to read the reports
+
+The eight identifiers are excluded. With 68 features there are 68 × 67 / 2 = 2,278 unordered pairs. The matrices include both directions and a diagonal. All pair and group reports count each pair once. Only defined diagonal entries are 1.
+
+| File | Contents |
+|---|---|
+| `pearson_correlation_matrix.csv` and `spearman_correlation_matrix.csv` | Signed coefficients with row and column feature names |
+| `correlation_observation_counts.csv` | Number of shared observations for each coefficient |
+| `feature_correlation_pairs.csv` | Both methods, sign, magnitude, class, valid and missing counts, group labels and review flags |
+| `highly_correlated_features.csv` | Pairs reaching absolute 0.90 with either method |
+| `undefined_correlation_pairs.csv` | Pairs below the sample minimum or constant on the shared rows |
+| `feature_group_correlations.csv` | All 36 within-group and between-group combinations. Mean, median and maximum use absolute values of defined pairs with equal weight per pair. |
+| `correlation_metadata.json` | Parameters, input and report checksums, generation time, diagnostics and independent verification |
+
+The default minimum of 30 shared rows avoids reporting estimates based on very few observations. It does not guarantee statistical significance. The minimum is checked before variation. A feature is near-constant if it varies but at least 95% of its observed values are identical. Perfect means within 1e-12 of either endpoint. Large method gaps use the absolute difference between the signed coefficients, with a cutoff of 0.20.
+
+These descriptive bands use absolute coefficients. Below 0.30 is very weak, from 0.30 weak, from 0.50 moderate, from 0.70 strong, from 0.90 high and from 0.95 very high. They are exploratory choices. No features are removed.
+
+### Findings in the 2022–2026 archive
+
+| Feature relationship | Pearson | Spearman | Shared rows |
+|---|---:|---:|---:|
+| Eligible racecraft vs consistency counts | +0.9941 | +0.9874 | 2,344 |
+| Ten-race DNF vs finish rates | −0.9875 | −0.9764 | 2,310 |
+| Five-race driver average points vs average finish | −0.9105 | −0.9459 | 2,310 |
+| Five-race driver vs constructor average points | +0.9096 | +0.9126 | 2,302 |
+| Five-race average grid vs average finish | +0.8507 | +0.8488 | 2,310 |
+| Five-race average grid vs average positions gained | +0.3509 | +0.3593 | 2,303 |
+| Five-race wins vs podiums | +0.7399 | +0.6586 | 2,310 |
+| Five-race vs ten-race average grid | +0.9617 | +0.9581 | 2,310 |
+| Five-race average finish vs finish standard deviation | +0.1470 | +0.1515 | 2,250 |
+| Driver vs constructor average circuit points | +0.7640 | +0.7205 | 1,383 |
+| Driver vs constructor mechanical DNF rates | +0.7781 | +0.4044 | 2,302 |
+
+Of 24 flagged pairs, 19 reach the cutoff with Pearson and 21 with Spearman, including 16 with both. No pair is perfect. No entire feature is constant, near-constant or below the minimum. Four pairs are undefined. On all 1,624 rows with previous team circuit results, `team_prior_races_count` has already reached its cap of five. This makes its correlations with team circuit average points, average finish, wins and podiums undefined.
+
+The 29 large method gaps deserve inspection. The largest is for mechanical DNF rates. The driver measure uses career starts within the archive and the team measure covers ten previous team appearances. Repeated values, especially zeros, share ranks. Inspect ties and influential observations before interpreting the difference.
+
+### What to review before fitting a model
+
+- **Shared definitions.** Racecraft and consistency sample counts differ on only 110 rows. A usable grid is an additional requirement for racecraft. The DNF and finish rates move in opposite directions because they share a denominator. A disqualification counts as a start but as neither outcome. Strong negative association can therefore carry much the same information.
+- **Mathematical dependencies.** On all 2,303 eligible rows the gain, loss and retention rates sum to one. On all 2,260 eligible rows finish range equals worst minus best finish. These are exact linear dependencies, even without a perfect pair. Multicollinearity means a predictor can be closely approximated by others. In a linear model it can make individual coefficients unstable or impossible to identify uniquely.
+- **Shared windows.** The last five appearances are part of the last ten. A shorter window may still reveal recent changes. Standard deviation, range and mean absolute deviation also describe overlapping aspects of variation. Consistent P18 finishes have low variation, just as consistent P2 finishes do.
+- **Dependence and causation.** There are 2,344 driver results from only 115 races. Drivers recur, teammates share team statistics, and adjacent rolling windows reuse many results. Car performance can affect both grid and finish. A correlation cannot establish that changing one measurement would cause another to change.
+- **Different samples.** Shared counts range from 1,271 to 2,344. Circuit pairs favor repeat visitors. Coefficients may differ partly because they describe different drivers and races. Pairwise deletion keeps observations available to other comparisons.
+- **Evaluation.** These full-archive numbers describe the past. They cannot demonstrate predictive value. For later evaluation, split chronologically by whole race, fit any selection rule only on each training split, and compare retained and reduced feature sets on later races.

@@ -1,0 +1,25 @@
+feature_a,feature_b,group_a,group_b,valid_count,missing_count,status,pearson,spearman,abs_pearson,abs_spearman,pearson_class,spearman_class,potential_redundancy,method_gap,large_method_gap
+avg_points_last_5,avg_finish_last_5,driver_form,driver_form,2310,34,defined,-0.9104931679457917,-0.945900482356077,0.9104931679457917,0.945900482356077,High,High,True,0.03540731441028533,False
+avg_points_last_5,podiums_last_5,driver_form,driver_form,2310,34,defined,0.9218937408560897,0.807702510556727,0.9218937408560897,0.807702510556727,High,Strong,True,0.11419123029936262,False
+avg_points_last_5,team_avg_points_last_5,driver_form,constructor,2302,42,defined,0.9095767433499535,0.9125804514635394,0.9095767433499535,0.9125804514635394,High,High,True,0.0030037081135858568,False
+avg_points_last_5,median_finish_last_10,driver_form,consistency,2303,41,defined,-0.86791391846128,-0.9079982921477442,0.86791391846128,0.9079982921477442,Strong,High,True,0.040084373686464225,False
+avg_points_last_5,best_finish_last_10,driver_form,consistency,2303,41,defined,-0.7756498450288037,-0.9108501530976636,0.7756498450288037,0.9108501530976636,Strong,High,True,0.13520030806885985,False
+avg_finish_last_5,team_avg_finish_last_5,driver_form,constructor,2302,42,defined,0.9064957610148324,0.9054698087263127,0.9064957610148324,0.9054698087263127,High,High,True,0.0010259522885197603,False
+team_avg_points_last_5,team_avg_finish_last_5,constructor,constructor,2316,28,defined,-0.9320002229467382,-0.9612914384943121,0.9320002229467382,0.9612914384943121,High,Very high,True,0.029291215547573857,False
+team_avg_points_last_5,team_podiums_last_5,constructor,constructor,2316,28,defined,0.9433741045250844,0.8766990709024578,0.9433741045250844,0.8766990709024578,High,Strong,True,0.06667503362262661,False
+circuit_avg_finish,circuit_avg_points,circuit,circuit,1554,790,defined,-0.8690316251500785,-0.9286574779102368,0.8690316251500785,0.9286574779102368,Strong,High,True,0.059625852760158304,False
+team_circuit_avg_points,team_circuit_avg_finish,circuit,circuit,1624,720,defined,-0.9067406988305785,-0.9398817354804672,0.9067406988305785,0.9398817354804672,High,High,True,0.033141036649888655,False
+driver_dnf_rate_last_10,driver_finish_rate_last_10,reliability,reliability,2310,34,defined,-0.9874941708274391,-0.9763919553120288,0.9874941708274391,0.9763919553120288,Very high,Very high,True,0.011102215515410241,False
+consecutive_finishes,races_since_last_dnf,reliability,reliability,2175,169,defined,0.9753053545007596,0.973079031235189,0.9753053545007596,0.973079031235189,Very high,Very high,True,0.0022263232655705956,False
+avg_grid_last_5,avg_grid_last_10,grid,grid,2310,34,defined,0.9616504249587636,0.9580904678565043,0.9616504249587636,0.9580904678565043,Very high,Very high,True,0.0035599571022593146,False
+avg_grid_last_5,best_grid_last_5,grid,grid,2310,34,defined,0.9040059369715392,0.916282265522281,0.9040059369715392,0.916282265522281,High,High,True,0.012276328550741789,False
+avg_grid_last_5,top_10_grid_rate_last_10,grid,grid,2310,34,defined,-0.9172210048591102,-0.9199159788624193,0.9172210048591102,0.9199159788624193,High,High,True,0.002694974003309092,False
+avg_grid_last_10,top_10_grid_rate_last_10,grid,grid,2310,34,defined,-0.9530179437896245,-0.9577022504198336,0.9530179437896245,0.9577022504198336,Very high,Very high,True,0.004684306630209134,False
+avg_grid_last_10,median_finish_last_10,grid,consistency,2303,41,defined,0.9228740618039464,0.9118227257266468,0.9228740618039464,0.9118227257266468,High,High,True,0.011051336077299578,False
+grid_prior_valid_count,teammate_grid_comparison_count,grid,teammate,2344,0,defined,0.9887347341522505,0.8827904309080279,0.9887347341522505,0.8827904309080279,Very high,Strong,True,0.10594430324422266,False
+racecraft_prior_valid_count,consistency_prior_valid_count,racecraft,consistency,2344,0,defined,0.99414659754673,0.9873745567296484,0.99414659754673,0.9873745567296484,Very high,Very high,True,0.006772040817081604,False
+teammate_win_rate_last_10,teammate_avg_finish_gap_last_10,teammate,teammate,2300,44,defined,0.8834602862711102,0.9136543361796543,0.8834602862711102,0.9136543361796543,Strong,High,True,0.03019404990854413,False
+teammate_grid_win_rate_last_10,teammate_avg_grid_gap_last_10,teammate,teammate,2310,34,defined,0.88218034625084,0.9106806526588236,0.88218034625084,0.9106806526588236,Strong,High,True,0.028500306407983622,False
+finish_std_last_10,finish_range_last_10,consistency,consistency,2260,84,defined,0.952992210240506,0.9550931799390667,0.952992210240506,0.9550931799390667,Very high,Very high,True,0.002100969698560773,False
+finish_std_last_10,avg_absolute_finish_deviation_last_10,consistency,consistency,2260,84,defined,0.9621127346394862,0.9701846005552882,0.9621127346394862,0.9701846005552882,Very high,Very high,True,0.008071865915802001,False
+points_std_last_10,best_finish_last_10,consistency,consistency,2276,68,defined,-0.9191100674796961,-0.971578688762941,0.9191100674796961,0.971578688762941,High,Very high,True,0.05246862128324481,False
