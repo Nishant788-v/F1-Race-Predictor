@@ -1,0 +1,4 @@
+*.png binary
+*.svg text eol=lf
+feature_labels.csv text eol=lf
+visualization_metadata.json text eol=lf

@@ -1,0 +1,54 @@
+{
+  "features": 68,
+  "flagged": 24,
+  "group_boundaries": [
+    0,
+    5,
+    11,
+    22,
+    31,
+    40,
+    50,
+    58,
+    68
+  ],
+  "group_scale": [
+    0,
+    1
+  ],
+  "minimum": 30,
+  "output_sha256": {
+    "feature_labels.csv": "c8be16b66f53f5c98af18f89b821e1273935daae07d8d99b46d2bd184114b69c",
+    "feature_redundancy.png": "17ba82752e55ec3b443dfd6ab8afcdd1b5db81ab895be8e200ac2c57a0b952f2",
+    "observation_coverage.png": "2a206c02d4d76592d128d6119195310a58203b8976035d9aab2369f29de214f9",
+    "pearson_group_heatmap.png": "598f2a939fd2466631202074b2f8c9b172969f69284826413d54bef7e9a9039c",
+    "pearson_heatmap.png": "22dee8ff0b708d145887267904e4725387eb1961acfd68d283b5c3b7ed3bbf23",
+    "pearson_heatmap.svg": "70bb91d3f3fe6bbf9644140ebf2422fd3fed096f300e09d297d78783682e6234",
+    "spearman_group_heatmap.png": "91c20e11b1affa2da2bf00add1ffb2808f2fe16d43b98d58ebaed0de14a30a2c",
+    "spearman_heatmap.png": "3c4ead666d6c526b009cdf9045b2f45b1ee94a9c703e3c3fd319cf93c6a6009e",
+    "spearman_heatmap.svg": "eb5623be62f812b7eaeaad02e62d6cd86b7954f164b4bbdf5db09b332c8126b8",
+    "strongest_absolute_correlations.png": "73cd8a3c418d75cfb03b45ec554131ab8603568e1216d8a503bcac53a657aa77",
+    "strongest_negative_correlations.png": "b9f96b0f4db5a16573ca01183894bbaee73e6dfcdfc4c47d854fb0ddf41c2194",
+    "strongest_positive_correlations.png": "c4d977616613636e1b17ea3dbf745634f02cea06a01fbd77b51e5e67308afd60"
+  },
+  "pairs": 2278,
+  "ranking_method": "pearson",
+  "records": 2344,
+  "schema_version": "0.6.9",
+  "signed_scale": [
+    -1,
+    1
+  ],
+  "source_sha256": {
+    "correlation_metadata.json": "00b0f1acc5345ffed3e3721b42b9c659d37c573f325789bd86ae68a309074614",
+    "correlation_observation_counts.csv": "4e70d8ad3f6db17dfbb6dec1271ad1559cab7492b0c3e5e693b43b7885994fce",
+    "feature_correlation_pairs.csv": "eb7a707719841b5e1ebd694dbc2c21d071cb593adb98d1ba0314d5b5438b6d47",
+    "feature_group_correlations.csv": "f1a7bcb1a16c5a376fc9a2f61186ae512bc1e04dd7af5dc887fc34d688e8bc6c",
+    "highly_correlated_features.csv": "620d94ef482609693e745d4a7a86b32e3fdc97c030ee5242dd4d05ecba72c8c0",
+    "pearson_correlation_matrix.csv": "893b7ada07e19ec98b97696acc9c4051c3320da6269184e513a19aecb4413b7c",
+    "spearman_correlation_matrix.csv": "c553bfb4dd9ba17ff60e13fd27b19f8f11157c79c2644b295a485821ede7bb92",
+    "undefined_correlation_pairs.csv": "1fb970e5fa6bd3fd0e59f4f713a6b2b237868060699fb4457554e06a6c64f7f9"
+  },
+  "threshold": 0.9,
+  "undefined": 4
+}
