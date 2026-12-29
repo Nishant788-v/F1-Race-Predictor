@@ -37,6 +37,16 @@ python scripts/build_teammate_features.py --team mclaren --season 2025
 python scripts/build_consistency_features.py --driver leclerc --season 2025
 ```
 
+## Pre-race feature visualizations
+
+Explore 68 features from 2,344 driver results across 115 Grands Prix. The chart compares average correlation magnitude across eight groups. Its diagonal compares distinct features within each group.
+
+![Mean absolute Pearson correlations across PodiumPredict feature groups](data/visualizations/pearson_group_heatmap.png)
+
+[Chart gallery and interpretation](data/visualizations/README.md) · [Strongest signed pairs](data/visualizations/strongest_absolute_correlations.png) · [Offline correlation explorer](data/visualizations/correlation_explorer.html)
+
+Download the HTML file and open it locally to switch methods, search features and inspect exact values. No server is required.
+
 ## Project Vision
 
 This project is an incremental C++ and Python application aimed at building a Formula 1 race outcome prediction and strategy simulation system. The long-term objective is to predict race outcomes using driver performance, constructor strength, circuit characteristics, historical race results, weather conditions, tyre compounds, pit-stop strategies, qualifying performance, and reliability/DNFs.
