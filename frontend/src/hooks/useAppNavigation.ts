@@ -12,6 +12,9 @@ export function routeFromHash(hash: string): AppRoute {
   const segments = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   const page = segments[0] as PageId;
   if (!VALID_PAGES.has(page)) return { page: "overview" };
+  if (page === "results" && segments.length === 2 && /^\d+$/.test(segments[1])) {
+    return { page, round: Number(segments[1]) };
+  }
   if (page === "drivers" && segments.length > 1) {
     if (segments.length === 2 && /^\d+$/.test(segments[1])) {
       return { page, driverNumber: Number(segments[1]) };
@@ -39,6 +42,7 @@ function routeFromLocation() {
 
 export function hashForRoute(route: AppRoute) {
   if (route.invalidPath) return `#/${route.page}/${route.invalidPath}`;
+  if (route.page === "results" && route.round !== undefined) return `#/results/${route.round}`;
   if (route.page === "drivers" && route.driverNumber !== undefined) return `#/drivers/${route.driverNumber}`;
   if (route.page === "teams" && route.teamId) return `#/teams/${encodeURIComponent(route.teamId)}`;
   if (route.page === "circuits" && route.circuitId !== undefined) return `#/circuits/${route.circuitId}`;
@@ -77,6 +81,7 @@ export function useAppNavigation() {
 
   const navigateRoute = useCallback((nextRoute: AppRoute, replace = false) => {
     const nextHash = hashForRoute(nextRoute);
+    window.scrollTo({ top: 0, behavior: "instant" });
     if (nextHash === hashForRoute(route)) return;
     const currentState = window.history.state as PodiumHistoryState | null;
     const nextState: PodiumHistoryState = {
@@ -87,7 +92,6 @@ export function useAppNavigation() {
     else window.history.pushState(nextState, "", nextHash);
     lastDepth.current = nextState.depth ?? 0;
     setRoute(nextRoute);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }, [route]);
 
   const navigate = useCallback((page: PageId, replace = false) => navigateRoute({ page }, replace), [navigateRoute]);

@@ -55,7 +55,7 @@ function Route({ route, onNavigateRoute }: PageRouterProps) {
     case "calendar":
       return <CalendarPage />;
     case "results":
-      return <ResultsPage />;
+      return <ResultsPage selectedRound={route.round} onSelect={(round) => onNavigateRoute({ page: "results", round })} />;
     case "what-if":
       return <WhatIfPage />;
     case "comparison":
@@ -65,7 +65,7 @@ function Route({ route, onNavigateRoute }: PageRouterProps) {
     case "data-management":
       return <DataManagementPage />;
     default:
-      return <DashboardPage onNavigateRoute={onNavigateRoute} />;
+      return <DashboardPage />;
   }
 }
 
