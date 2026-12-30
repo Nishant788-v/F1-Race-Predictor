@@ -11,7 +11,7 @@ const TeamProfilePage = lazy(() => import("./ProfilePages").then((module) => ({ 
 const CircuitProfilePage = lazy(() => import("./ProfilePages").then((module) => ({ default: module.CircuitProfilePage })));
 const NotFoundProfile = lazy(() => import("./ProfilePages").then((module) => ({ default: module.NotFoundProfile })));
 const CalendarPage = lazy(() => import("./RacePages").then((module) => ({ default: module.CalendarPage })));
-const ResultsPage = lazy(() => import("./RacePages").then((module) => ({ default: module.ResultsPage })));
+const ResultsPage = lazy(() => import("./ResultsPage").then((module) => ({ default: module.ResultsPage })));
 const WhatIfPage = lazy(() => import("./FuturePages").then((module) => ({ default: module.WhatIfPage })));
 const ComparisonPage = lazy(() => import("./FuturePages").then((module) => ({ default: module.ComparisonPage })));
 const AnalyticsPage = lazy(() => import("./FuturePages").then((module) => ({ default: module.AnalyticsPage })));
@@ -25,9 +25,9 @@ type PageRouterProps = {
 function Route({ route, onNavigateRoute }: PageRouterProps) {
   switch (route.page) {
     case "driver-standings":
-      return <StandingsPage kind="drivers" onNavigateRoute={onNavigateRoute} />;
+      return <StandingsPage key="drivers" kind="drivers" />;
     case "constructor-standings":
-      return <StandingsPage kind="constructors" onNavigateRoute={onNavigateRoute} />;
+      return <StandingsPage key="constructors" kind="constructors" />;
     case "drivers":
       if (route.invalidPath) {
         return <NotFoundProfile label="Driver" onNavigateRoute={onNavigateRoute} />;

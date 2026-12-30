@@ -34,6 +34,7 @@ type AppShellProps = {
 
 export function AppShell({ currentPage, onGoBack, onReplayIntro, theme, onToggleTheme, children }: AppShellProps) {
   const home = currentPage === "overview";
+  const competition = ["driver-standings", "constructor-standings", "results"].includes(currentPage);
   const [scrolled, setScrolled] = useState(() => window.scrollY > 24);
   const [expanded, setExpanded] = useState(false);
   const disclosure = useRef<HTMLDivElement>(null);
@@ -79,7 +80,8 @@ export function AppShell({ currentPage, onGoBack, onReplayIntro, theme, onToggle
   }, [expanded]);
 
   const link = (page: PageId, label = labels[page]) => (
-    <a key={page} href={`#/${page}`} aria-current={page === currentPage ? "page" : undefined}>{label}</a>
+    <a key={page} href={`#/${page}`} aria-current={page === currentPage ? "page" : undefined}
+      className={label === "Standings" && currentPage === "constructor-standings" ? "pp-current" : undefined}>{label}</a>
   );
   const actions = <>
     {more.map((page) => link(page))}
@@ -100,7 +102,7 @@ export function AppShell({ currentPage, onGoBack, onReplayIntro, theme, onToggle
           {primary.map((page) => link(page, page === "driver-standings" ? "Standings" : labels[page]))}
           <div ref={disclosure}>
             <button ref={trigger} aria-expanded={expanded} aria-controls="pp-more"
-              className={more.includes(currentPage) ? "pp-current" : ""} onClick={() => setExpanded(!expanded)}>
+              className={more.includes(currentPage) && currentPage !== "constructor-standings" ? "pp-current" : ""} onClick={() => setExpanded(!expanded)}>
               More <ChevronDown size={14} aria-hidden="true" />
             </button>
             <div id="pp-more" className="pp-options" hidden={!expanded} onClick={() => {
@@ -126,8 +128,8 @@ export function AppShell({ currentPage, onGoBack, onReplayIntro, theme, onToggle
         </div>
       </dialog>
     </header>
-    <main id="main" tabIndex={-1} className={home ? "pp-home" : "content-shell"}>
-      {home ? children : <>
+    <main id="main" tabIndex={-1} className={home ? "pp-home" : competition ? "pp-competition" : "content-shell"}>
+      {home || competition ? children : <>
         <div className="section-crumb">Formula 1 data <span>/</span> {labels[currentPage]}</div>
         <div className="page-content">{children}</div>
       </>}

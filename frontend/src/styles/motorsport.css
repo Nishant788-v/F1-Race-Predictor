@@ -28,20 +28,20 @@
   --race-nav-height: 92px;
   scroll-padding-top: calc(var(--race-nav-height) + 12px);
 }
-:root[data-theme="light"] .pp-home {
+:root[data-theme="light"] :is(.pp-home, .pp-competition) {
   --race-bg: #fafafc;
   --race-text: #12141b;
   --race-muted: #545861;
   --race-line: #c8cbd2;
   --race-accent: #b42016;
 }
-.pp-header, .pp-home, .pp-footer, #pp-drawer {
+.pp-header, .pp-home, .pp-competition, .pp-footer, #pp-drawer {
   color: var(--race-text);
   background: var(--race-bg);
   font: 400 16px/1.5 "Space Grotesk", Arial, sans-serif;
 }
 .pp-wrap { width: min(89%, 1320px); margin-inline: auto; }
-:is(.pp-header, .pp-home, .pp-footer) :focus-visible { outline: 3px solid var(--race-accent); outline-offset: 3px; }
+:is(.pp-header, .pp-home, .pp-competition, .pp-footer) :focus-visible { outline: 3px solid var(--race-accent); outline-offset: 3px; }
 .pp-skip { position: fixed; top: -100px; left: 12px; background: white; color: black; padding: 10px; z-index: 60; }
 .pp-skip:focus { top: 12px; }
 #main:focus { outline: none; }
@@ -79,7 +79,7 @@
   transform: scaleX(0);
   transition: transform .18s;
 }
-.pp-primary > :is(a:hover, a[aria-current])::after, .pp-primary > div > :is(button:hover, .pp-current, [aria-expanded=true])::after {
+.pp-primary > :is(a:hover, a[aria-current], .pp-current)::after, .pp-primary > div > :is(button:hover, .pp-current, [aria-expanded=true])::after {
   transform: scaleX(1);
 }
 .pp-season { color: #d9dce6; font: 700 14px/1.35 "Space Grotesk", sans-serif; letter-spacing: .11em; white-space: nowrap; }
