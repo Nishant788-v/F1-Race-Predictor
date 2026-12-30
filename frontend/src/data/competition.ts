@@ -28,14 +28,16 @@ function resultStatus(status: string) {
   return status || "Unknown";
 }
 
-export function classifyRace(entries: readonly ResultRow[]) {
+export function classifyRace<T extends ResultRow>(entries: readonly T[]) {
   const rows = [...entries].sort((a, b) => a.position - b.position).map((entry) => {
     const state = resultStatus(entry.status);
     const finished = (state === "Finished" || state === "Lapped") &&
       Number.isInteger(entry.position) && entry.position > 0;
     const gridSlot = Number.isInteger(entry.grid) && entry.grid >= 1 && entry.grid <= entries.length
       ? entry.grid : null;
-    const change = finished && gridSlot !== null ? gridSlot - entry.position : null;
+    // Historical classifications can mark a lapped car with a non-numeric result.
+    const classified = !("positionText" in entry) || /^\d+$/.test(String(entry.positionText));
+    const change = finished && classified && gridSlot !== null ? gridSlot - entry.position : null;
     return { ...entry, state, finished, gridSlot, change };
   });
   const scores = new Map<string, number>();

@@ -106,7 +106,7 @@ export type CurrentConstructor = ConstructorStanding & {
 
 type CsvRecord = Record<string, string>;
 
-function parseCsv(raw: string): CsvRecord[] {
+export function parseCsv(raw: string): CsvRecord[] {
   const rows: string[][] = [];
   let field = "";
   let row: string[] = [];
