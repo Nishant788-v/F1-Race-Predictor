@@ -1,31 +1,30 @@
-import { ArrowLeft, ChevronDown, Menu, Moon, Sun, UserRound, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import { currentSeason, updateMetadata } from "../data/projectData";
 import type { Theme } from "../hooks/useTheme";
-import type { PageDefinition, PageId } from "../types";
+import type { PageId } from "../types";
+import { SiteFooter } from "./SiteFooter";
 
-export const pages: PageDefinition[] = [
-  { id: "overview", label: "Home", description: "Race archive and season context" },
-  { id: "calendar", label: "Schedule", description: "Scheduled Grand Prix calendar" },
-  { id: "results", label: "Results", description: "Completed-race classifications" },
-  { id: "driver-standings", label: "Driver standings", description: "Generated Jolpica standings snapshot" },
-  { id: "constructor-standings", label: "Constructor standings", description: "Generated constructor snapshot" },
-  { id: "drivers", label: "Drivers", description: "Current season driver directory" },
-  { id: "teams", label: "Teams", description: "Current constructor directory" },
-  { id: "circuits", label: "Circuits", description: "Local circuit dataset" },
-  { id: "analytics", label: "Analytics", description: "Available championship views" },
-  { id: "what-if", label: "What-if predictor", description: "Planned prediction interface" },
-  { id: "comparison", label: "Driver comparison", description: "Actual snapshot metrics" },
-  { id: "data-management", label: "Data management", description: "Jolpica update status" },
-];
+const labels: Record<PageId, string> = {
+  overview: "Home", "driver-standings": "Driver standings", "constructor-standings": "Constructor standings",
+  drivers: "Drivers", teams: "Teams", circuits: "Circuits", calendar: "Calendar", results: "Results",
+  analytics: "Analytics", comparison: "Driver comparison", "data-management": "Data status", "what-if": "What-if (planned)",
+};
+const primary: PageId[] = ["overview", "driver-standings", "drivers", "teams", "circuits", "calendar", "results"];
+const more: PageId[] = ["constructor-standings", "comparison", "analytics", "data-management", "what-if"];
 
-const standingsPages: PageId[] = ["driver-standings", "constructor-standings"];
-const explorePages: PageId[] = ["drivers", "teams", "circuits"];
-const mobileDiscoverPages: PageId[] = [...explorePages, "analytics", "what-if", "comparison", "data-management"];
+export function Brand() {
+  return <a href="#/overview" className="pp-brand" aria-label="PodiumPredict home">
+    <svg aria-hidden="true" viewBox="0 0 59 36">
+      <path fill="currentColor" d="M1 34 13 2h25L34 12H20l-8 22zm17 0 6-16h14l3-8h14l-7 18H32l-2 6z" />
+    </svg>
+    PodiumPredict
+  </a>;
+}
 
 type AppShellProps = {
   currentPage: PageId;
-  onNavigate: (page: PageId) => void;
   onGoBack: () => void;
   onReplayIntro: () => void;
   theme: Theme;
@@ -33,85 +32,106 @@ type AppShellProps = {
   children: ReactNode;
 };
 
-export function AppShell({ currentPage, onNavigate, onGoBack, onReplayIntro, theme, onToggleTheme, children }: AppShellProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [openMenu, setOpenMenu] = useState<"standings" | "explore" | null>(null);
-  const standingsMenuRef = useRef<HTMLDivElement | null>(null);
-  const exploreMenuRef = useRef<HTMLDivElement | null>(null);
+export function AppShell({ currentPage, onGoBack, onReplayIntro, theme, onToggleTheme, children }: AppShellProps) {
+  const home = currentPage === "overview";
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 24);
+  const [expanded, setExpanded] = useState(false);
+  const disclosure = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const mobile = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (!openMenu) return;
+    const scroll = () => setScrolled(window.scrollY > 24);
+    const desktop = window.matchMedia("(min-width: 941px)");
+    const close = () => {
+      mobile.current?.close();
+      setExpanded(false);
+    };
+    window.addEventListener("scroll", scroll, { passive: true });
+    window.addEventListener("popstate", close);
+    desktop.addEventListener("change", close);
+    return () => {
+      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("popstate", close);
+      desktop.removeEventListener("change", close);
+    };
+  }, []);
 
-    const handleOutsidePointer = (event: PointerEvent) => {
-      const target = event.target as Node | null;
-      if (
-        target &&
-        !standingsMenuRef.current?.contains(target) &&
-        !exploreMenuRef.current?.contains(target)
-      ) {
-        setOpenMenu(null);
+  useEffect(() => {
+    if (!expanded) return;
+    const outside = (event: Event) => {
+      if (!disclosure.current?.contains(event.target as Node)) setExpanded(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setExpanded(false);
+        trigger.current?.focus();
       }
     };
-
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenMenu(null);
-    };
-
-    document.addEventListener("pointerdown", handleOutsidePointer);
-    document.addEventListener("keydown", handleEscape);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
     return () => {
-      document.removeEventListener("pointerdown", handleOutsidePointer);
-      document.removeEventListener("keydown", handleEscape);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
     };
-  }, [openMenu]);
+  }, [expanded]);
 
-  const navigate = (page: PageId) => {
-    onNavigate(page);
-    setOpenMenu(null);
-    setMobileOpen(false);
-  };
-  const isActive = (page: PageId) => currentPage === page;
-  const groupActive = (items: PageId[]) => items.includes(currentPage);
-  const link = (page: PageId, mobile = false) => <button key={page} type="button" onClick={() => navigate(page)} className={`${mobile ? "mobile-nav-link" : "nav-link"} ${isActive(page) ? "nav-active" : ""}`} aria-current={isActive(page) ? "page" : undefined}>{pages.find((entry) => entry.id === page)?.label}{page === "what-if" ? <em>Coming soon</em> : null}</button>;
-
-  return (
-    <div className="site-shell">
-      <header className="site-header">
-        <button className="brand-lockup" type="button" onClick={() => navigate("overview")} aria-label="PodiumPredict home">
-          <span className="brand-mark">P</span>
-          <span className="brand-type"><strong>PODIUM</strong><b>PREDICT</b><small>RACE INTELLIGENCE</small></span>
-        </button>
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          {link("overview")}{link("calendar")}{link("results")}
-          <div className="nav-menu-wrap" ref={standingsMenuRef}>
-            <button type="button" className={`nav-link ${groupActive(standingsPages) ? "nav-active" : ""}`} onClick={() => setOpenMenu((menu) => menu === "standings" ? null : "standings")} aria-expanded={openMenu === "standings"}>Standings <ChevronDown size={14} /></button>
-            {openMenu === "standings" ? <div className="nav-popover">{standingsPages.map((page) => link(page))}</div> : null}
-          </div>
-          <div className="nav-menu-wrap" ref={exploreMenuRef}>
-            <button type="button" className={`nav-link ${groupActive(explorePages) ? "nav-active" : ""}`} onClick={() => setOpenMenu((menu) => menu === "explore" ? null : "explore")} aria-expanded={openMenu === "explore"}>Explore <ChevronDown size={14} /></button>
-            {openMenu === "explore" ? <div className="nav-popover">{explorePages.map((page) => link(page))}</div> : null}
-          </div>
-          {link("analytics")}{link("what-if")}
-        </nav>
-        <div className="site-actions">
-          <button className="theme-toggle" type="button" onClick={onToggleTheme} aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`} title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}>{theme === "light" ? <Moon size={16} /> : <Sun size={16} />}</button>
-          <span className="account-entry" title="Account features are planned, not available yet"><UserRound size={16} /> <span>Login</span><small>Coming soon</small></span>
-          <button className="header-back" type="button" onClick={onGoBack}><ArrowLeft size={16} /> Back</button>
-          <button className="mobile-menu" type="button" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu size={20} /></button>
-        </div>
-      </header>
-      {mobileOpen ? <button className="nav-backdrop" aria-label="Close navigation" onClick={() => setMobileOpen(false)} /> : null}
-      <aside className={`main-nav ${mobileOpen ? "main-nav-open" : ""}`} aria-label="Mobile navigation">
-        <div className="mobile-nav-head"><span>Explore PodiumPredict</span><button className="mobile-close" type="button" onClick={() => setMobileOpen(false)} aria-label="Close navigation"><X size={20} /></button></div>
-        <p>Race centre</p>{(["overview", "calendar", "results"] as PageId[]).map((page) => link(page, true))}
-        <p>Championship</p>{standingsPages.map((page) => link(page, true))}
-        <p>Discover</p>{mobileDiscoverPages.map((page) => link(page, true))}
-        <button className="mobile-replay" type="button" onClick={() => { onReplayIntro(); setMobileOpen(false); }}>Replay cinematic intro</button>
-      </aside>
-      <main className="content-shell">
-        <div className="section-crumb">Formula 1 data <span>/</span> {pages.find((page) => page.id === currentPage)?.label}</div>
-        <div className="page-content">{children}</div>
-      </main>
-    </div>
+  const link = (page: PageId, label = labels[page]) => (
+    <a key={page} href={`#/${page}`} aria-current={page === currentPage ? "page" : undefined}>{label}</a>
   );
+  const actions = <>
+    {more.map((page) => link(page))}
+    <button onClick={onToggleTheme}>Switch to {theme === "light" ? "dark" : "light"} theme</button>
+    <button onClick={onReplayIntro}>Replay intro</button>
+    <button onClick={onGoBack}>Go back</button>
+  </>;
+
+  return <div className="site-shell">
+    <a className="pp-skip" href="#main" onClick={(event) => {
+      event.preventDefault();
+      document.getElementById("main")?.focus();
+    }}>Skip to content</a>
+    <header className={`pp-header ${home ? "pp-overlay" : ""} ${!home || scrolled ? "pp-solid" : ""}`}>
+      <div className="pp-wrap pp-bar">
+        <Brand />
+        <nav className="pp-primary" aria-label="Main">
+          {primary.map((page) => link(page, page === "driver-standings" ? "Standings" : labels[page]))}
+          <div ref={disclosure}>
+            <button ref={trigger} aria-expanded={expanded} aria-controls="pp-more"
+              className={more.includes(currentPage) ? "pp-current" : ""} onClick={() => setExpanded(!expanded)}>
+              More <ChevronDown size={14} aria-hidden="true" />
+            </button>
+            <div id="pp-more" className="pp-options" hidden={!expanded} onClick={() => {
+              setExpanded(false);
+              trigger.current?.focus();
+            }}>{actions}</div>
+          </div>
+        </nav>
+        <a className="pp-season" href="#/data-management">{currentSeason} <span>/</span> R{updateMetadata.round}</a>
+        <button className="pp-menu" aria-haspopup="dialog" aria-controls="pp-drawer"
+          onClick={() => mobile.current?.showModal()}>Menu <Menu size={20} /></button>
+      </div>
+      <dialog ref={mobile} id="pp-drawer" aria-label="Site navigation"
+        onClick={(event) => {
+          if (event.target === mobile.current || (event.target as Element).closest("button,a")) mobile.current?.close();
+        }}>
+        <div className="pp-drawer-inner">
+          <div className="pp-bar"><Brand /><button aria-label="Close navigation"><X /></button></div>
+          <nav className="pp-options" aria-label="Mobile">
+            {primary.map((page) => link(page))}
+            {actions}
+          </nav>
+        </div>
+      </dialog>
+    </header>
+    <main id="main" tabIndex={-1} className={home ? "pp-home" : "content-shell"}>
+      {home ? children : <>
+        <div className="section-crumb">Formula 1 data <span>/</span> {labels[currentPage]}</div>
+        <div className="page-content">{children}</div>
+      </>}
+    </main>
+    <SiteFooter brand={<Brand />} links={primary.concat(more).map((page) => link(page))} />
+  </div>;
 }

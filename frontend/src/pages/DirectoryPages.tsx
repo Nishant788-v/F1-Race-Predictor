@@ -122,19 +122,11 @@ export function DriversPage({ onNavigateRoute }: DirectoryNavigationProps) {
           <div className="driver-grid">
             {filtered.map((driver) => (
               <article className="driver-card editorial-driver-card" key={`${driver.number}-${driver.driver_name}`}>
-                <a
-                  href={`#/drivers/${driver.number}`}
-                  className="driver-card-media-link"
-                  aria-label={`Open ${driver.driver_name} profile`}
-                  onClick={(event) => {
-                    if (onNavigateRoute) {
-                      event.preventDefault();
-                      openDriver(driver.number);
-                    }
-                  }}
-                >
+                  <div className="driver-card-media-link">
                   <DriverPortrait name={driver.driver_name} number={driver.number} />
-                </a>
+                    <a className="pp-portrait-link" href={`#/drivers/${driver.number}`}
+                      aria-label={`Open ${driver.driver_name} profile`} />
+                  </div>
                 <div className="driver-card-content">
                   <div className="driver-card-top">
                     <span>P{driver.position} · #{driver.number}</span>

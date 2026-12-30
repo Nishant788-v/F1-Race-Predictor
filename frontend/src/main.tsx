@@ -7,16 +7,17 @@ import { useTheme } from "./hooks/useTheme";
 import { AppShell } from "./layouts/AppShell";
 import { PageRouter } from "./pages/PageRouter";
 import "./styles/index.css";
+import "./styles/motorsport.css";
 
 function App() {
-  const { route, page, navigate, navigateRoute, goBack } = useAppNavigation();
+  const { route, page, navigateRoute, goBack } = useAppNavigation();
   const { showIntro, dismissIntro, replayIntro } = useIntro();
   const { theme, toggleTheme } = useTheme();
 
   if (showIntro) return <IntroScreen onEnter={dismissIntro} />;
 
   return (
-    <AppShell currentPage={page} onNavigate={navigate} onGoBack={goBack} onReplayIntro={replayIntro} theme={theme} onToggleTheme={toggleTheme}>
+    <AppShell currentPage={page} onGoBack={goBack} onReplayIntro={replayIntro} theme={theme} onToggleTheme={toggleTheme}>
       <PageRouter route={route} onNavigateRoute={navigateRoute} />
     </AppShell>
   );
