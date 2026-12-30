@@ -248,18 +248,21 @@ const resultModules = import.meta.glob<string>(
   { eager: true, query: "?raw", import: "default" },
 );
 
+// Zero laps or points are meaningful. Keep an absent result cell distinguishable.
+const resultNumber = (value: string) => value?.trim() ? Number(value) : Number.NaN;
+
 export const resultsByRound: Record<number, ResultRow[]> = Object.fromEntries(
   Object.entries(resultModules).map(([path, raw]) => {
     const match = path.match(/round_(\d+)_results\.csv$/);
     const rows = parseCsv(raw).map((row) => ({
-      position: number(row.position),
-      number: number(row.number),
+      position: resultNumber(row.position),
+      number: resultNumber(row.number),
       driver_name: row.driver_name,
       team: row.team,
-      grid: number(row.grid),
-      laps: number(row.laps),
+      grid: resultNumber(row.grid),
+      laps: resultNumber(row.laps),
       status: row.status,
-      points: number(row.points),
+      points: resultNumber(row.points),
       time: row.time,
     }));
     return [number(match?.[1] ?? "0"), rows];
