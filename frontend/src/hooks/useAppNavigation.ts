@@ -12,9 +12,14 @@ export function routeFromHash(hash: string): AppRoute {
   const segments = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   const page = segments[0] as PageId;
   if (!VALID_PAGES.has(page)) return { page: "overview" };
+  if (page === "calendar" && segments.length === 2) return { page, season: segments[1] };
+  if (page === "results" && segments.length === 3 && /^\d{4}$/.test(segments[1]) && /^\d+$/.test(segments[2])) {
+    return { page, season: segments[1], round: Number(segments[2]) };
+  }
   if (page === "results" && segments.length === 2 && /^\d+$/.test(segments[1])) {
     return { page, round: Number(segments[1]) };
   }
+  if (page === "results" && segments.length > 1) return { page, invalidPath: segments.slice(1).join("/") };
   if ((page === "drivers" || page === "comparison") && segments.length > 1) {
     if (segments.length === 2 && /^\d+$/.test(segments[1])) {
       return { page, driverNumber: Number(segments[1]) };
@@ -28,6 +33,10 @@ export function routeFromHash(hash: string): AppRoute {
     return { page, invalidPath: segments.slice(1).join("/") };
   }
   if (page === "circuits" && segments.length > 1) {
+    const showHistory = segments.length === 4 && segments[3] === "history";
+    if ((segments.length === 3 || showHistory) && /^\d+$/.test(segments[1]) && /^\d{4}$/.test(segments[2])) {
+      return { page, circuitId: Number(segments[1]), season: segments[2], showHistory };
+    }
     if (segments.length === 2 && /^\d+$/.test(segments[1])) {
       return { page, circuitId: Number(segments[1]) };
     }
@@ -42,10 +51,13 @@ function routeFromLocation() {
 
 export function hashForRoute(route: AppRoute) {
   if (route.invalidPath) return `#/${route.page}/${route.invalidPath}`;
-  if (route.page === "results" && route.round !== undefined) return `#/results/${route.round}`;
+  if (route.page === "calendar" && route.season) return `#/calendar/${route.season}`;
+  if (route.page === "results" && route.round !== undefined) {
+    return route.season ? `#/results/${route.season}/${route.round}` : `#/results/${route.round}`;
+  }
   if ((route.page === "drivers" || route.page === "comparison") && route.driverNumber !== undefined) return `#/${route.page}/${route.driverNumber}`;
   if (route.page === "teams" && route.teamId) return `#/teams/${encodeURIComponent(route.teamId)}`;
-  if (route.page === "circuits" && route.circuitId !== undefined) return `#/circuits/${route.circuitId}`;
+  if (route.page === "circuits" && route.circuitId !== undefined) return `#/circuits/${route.circuitId}${route.season ? "/" + route.season : ""}${route.showHistory ? "/history" : ""}`;
   return `#/${route.page}`;
 }
 

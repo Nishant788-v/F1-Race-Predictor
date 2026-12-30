@@ -22,7 +22,9 @@ export type AppRoute = {
   page: PageId;
   driverNumber?: number;
   teamId?: string;
+  season?: string;
   round?: number;
   circuitId?: number;
+  showHistory?: boolean;
   invalidPath?: string;
 };

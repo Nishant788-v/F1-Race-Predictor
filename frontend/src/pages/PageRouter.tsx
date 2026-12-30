@@ -8,7 +8,7 @@ const CircuitsPage = lazy(() => import("./DirectoryPages").then((module) => ({ d
 const TeamsPage = lazy(() => import("./TeamsPage").then((module) => ({ default: module.TeamsPage })));
 const DriverProfilePage = lazy(() => import("./DriverProfilePage").then((module) => ({ default: module.DriverProfilePage })));
 const TeamProfilePage = lazy(() => import("./TeamProfilePage").then((module) => ({ default: module.TeamProfilePage })));
-const CircuitProfilePage = lazy(() => import("./ProfilePages").then((module) => ({ default: module.CircuitProfilePage })));
+const CircuitProfilePage = lazy(() => import("./CircuitProfilePage").then((module) => ({ default: module.CircuitProfilePage })));
 const NotFoundProfile = lazy(() => import("./ProfilePages").then((module) => ({ default: module.NotFoundProfile })));
 const CalendarPage = lazy(() => import("./RacePages").then((module) => ({ default: module.CalendarPage })));
 const ResultsPage = lazy(() => import("./ResultsPage").then((module) => ({ default: module.ResultsPage })));
@@ -49,13 +49,13 @@ function Route({ route, onNavigateRoute }: PageRouterProps) {
         return <NotFoundProfile label="Circuit" onNavigateRoute={onNavigateRoute} />;
       }
       if (route.circuitId !== undefined) {
-        return <CircuitProfilePage circuitId={route.circuitId} onNavigateRoute={onNavigateRoute} />;
+        return <CircuitProfilePage showHistory={route.showHistory} key={route.circuitId} season={route.season} circuitId={route.circuitId} onNavigateRoute={onNavigateRoute} />;
       }
-      return <CircuitsPage onNavigateRoute={onNavigateRoute} />;
+      return <CircuitsPage />;
     case "calendar":
-      return <CalendarPage />;
+      return <CalendarPage season={route.season} />;
     case "results":
-      return <ResultsPage selectedRound={route.round} onSelect={(round) => onNavigateRoute({ page: "results", round })} />;
+      return <ResultsPage selectedRound={route.invalidPath ? -1 : route.round} season={route.season} />;
     case "what-if":
       return <WhatIfPage />;
     case "comparison":
