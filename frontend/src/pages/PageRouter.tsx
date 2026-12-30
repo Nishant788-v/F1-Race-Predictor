@@ -3,11 +3,11 @@ import type { AppRoute } from "../types";
 
 const DashboardPage = lazy(() => import("./DashboardPage").then((module) => ({ default: module.DashboardPage })));
 const StandingsPage = lazy(() => import("./StandingsPage").then((module) => ({ default: module.StandingsPage })));
-const DriversPage = lazy(() => import("./DirectoryPages").then((module) => ({ default: module.DriversPage })));
+const DriversPage = lazy(() => import("./DriversPage").then((module) => ({ default: module.DriversPage })));
 const CircuitsPage = lazy(() => import("./DirectoryPages").then((module) => ({ default: module.CircuitsPage })));
 const TeamsPage = lazy(() => import("./TeamsPage").then((module) => ({ default: module.TeamsPage })));
-const DriverProfilePage = lazy(() => import("./ProfilePages").then((module) => ({ default: module.DriverProfilePage })));
-const TeamProfilePage = lazy(() => import("./ProfilePages").then((module) => ({ default: module.TeamProfilePage })));
+const DriverProfilePage = lazy(() => import("./DriverProfilePage").then((module) => ({ default: module.DriverProfilePage })));
+const TeamProfilePage = lazy(() => import("./TeamProfilePage").then((module) => ({ default: module.TeamProfilePage })));
 const CircuitProfilePage = lazy(() => import("./ProfilePages").then((module) => ({ default: module.CircuitProfilePage })));
 const NotFoundProfile = lazy(() => import("./ProfilePages").then((module) => ({ default: module.NotFoundProfile })));
 const CalendarPage = lazy(() => import("./RacePages").then((module) => ({ default: module.CalendarPage })));
@@ -35,7 +35,7 @@ function Route({ route, onNavigateRoute }: PageRouterProps) {
       if (route.driverNumber !== undefined) {
         return <DriverProfilePage driverNumber={route.driverNumber} onNavigateRoute={onNavigateRoute} />;
       }
-      return <DriversPage onNavigateRoute={onNavigateRoute} />;
+      return <DriversPage />;
     case "teams":
       if (route.invalidPath) {
         return <NotFoundProfile label="Team" onNavigateRoute={onNavigateRoute} />;
@@ -43,7 +43,7 @@ function Route({ route, onNavigateRoute }: PageRouterProps) {
       if (route.teamId) {
         return <TeamProfilePage teamId={route.teamId} onNavigateRoute={onNavigateRoute} />;
       }
-      return <TeamsPage onNavigateRoute={onNavigateRoute} />;
+      return <TeamsPage />;
     case "circuits":
       if (route.invalidPath) {
         return <NotFoundProfile label="Circuit" onNavigateRoute={onNavigateRoute} />;
@@ -59,7 +59,7 @@ function Route({ route, onNavigateRoute }: PageRouterProps) {
     case "what-if":
       return <WhatIfPage />;
     case "comparison":
-      return <ComparisonPage />;
+      return <ComparisonPage key={route.driverNumber} initialDriver={route.driverNumber} />;
     case "analytics":
       return <AnalyticsPage />;
     case "data-management":

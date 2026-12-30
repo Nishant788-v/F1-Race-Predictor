@@ -1,3 +1,4 @@
+import { profiles } from "../data/profiles";
 import { BarChart3, CloudRain, Gauge, GitCompareArrows, LockKeyhole, Sparkles } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useState } from "react";
@@ -16,21 +17,21 @@ export function WhatIfPage() {
   </>;
 }
 
-export function ComparisonPage() {
-  const [first, setFirst] = useState(currentDrivers[0]?.number ?? 0);
-  const [second, setSecond] = useState(currentDrivers[1]?.number ?? 0);
+export function ComparisonPage({ initialDriver }: { initialDriver?: number }) {
+  const [first, setFirst] = useState(initialDriver ?? currentDrivers[0]?.number ?? 0);
+  const [second, setSecond] = useState(currentDrivers.find((driver) => driver.number !== first)?.number ?? 0);
   const firstDriver = currentDrivers.find((driver) => driver.number === first) ?? currentDrivers[0];
   const secondDriver = currentDrivers.find((driver) => driver.number === second) ?? currentDrivers[1];
   const metricRows = [
     ["Current points", firstDriver?.points ?? 0, secondDriver?.points ?? 0],
     ["Current wins", firstDriver?.wins ?? 0, secondDriver?.wins ?? 0],
     ["Championship position", firstDriver?.position ?? 0, secondDriver?.position ?? 0],
-    ["Local career titles", firstDriver?.career_titles ?? 0, secondDriver?.career_titles ?? 0],
+    ["Titles through the 2026 finale", profiles.find((p) => p.number === first)?.bio.titles ?? 0, profiles.find((p) => p.number === second)?.bio.titles ?? 0],
   ] as const;
   return <>
-    <PageHeader eyebrow={`Current V0.4 snapshot · ${currentSeason}`} title="Driver comparison" description="Current points, wins and positions use the same snapshot as the homepage, directory and standings." />
+    <PageHeader eyebrow={`Driver comparison · ${currentSeason}`} title="Driver comparison" description="Compare points, wins and championship positions." />
     <section className="panel comparison-controls"><GitCompareArrows size={19} /><label>Driver A<select value={first} onChange={(event) => setFirst(Number(event.target.value))}>{currentDrivers.map((entry) => <option value={entry.number} key={entry.number}>{entry.driver_name}</option>)}</select></label><span>vs</span><label>Driver B<select value={second} onChange={(event) => setSecond(Number(event.target.value))}>{currentDrivers.map((entry) => <option value={entry.number} key={entry.number}>{entry.driver_name}</option>)}</select></label></section>
-    <section className="panel comparison-table"><div className="compare-name"><div><small>Driver A</small><h2>{firstDriver?.driver_name}</h2><span>{firstDriver?.team}</span></div><strong>ACTUAL<br />METRICS</strong><div><small>Driver B</small><h2>{secondDriver?.driver_name}</h2><span>{secondDriver?.team}</span></div></div>{metricRows.map(([label, firstValue, secondValue]) => { const total = Math.max(firstValue, secondValue, 1); return <div className="comparison-row" key={label}><strong>{firstValue}</strong><div><span>{label}</span><div className="dual-bar"><i style={{ width: `${(firstValue / total) * 50}%` }} /><i style={{ width: `${(secondValue / total) * 50}%` }} /></div></div><strong>{secondValue}</strong></div>; })}<p className="data-note">Racecraft, qualifying, pace and historical progression comparisons are unavailable and remain Coming Soon. Local career titles are explicitly labelled as legacy context.</p></section>
+    <section className="panel comparison-table"><div className="compare-name"><div><small>Driver A</small><h2>{firstDriver?.driver_name}</h2><span>{firstDriver?.team}</span></div><strong>ACTUAL<br />METRICS</strong><div><small>Driver B</small><h2>{secondDriver?.driver_name}</h2><span>{secondDriver?.team}</span></div></div>{metricRows.map(([label, firstValue, secondValue]) => { const total = Math.max(firstValue, secondValue, 1); return <div className="comparison-row" key={label}><strong>{firstValue}</strong><div><span>{label}</span><div className="dual-bar"><i style={{ width: `${(firstValue / total) * 50}%` }} /><i style={{ width: `${(secondValue / total) * 50}%` }} /></div></div><strong>{secondValue}</strong></div>; })}<p className="data-note">Season points and wins reflect Round 22. World titles include the 2026 finale.</p></section>
   </>;
 }
 

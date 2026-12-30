@@ -15,7 +15,7 @@ export function routeFromHash(hash: string): AppRoute {
   if (page === "results" && segments.length === 2 && /^\d+$/.test(segments[1])) {
     return { page, round: Number(segments[1]) };
   }
-  if (page === "drivers" && segments.length > 1) {
+  if ((page === "drivers" || page === "comparison") && segments.length > 1) {
     if (segments.length === 2 && /^\d+$/.test(segments[1])) {
       return { page, driverNumber: Number(segments[1]) };
     }
@@ -43,7 +43,7 @@ function routeFromLocation() {
 export function hashForRoute(route: AppRoute) {
   if (route.invalidPath) return `#/${route.page}/${route.invalidPath}`;
   if (route.page === "results" && route.round !== undefined) return `#/results/${route.round}`;
-  if (route.page === "drivers" && route.driverNumber !== undefined) return `#/drivers/${route.driverNumber}`;
+  if ((route.page === "drivers" || route.page === "comparison") && route.driverNumber !== undefined) return `#/${route.page}/${route.driverNumber}`;
   if (route.page === "teams" && route.teamId) return `#/teams/${encodeURIComponent(route.teamId)}`;
   if (route.page === "circuits" && route.circuitId !== undefined) return `#/circuits/${route.circuitId}`;
   return `#/${route.page}`;
