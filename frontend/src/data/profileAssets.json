@@ -1,0 +1,542 @@
+[
+  {
+    "entity": "mercedes",
+    "season": 2026,
+    "type": "logo",
+    "path": "/marks/mercedes.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_Petronas_F1_Team_logo_(2026).svg",
+    "author": "Mercedes-AMG Petronas F1 Team",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_Petronas_F1_Team_logo_(2026).svg"
+  },
+  {
+    "entity": "ferrari",
+    "season": 2026,
+    "type": "wordmark",
+    "path": "/marks/ferrari.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Ferrari_wordmark.svg",
+    "author": "Ferrari",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Ferrari_wordmark.svg"
+  },
+  {
+    "entity": "alpine",
+    "season": 2026,
+    "type": "logo",
+    "path": "/marks/alpine.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Alpine_F1_Team_Logo.svg",
+    "author": "Alpine F1 Team",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Alpine_F1_Team_Logo.svg"
+  },
+  {
+    "entity": "haas",
+    "season": 2026,
+    "type": "logo",
+    "path": "/marks/haas.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:TGR_Haas_F1_Team_Logo_(2026).svg",
+    "author": "Haas F1 Team",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:TGR_Haas_F1_Team_Logo_(2026).svg"
+  },
+  {
+    "entity": "audi",
+    "season": 2026,
+    "type": "logo",
+    "path": "/marks/audi.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Audif1.com_logo17_(cropped).svg",
+    "author": "Audi Revolut F1 Team / Sauber Motorsports AG",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Audif1.com_logo17_(cropped).svg"
+  },
+  {
+    "entity": "williams",
+    "season": 2026,
+    "type": "logo",
+    "path": "/marks/williams.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Atlassian_Williams_F1_Team_logo.svg",
+    "author": "Atlassian Williams F1 Team",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Atlassian_Williams_F1_Team_logo.svg"
+  },
+  {
+    "entity": "aston_martin",
+    "season": 2026,
+    "type": "wordmark",
+    "path": "/marks/aston_martin.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Aston_Martin_wordmark.svg",
+    "author": "Aston Martin",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Aston_Martin_wordmark.svg"
+  },
+  {
+    "entity": "mclaren",
+    "season": 2026,
+    "type": "wordmark",
+    "path": "/marks/mclaren.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:McLaren_logo_(2026).svg",
+    "author": "McLaren",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:McLaren_logo_(2026).svg"
+  },
+  {
+    "entity": "red_bull",
+    "season": 2026,
+    "type": "wordmark",
+    "path": "/marks/red_bull.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Logo_of_Red_bull.svg",
+    "author": "Red Bull GmbH",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Logo_of_Red_bull.svg"
+  },
+  {
+    "entity": "cadillac",
+    "season": 2026,
+    "type": "logo",
+    "path": "/marks/cadillac.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Cadillac_Formula_1_Team_logo.png",
+    "author": "TedNauru",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "entity": "albon",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/ALB.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:Alex_Albon_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8626)_(cropped).jpg",
+    "author": "Yu Chu Chin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "alonso",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/ALO.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:Alonso-68_(24710447098).jpg",
+    "author": "United Autosports",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    "entity": "antonelli",
+    "season": null,
+    "type": "portrait",
+    "path": "/motorsport/antonelli.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:Kimi_Antonelli_at_the_2025_US_Grand_Prix_in_Austin%2C_TX_(cropped).jpg",
+    "author": "Kuyper",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "entity": "arvid_lindblad",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/LIN.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:Arvid_Lindblad_at_the_Red_Bull_Fan_Zone_%E2%80%93_Crown_Riverwalk,_Melbourne_(028A7869)_(cropped).jpg",
+    "author": "Yu Chu Chin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "bearman",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/BEA.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:2025_Japan_GP_-_Haas_-_Oliver_Bearman_-_Thursday_(cropped).jpg",
+    "author": "Liauzh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "bortoleto",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/BOR.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:Gabriel_Bortoleto_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8581)_cropped.jpg",
+    "author": "Yu Chu Chin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "bottas",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/BOT.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:Valtteri_Bottas_2017_Malaysia.jpg",
+    "author": "Morio",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "colapinto",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/COL.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:Franco_Colapinto_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8698)_cropped.jpg",
+    "author": "Yu Chu Chin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "gasly",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/GAS.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:2022_French_Grand_Prix_(52279065728)_(cropped).png",
+    "author": "nabtifal",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "entity": "hadjar",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/HAD.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:Isack_Hadjar_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8753)_(cropped).jpg",
+    "author": "Yu Chu Chin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "hamilton",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/HAM.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:2025_Japan_GP_-_Ferrari_-_Lewis_Hamilton_-_Fanzone_Stage_(cropped).jpg",
+    "author": "Liauzh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "hulkenberg",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/HUL.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:2019_Formula_One_tests_Barcelona,_Hulkenberg_(40287128313).jpg",
+    "author": "Marc Alvarado",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    "entity": "lawson",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/LAW.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:Liam_Lawson_at_the_Red_Bull_Fan_Zone_%E2%80%93_Crown_Riverwalk,_Melbourne_(028A7795).jpg",
+    "author": "Yu Chu Chin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "leclerc",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/LEC.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:Charles_Leclerc_at_the_2026_Cannes_Film_Festival_(cropped).jpg",
+    "author": "Gabriel Hutchinson / WikiPortraits",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "max_verstappen",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/VER.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:2024-08-25_Motorsport,_Formel_1,_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_(medium_crop).jpg",
+    "author": "Steffen Prößdorf",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "norris",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/NOR.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:2024-08-25_Motorsport,_Formel_1,_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3968_by_Stepro_(cropped2).jpg",
+    "author": "Original:  Steffen Prößdorf; Derivative work:  Mb2437",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "ocon",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/OCO.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:Esteban_Ocon_2024_Suzuka_(cropped).jpg",
+    "author": "Rrtb505050",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "entity": "perez",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/PER.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:Sergio_P%C3%A9rez_2019_(cropped).jpg",
+    "author": "XaviYuahanda",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "piastri",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/PIA.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Oscar_Piastri_(cropped)_(cropped).jpg",
+    "author": "Liauzh",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "entity": "russell",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/RUS.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:KingsLeonSilverstne040724_(28_of_112)_(53838006028)_(cropped).jpg",
+    "author": "Raph_PH",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "entity": "sainz",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/SAI.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:Carlos_Sainz_at_the_83rd_Venice_FILM_festival-9_(cropped).jpg",
+    "author": "LucaFazPhoto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "stroll",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/STR.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:2025_Japan_GP_-_Aston_Martin_-_Lance_Stroll_-_Fanzone_Stage_(cropped).jpg",
+    "author": "Liauzh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "tsunoda",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/TSU.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:Yuki_Tsunoda_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8096).jpg",
+    "author": "Yu Chu Chin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "ryo_hirakawa",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/HIR.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:Ryo_Hirakawa_2024_WEC_Fuji_3.jpg",
+    "author": "Morio",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "rafael_camara",
+    "season": null,
+    "type": "portrait",
+    "path": "/portraits/CAM.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:Rafael_C%C3%A2mara_in_2022.jpg",
+    "author": "KVYTICAL",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "AR",
+    "season": null,
+    "type": "flag",
+    "path": "/flags/AR.svg",
+    "url": "https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/1f1e6-1f1f7.svg",
+    "author": "Twitter and other contributors",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "entity": "AU",
+    "season": null,
+    "type": "flag",
+    "path": "/flags/AU.svg",
+    "url": "https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/1f1e6-1f1fa.svg",
+    "author": "Twitter and other contributors",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "entity": "AT",
+    "season": null,
+    "type": "flag",
+    "path": "/flags/AT.svg",
+    "url": "https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/1f1e6-1f1f9.svg",
+    "author": "Twitter and other contributors",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "entity": "BE",
+    "season": null,
+    "type": "flag",
+    "path": "/flags/BE.svg",
+    "url": "https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/1f1e7-1f1ea.svg",
+    "author": "Twitter and other contributors",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "entity": "BR",
+    "season": null,
+    "type": "flag",
+    "path": "/flags/BR.svg",
+    "url": "https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/1f1e7-1f1f7.svg",
+    "author": "Twitter and other contributors",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "entity": "CA",
+    "season": null,
+    "type": "flag",
+    "path": "/flags/CA.svg",
+    "url": "https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/1f1e8-1f1e6.svg",
+    "author": "Twitter and other contributors",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "entity": "DE",
+    "season": null,
+    "type": "flag",
+    "path": "/flags/DE.svg",
+    "url": "https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/1f1e9-1f1ea.svg",
+    "author": "Twitter and other contributors",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "entity": "ES",
+    "season": null,
+    "type": "flag",
+    "path": "/flags/ES.svg",
+    "url": "https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/1f1ea-1f1f8.svg",
+    "author": "Twitter and other contributors",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "entity": "FI",
+    "season": null,
+    "type": "flag",
+    "path": "/flags/FI.svg",
+    "url": "https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/1f1eb-1f1ee.svg",
+    "author": "Twitter and other contributors",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "entity": "FR",
+    "season": null,
+    "type": "flag",
+    "path": "/flags/FR.svg",
+    "url": "https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/1f1eb-1f1f7.svg",
+    "author": "Twitter and other contributors",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "entity": "GB",
+    "season": null,
+    "type": "flag",
+    "path": "/flags/GB.svg",
+    "url": "https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/1f1ec-1f1e7.svg",
+    "author": "Twitter and other contributors",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "entity": "IT",
+    "season": null,
+    "type": "flag",
+    "path": "/flags/IT.svg",
+    "url": "https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/1f1ee-1f1f9.svg",
+    "author": "Twitter and other contributors",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "entity": "JP",
+    "season": null,
+    "type": "flag",
+    "path": "/flags/JP.svg",
+    "url": "https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/1f1ef-1f1f5.svg",
+    "author": "Twitter and other contributors",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "entity": "MC",
+    "season": null,
+    "type": "flag",
+    "path": "/flags/MC.svg",
+    "url": "https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/1f1f2-1f1e8.svg",
+    "author": "Twitter and other contributors",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "entity": "MX",
+    "season": null,
+    "type": "flag",
+    "path": "/flags/MX.svg",
+    "url": "https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/1f1f2-1f1fd.svg",
+    "author": "Twitter and other contributors",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "entity": "NL",
+    "season": null,
+    "type": "flag",
+    "path": "/flags/NL.svg",
+    "url": "https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/1f1f3-1f1f1.svg",
+    "author": "Twitter and other contributors",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "entity": "NZ",
+    "season": null,
+    "type": "flag",
+    "path": "/flags/NZ.svg",
+    "url": "https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/1f1f3-1f1ff.svg",
+    "author": "Twitter and other contributors",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "entity": "TH",
+    "season": null,
+    "type": "flag",
+    "path": "/flags/TH.svg",
+    "url": "https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/1f1f9-1f1ed.svg",
+    "author": "Twitter and other contributors",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "entity": "US",
+    "season": null,
+    "type": "flag",
+    "path": "/flags/US.svg",
+    "url": "https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/1f1fa-1f1f8.svg",
+    "author": "Twitter and other contributors",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  }
+]

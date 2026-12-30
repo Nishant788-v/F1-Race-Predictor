@@ -1,0 +1,1035 @@
+{
+  "antonelli": {
+    "fullName": "Andrea Kimi Antonelli",
+    "born": "2006-08-25",
+    "place": "Bologna, Emilia-Romagna, Italy",
+    "debut": "2025 Australian Grand Prix",
+    "starts": 47,
+    "titles": 1,
+    "wins": 10,
+    "podiums": 21,
+    "points": 592,
+    "poles": 7,
+    "fastest": 12,
+    "best": 1,
+    "bestSeason": 1,
+    "source": "https://en.wikipedia.org/wiki/Andrea_Kimi_Antonelli",
+    "stats": "https://www.statsf1.com/en/kimi-antonelli.aspx",
+    "official": "https://www.formula1.com/en/drivers/kimi-antonelli",
+    "bio": "Growing up around his father Marco’s racing team in Bologna, Antonelli took an unusually short route from karting to Formula 1. He won two national Formula 4 titles in one season, then took the European Formula Regional crown. Mercedes backed his jump straight to Formula 2. In Melbourne in 2025 he recovered from a difficult qualifying session to finish fourth on his Grand Prix debut, driving alongside George Russell.",
+    "timeline": [
+      {
+        "year": 2022,
+        "event": "Italian and German F4 titles"
+      },
+      {
+        "year": 2023,
+        "event": "Formula Regional European champion"
+      },
+      {
+        "year": 2025,
+        "event": "Mercedes debut"
+      },
+      {
+        "year": 2026,
+        "event": "World champion"
+      }
+    ]
+  },
+  "max_verstappen": {
+    "fullName": "Max Emilian Verstappen",
+    "born": "1997-09-30",
+    "place": "Hasselt, Limburg, Belgium",
+    "debut": "2015 Australian Grand Prix",
+    "starts": 256,
+    "titles": 4,
+    "wins": 76,
+    "podiums": 141,
+    "points": 3785.5,
+    "poles": 51,
+    "fastest": 39,
+    "best": 1,
+    "bestSeason": 1,
+    "source": "https://en.wikipedia.org/wiki/Max_Verstappen",
+    "stats": "https://www.statsf1.com/en/max-verstappen.aspx",
+    "official": "https://www.formula1.com/en/drivers/max-verstappen",
+    "bio": "Verstappen raced karts across Europe with his father Jos, a former Grand Prix driver. A single season in European Formula 3 took him to Toro Rosso at seventeen. Red Bull promoted him four races into 2016. In his first outing for the team he held off Kimi Räikkönen in Barcelona to become Formula 1’s youngest winner. His first championship came five years later in Abu Dhabi.",
+    "timeline": [
+      {
+        "year": 2015,
+        "event": "Toro Rosso debut"
+      },
+      {
+        "year": 2016,
+        "event": "Red Bull Racing and first victory in Spain"
+      },
+      {
+        "year": 2021,
+        "event": "First world title"
+      },
+      {
+        "year": 2024,
+        "event": "Fourth consecutive title"
+      }
+    ]
+  },
+  "russell": {
+    "fullName": "George William Russell",
+    "born": "1998-02-15",
+    "place": "King's Lynn, Norfolk, England",
+    "debut": "2019 Australian Grand Prix",
+    "starts": 175,
+    "titles": 0,
+    "wins": 8,
+    "podiums": 33,
+    "points": 1327,
+    "poles": 13,
+    "fastest": 13,
+    "best": 1,
+    "bestSeason": 3,
+    "source": "https://en.wikipedia.org/wiki/George_Russell_(racing_driver)",
+    "stats": "https://www.statsf1.com/en/george-russell.aspx",
+    "official": "https://www.formula1.com/en/drivers/george-russell",
+    "bio": "Russell won GP3 and Formula 2 in consecutive seasons before joining Williams. Three years near the back of the field made his one-off appearance for Mercedes at Sakhir especially telling. Standing in for Lewis Hamilton, he led much of the race before a pit stop mix-up and a puncture. He joined Mercedes full-time in 2022 and led Hamilton home for a one-two at Interlagos.",
+    "timeline": [
+      {
+        "year": 2017,
+        "event": "GP3 champion"
+      },
+      {
+        "year": 2018,
+        "event": "Formula 2 champion"
+      },
+      {
+        "year": 2019,
+        "event": "Williams debut"
+      },
+      {
+        "year": 2020,
+        "event": "Mercedes substitute in Sakhir"
+      },
+      {
+        "year": 2022,
+        "event": "Mercedes and first win in Brazil"
+      }
+    ]
+  },
+  "hamilton": {
+    "fullName": "Lewis Carl Davidson Hamilton",
+    "born": "1985-01-07",
+    "place": "Stevenage, Hertfordshire, England",
+    "debut": "2007 Australian Grand Prix",
+    "starts": 403,
+    "titles": 7,
+    "wins": 106,
+    "podiums": 209,
+    "points": 5301.5,
+    "poles": 105,
+    "fastest": 70,
+    "best": 1,
+    "bestSeason": 1,
+    "source": "https://en.wikipedia.org/wiki/Lewis_Hamilton",
+    "stats": "https://www.statsf1.com/en/lewis-hamilton.aspx",
+    "official": "https://www.formula1.com/en/drivers/lewis-hamilton",
+    "bio": "A karting career that began in Hertfordshire led Hamilton to McLaren’s young driver programme. He won GP2 in 2006 and finished on the podium in each of his first nine Grands Prix. A last-lap pass in Brazil secured his first world title in 2008. At Mercedes he added six more championships before moving to Ferrari, where he joined Charles Leclerc in 2025.",
+    "timeline": [
+      {
+        "year": 2007,
+        "event": "McLaren debut"
+      },
+      {
+        "year": 2008,
+        "event": "First world title"
+      },
+      {
+        "year": 2013,
+        "event": "Mercedes"
+      },
+      {
+        "year": 2020,
+        "event": "Seventh world title"
+      },
+      {
+        "year": 2025,
+        "event": "Ferrari"
+      }
+    ]
+  },
+  "norris": {
+    "fullName": "Lando Norris",
+    "born": "1999-11-13",
+    "place": "Bristol, England",
+    "debut": "2019 Australian Grand Prix",
+    "starts": 174,
+    "titles": 1,
+    "wins": 14,
+    "podiums": 51,
+    "points": 1714,
+    "poles": 20,
+    "fastest": 20,
+    "best": 1,
+    "bestSeason": 1,
+    "source": "https://en.wikipedia.org/wiki/Lando_Norris",
+    "stats": "https://www.statsf1.com/en/lando-norris.aspx",
+    "official": "https://www.formula1.com/en/drivers/lando-norris",
+    "bio": "Norris tried motorcycle racing as a child before switching to karts and winning a world karting title. His European Formula 3 championship helped earn a place in McLaren’s development programme. He made his Grand Prix debut alongside Carlos Sainz and reached his first podium in Austria in 2020. Victory in Miami in 2024 ended a long wait that included a near miss in the rain at Sochi.",
+    "timeline": [
+      {
+        "year": 2017,
+        "event": "European Formula 3 champion"
+      },
+      {
+        "year": 2019,
+        "event": "McLaren debut"
+      },
+      {
+        "year": 2024,
+        "event": "First win in Miami"
+      },
+      {
+        "year": 2025,
+        "event": "World champion"
+      }
+    ]
+  },
+  "leclerc": {
+    "fullName": "Charles Marc Hervé Perceval Leclerc",
+    "born": "1997-10-16",
+    "place": "Monte Carlo, Monaco",
+    "debut": "2018 Australian Grand Prix",
+    "starts": 194,
+    "titles": 0,
+    "wins": 9,
+    "podiums": 56,
+    "points": 1934,
+    "poles": 27,
+    "fastest": 15,
+    "best": 1,
+    "bestSeason": 2,
+    "source": "https://en.wikipedia.org/wiki/Charles_Leclerc",
+    "stats": "https://www.statsf1.com/en/charles-leclerc.aspx",
+    "official": "https://www.formula1.com/en/drivers/charles-leclerc",
+    "bio": "Leclerc grew up in Monaco and competed in karting before joining the Ferrari Driver Academy. He won GP3 and Formula 2 as a rookie in each series. One season at Sauber was enough to secure a Ferrari seat alongside Sebastian Vettel. His first two victories came a week apart at Spa and Monza. In 2024 he finally converted pole at his home Grand Prix into victory.",
+    "timeline": [
+      {
+        "year": 2016,
+        "event": "GP3 champion"
+      },
+      {
+        "year": 2017,
+        "event": "Formula 2 champion"
+      },
+      {
+        "year": 2018,
+        "event": "Sauber debut"
+      },
+      {
+        "year": 2019,
+        "event": "Ferrari and first win at Spa"
+      },
+      {
+        "year": 2024,
+        "event": "Home victory in Monaco"
+      }
+    ]
+  },
+  "piastri": {
+    "fullName": "Oscar Jack Piastri",
+    "born": "2001-04-06",
+    "place": "Melbourne, Australia",
+    "debut": "2023 Bahrain Grand Prix",
+    "starts": 91,
+    "titles": 0,
+    "wins": 9,
+    "podiums": 31,
+    "points": 999,
+    "poles": 6,
+    "fastest": 9,
+    "best": 1,
+    "bestSeason": 3,
+    "source": "https://en.wikipedia.org/wiki/Oscar_Piastri",
+    "stats": "https://www.statsf1.com/en/oscar-piastri.aspx",
+    "official": "https://www.formula1.com/en/drivers/oscar-piastri",
+    "bio": "Piastri’s first racing experience came with radio-controlled cars in Melbourne. He moved to Europe to race karts and went on to win three consecutive single-seater championships, ending with Formula 2 in 2021. After a year as Alpine’s reserve driver, he joined McLaren. He took his first Grand Prix podium at Suzuka and won the Qatar sprint before taking a full Grand Prix victory in Hungary.",
+    "timeline": [
+      {
+        "year": 2019,
+        "event": "Formula Renault Eurocup champion"
+      },
+      {
+        "year": 2020,
+        "event": "Formula 3 champion"
+      },
+      {
+        "year": 2021,
+        "event": "Formula 2 champion"
+      },
+      {
+        "year": 2023,
+        "event": "McLaren debut"
+      },
+      {
+        "year": 2024,
+        "event": "First win in Hungary"
+      }
+    ]
+  },
+  "hadjar": {
+    "fullName": "Isack Alexandre Hadjar",
+    "born": "2004-09-28",
+    "place": "Paris, France",
+    "debut": "2025 Australian Grand Prix",
+    "starts": 43,
+    "titles": 0,
+    "wins": 0,
+    "podiums": 4,
+    "points": 181,
+    "poles": 1,
+    "fastest": 0,
+    "best": 3,
+    "bestSeason": 8,
+    "source": "https://en.wikipedia.org/wiki/Isack_Hadjar",
+    "stats": "https://www.statsf1.com/en/isack-hadjar.aspx",
+    "official": "https://www.formula1.com/en/drivers/isack-hadjar",
+    "bio": "The Parisian progressed from French Formula 4 to Formula Regional and then joined Red Bull’s junior programme. Four feature race wins put him in contention for the 2024 Formula 2 title. His first Grand Prix weekend with Racing Bulls ended on the formation lap in a wet Melbourne. By August he was on the podium at Zandvoort, finishing third behind Oscar Piastri and Max Verstappen.",
+    "timeline": [
+      {
+        "year": 2024,
+        "event": "Formula 2 runner-up"
+      },
+      {
+        "year": 2025,
+        "event": "Racing Bulls debut and Dutch podium"
+      },
+      {
+        "year": 2026,
+        "event": "Red Bull Racing"
+      }
+    ]
+  },
+  "lawson": {
+    "fullName": "Liam Jared Lawson",
+    "born": "2002-02-11",
+    "place": "Hastings, New Zealand",
+    "debut": "2023 Dutch Grand Prix",
+    "starts": 58,
+    "titles": 0,
+    "wins": 0,
+    "podiums": 0,
+    "points": 135,
+    "poles": 0,
+    "fastest": 1,
+    "best": 5,
+    "bestSeason": 9,
+    "source": "https://en.wikipedia.org/wiki/Liam_Lawson",
+    "stats": "https://www.statsf1.com/en/liam-lawson.aspx",
+    "official": "https://www.formula1.com/en/drivers/liam-lawson",
+    "bio": "Lawson won New Zealand’s Toyota Racing Series and later raced in both Formula 2 and the German DTM touring car championship. In 2023 he was challenging for Japan’s Super Formula title when an injury to Daniel Ricciardo brought a call from AlphaTauri. He made his debut at Zandvoort and scored points in Singapore. He later raced for both of Red Bull’s Formula 1 teams.",
+    "timeline": [
+      {
+        "year": 2019,
+        "event": "Toyota Racing Series champion"
+      },
+      {
+        "year": 2023,
+        "event": "AlphaTauri debut"
+      },
+      {
+        "year": 2024,
+        "event": "RB"
+      },
+      {
+        "year": 2025,
+        "event": "Red Bull Racing and Racing Bulls"
+      },
+      {
+        "year": 2026,
+        "event": "Racing Bulls and Red Bull Racing appearances"
+      }
+    ]
+  },
+  "gasly": {
+    "fullName": "Pierre Jean-Jacques Gasly",
+    "born": "1996-02-07",
+    "place": "Rouen, Seine-Maritime, France",
+    "debut": "2017 Malaysian Grand Prix",
+    "starts": 200,
+    "titles": 0,
+    "wins": 1,
+    "podiums": 5,
+    "points": 512,
+    "poles": 1,
+    "fastest": 3,
+    "best": 1,
+    "bestSeason": 7,
+    "source": "https://en.wikipedia.org/wiki/Pierre_Gasly",
+    "stats": "https://www.statsf1.com/en/pierre-gasly.aspx",
+    "official": "https://www.formula1.com/en/drivers/pierre-gasly",
+    "bio": "Gasly followed his GP2 championship with a season in Japan’s Super Formula series. Toro Rosso gave him his Formula 1 debut in Malaysia while he was still racing in Japan. He returned to the Italian team during 2019 after a spell at Red Bull. A second place in Brazil preceded his breakthrough at Monza, where he resisted Carlos Sainz to win for AlphaTauri.",
+    "timeline": [
+      {
+        "year": 2016,
+        "event": "GP2 champion"
+      },
+      {
+        "year": 2017,
+        "event": "Toro Rosso debut"
+      },
+      {
+        "year": 2019,
+        "event": "Red Bull Racing and Toro Rosso"
+      },
+      {
+        "year": 2020,
+        "event": "AlphaTauri victory at Monza"
+      },
+      {
+        "year": 2023,
+        "event": "Alpine"
+      }
+    ]
+  },
+  "arvid_lindblad": {
+    "fullName": "Arvid Anand Olof Lindblad",
+    "born": "2007-08-08",
+    "place": "Virginia Water, Surrey, England",
+    "debut": "2026 Australian Grand Prix",
+    "starts": 22,
+    "titles": 0,
+    "wins": 0,
+    "podiums": 0,
+    "points": 38,
+    "poles": 0,
+    "fastest": 0,
+    "best": 6,
+    "bestSeason": 11,
+    "source": "https://en.wikipedia.org/wiki/Arvid_Lindblad",
+    "stats": "https://www.statsf1.com/en/arvid-lindblad.aspx",
+    "official": "https://www.formula1.com/en/drivers/arvid-lindblad",
+    "bio": "Lindblad grew up in Surrey and started racing karts at seven. He joined Red Bull’s junior programme before moving into Formula 4. In 2024 he won both Formula 3 races at Silverstone, a rare weekend double in a series that reverses part of the grid. A season in Formula 2 followed before Racing Bulls gave him his Grand Prix debut in Melbourne.",
+    "timeline": [
+      {
+        "year": 2024,
+        "event": "Formula 3 wins at Silverstone"
+      },
+      {
+        "year": 2025,
+        "event": "Formula 2 race winner"
+      },
+      {
+        "year": 2026,
+        "event": "Racing Bulls debut"
+      }
+    ]
+  },
+  "colapinto": {
+    "fullName": "Franco Alejandro Colapinto",
+    "born": "2003-05-27",
+    "place": "Pilar, Buenos Aires, Argentina",
+    "debut": "2024 Italian Grand Prix",
+    "starts": 49,
+    "titles": 0,
+    "wins": 0,
+    "podiums": 0,
+    "points": 40,
+    "poles": 0,
+    "fastest": 0,
+    "best": 6,
+    "bestSeason": 12,
+    "source": "https://en.wikipedia.org/wiki/Franco_Colapinto",
+    "stats": "https://www.statsf1.com/en/franco-colapinto.aspx",
+    "official": "https://www.formula1.com/en/drivers/franco-colapinto",
+    "bio": "Colapinto left Argentina to develop his career in Europe and won the Spanish Formula 4 title. Alongside single-seaters he competed in endurance racing, including the 24 Hours of Le Mans. Williams promoted him from Formula 2 during 2024. He made his debut at Monza and scored his first championship points a race later in Azerbaijan. He returned to the grid with Alpine in 2025.",
+    "timeline": [
+      {
+        "year": 2019,
+        "event": "Spanish F4 champion"
+      },
+      {
+        "year": 2024,
+        "event": "Williams debut"
+      },
+      {
+        "year": 2025,
+        "event": "Alpine"
+      }
+    ]
+  },
+  "bearman": {
+    "fullName": "Oliver James Bearman",
+    "born": "2005-05-08",
+    "place": "Chelmsford, Essex, England",
+    "debut": "2024 Saudi Arabian Grand Prix",
+    "starts": 50,
+    "titles": 0,
+    "wins": 0,
+    "podiums": 0,
+    "points": 72,
+    "poles": 0,
+    "fastest": 0,
+    "best": 4,
+    "bestSeason": 13,
+    "source": "https://en.wikipedia.org/wiki/Oliver_Bearman",
+    "stats": "https://www.statsf1.com/en/oliver-bearman.aspx",
+    "official": "https://www.formula1.com/en/drivers/oliver-bearman",
+    "bio": "Bearman won the Italian and German Formula 4 titles in the same year before joining Ferrari’s academy. In 2024 he had qualified on pole for the Formula 2 race in Jeddah when Ferrari called him up to replace an unwell Carlos Sainz. He finished seventh on his Grand Prix debut. Later that year he scored again in Baku, this time driving for Haas.",
+    "timeline": [
+      {
+        "year": 2021,
+        "event": "Italian and German F4 champion"
+      },
+      {
+        "year": 2024,
+        "event": "Ferrari debut and Haas appearances"
+      },
+      {
+        "year": 2025,
+        "event": "Full-time Haas seat"
+      }
+    ]
+  },
+  "bortoleto": {
+    "fullName": "Gabriel Lourenzo Bortoleto Oliveira",
+    "born": "2004-10-14",
+    "place": "Osasco, São Paulo, Brazil",
+    "debut": "2025 Australian Grand Prix",
+    "starts": 46,
+    "titles": 0,
+    "wins": 0,
+    "podiums": 0,
+    "points": 34,
+    "poles": 0,
+    "fastest": 0,
+    "best": 6,
+    "bestSeason": 14,
+    "source": "https://en.wikipedia.org/wiki/Gabriel_Bortoleto",
+    "stats": "https://www.statsf1.com/en/gabriel-bortoleto.aspx",
+    "official": "https://www.formula1.com/en/drivers/gabriel-bortoleto",
+    "bio": "Bortoleto left Brazil to pursue karting in Europe before graduating to Italian Formula 4. He became a race winner there and in Formula Regional. In 2023 he won Formula 3 with Trident, then repeated the feat one level higher with Invicta. He made his Formula 1 debut with Sauber alongside Nico Hülkenberg and stayed with the Hinwil operation as it became Audi.",
+    "timeline": [
+      {
+        "year": 2023,
+        "event": "Formula 3 champion"
+      },
+      {
+        "year": 2024,
+        "event": "Formula 2 champion"
+      },
+      {
+        "year": 2025,
+        "event": "Sauber debut"
+      },
+      {
+        "year": 2026,
+        "event": "Audi"
+      }
+    ]
+  },
+  "hulkenberg": {
+    "fullName": "Nicolas Hülkenberg",
+    "born": "1987-08-19",
+    "place": "Emmerich am Rhein, North Rhine-Westphalia, West Germany",
+    "debut": "2010 Bahrain Grand Prix",
+    "starts": 272,
+    "titles": 0,
+    "wins": 0,
+    "podiums": 1,
+    "points": 636,
+    "poles": 1,
+    "fastest": 2,
+    "best": 3,
+    "bestSeason": 7,
+    "source": "https://en.wikipedia.org/wiki/Nico_H%C3%BClkenberg",
+    "stats": "https://www.statsf1.com/en/nico-hulkenberg.aspx",
+    "official": "https://www.formula1.com/en/drivers/nico-hulkenberg",
+    "bio": "Hülkenberg won the GP2 championship before arriving at Williams, where he took pole in changeable conditions in Brazil as a rookie. Between spells at Force India he spent a year at Sauber. In 2015 he combined Formula 1 with a winning drive for Porsche at Le Mans. His first Grand Prix podium finally came at Silverstone in 2025, from nineteenth on the grid.",
+    "timeline": [
+      {
+        "year": 2009,
+        "event": "GP2 champion"
+      },
+      {
+        "year": 2010,
+        "event": "Williams debut"
+      },
+      {
+        "year": 2012,
+        "event": "Force India"
+      },
+      {
+        "year": 2013,
+        "event": "Sauber"
+      },
+      {
+        "year": 2014,
+        "event": "Force India"
+      },
+      {
+        "year": 2017,
+        "event": "Renault"
+      },
+      {
+        "year": 2020,
+        "event": "Racing Point"
+      },
+      {
+        "year": 2022,
+        "event": "Aston Martin"
+      },
+      {
+        "year": 2023,
+        "event": "Haas"
+      },
+      {
+        "year": 2025,
+        "event": "Sauber and first podium"
+      },
+      {
+        "year": 2026,
+        "event": "Audi"
+      }
+    ]
+  },
+  "sainz": {
+    "fullName": "Carlos Sainz Vázquez de Castro",
+    "born": "1994-09-01",
+    "place": "Madrid, Spain",
+    "debut": "2015 Australian Grand Prix",
+    "starts": 252,
+    "titles": 0,
+    "wins": 4,
+    "podiums": 29,
+    "points": 1347.5,
+    "poles": 6,
+    "fastest": 4,
+    "best": 1,
+    "bestSeason": 5,
+    "source": "https://en.wikipedia.org/wiki/Carlos_Sainz_Jr.",
+    "stats": "https://www.statsf1.com/en/carlos-sainz.aspx",
+    "official": "https://www.formula1.com/en/drivers/carlos-sainz",
+    "bio": "The son of a world rally champion, Sainz chose circuit racing. Winning Formula Renault 3.5 helped him secure a Toro Rosso seat alongside Max Verstappen. After a stint at Renault he reached his first podium with McLaren in Brazil. At Ferrari he won from pole at Silverstone and later used the threat of DRS from the car behind to defend victory in Singapore.",
+    "timeline": [
+      {
+        "year": 2014,
+        "event": "Formula Renault 3.5 champion"
+      },
+      {
+        "year": 2015,
+        "event": "Toro Rosso debut"
+      },
+      {
+        "year": 2017,
+        "event": "Renault"
+      },
+      {
+        "year": 2019,
+        "event": "McLaren"
+      },
+      {
+        "year": 2021,
+        "event": "Ferrari"
+      },
+      {
+        "year": 2022,
+        "event": "First victory at Silverstone"
+      },
+      {
+        "year": 2025,
+        "event": "Williams"
+      }
+    ]
+  },
+  "ocon": {
+    "fullName": "Esteban José Jean-Pierre Ocon-Khelfane",
+    "born": "1996-09-17",
+    "place": "Évreux, Eure, France",
+    "debut": "2016 Belgian Grand Prix",
+    "starts": 198,
+    "titles": 0,
+    "wins": 1,
+    "podiums": 4,
+    "points": 490,
+    "poles": 0,
+    "fastest": 1,
+    "best": 1,
+    "bestSeason": 8,
+    "source": "https://en.wikipedia.org/wiki/Esteban_Ocon",
+    "stats": "https://www.statsf1.com/en/esteban-ocon.aspx",
+    "official": "https://www.formula1.com/en/drivers/esteban-ocon",
+    "bio": "Ocon advanced from French karting to the European Formula 3 championship, defeating a field that included Max Verstappen. He won GP3 a year later. Manor gave him a mid-season Formula 1 opportunity at Spa. After racing for Force India and spending a year on the sidelines, he returned with Renault. He took Alpine’s first Grand Prix win in Hungary in 2021.",
+    "timeline": [
+      {
+        "year": 2014,
+        "event": "European Formula 3 champion"
+      },
+      {
+        "year": 2016,
+        "event": "Manor debut"
+      },
+      {
+        "year": 2017,
+        "event": "Force India"
+      },
+      {
+        "year": 2018,
+        "event": "Racing Point Force India"
+      },
+      {
+        "year": 2020,
+        "event": "Renault"
+      },
+      {
+        "year": 2021,
+        "event": "Alpine and first win"
+      },
+      {
+        "year": 2025,
+        "event": "Haas"
+      }
+    ]
+  },
+  "alonso": {
+    "fullName": "Fernando Alonso Díaz",
+    "born": "1981-07-29",
+    "place": "Oviedo, Asturias, Spain",
+    "debut": "2001 Australian Grand Prix",
+    "starts": 448,
+    "titles": 2,
+    "wins": 32,
+    "podiums": 106,
+    "points": 2400,
+    "poles": 22,
+    "fastest": 26,
+    "best": 1,
+    "bestSeason": 1,
+    "source": "https://en.wikipedia.org/wiki/Fernando_Alonso",
+    "stats": "https://www.statsf1.com/en/fernando-alonso.aspx",
+    "official": "https://www.formula1.com/en/drivers/fernando-alonso",
+    "bio": "Alonso’s father built a kart for his children in Asturias. Fernando went on to win a junior world karting title and reached Formula 1 with Minardi. At Renault he won in Hungary before securing consecutive world championships in 2005 and 2006. Between his second spell at McLaren and his return with Alpine, he won Le Mans twice and took the World Endurance Championship with Toyota.",
+    "timeline": [
+      {
+        "year": 2001,
+        "event": "Minardi debut"
+      },
+      {
+        "year": 2003,
+        "event": "Renault and first win"
+      },
+      {
+        "year": 2005,
+        "event": "First of two world titles"
+      },
+      {
+        "year": 2007,
+        "event": "McLaren"
+      },
+      {
+        "year": 2008,
+        "event": "Renault"
+      },
+      {
+        "year": 2010,
+        "event": "Ferrari"
+      },
+      {
+        "year": 2015,
+        "event": "McLaren"
+      },
+      {
+        "year": 2021,
+        "event": "Alpine"
+      },
+      {
+        "year": 2023,
+        "event": "Aston Martin"
+      }
+    ]
+  },
+  "albon": {
+    "fullName": "Alexander Philippe Albon Ansusinha",
+    "born": "1996-03-23",
+    "place": "London, England",
+    "debut": "2019 Australian Grand Prix",
+    "starts": 149,
+    "titles": 0,
+    "wins": 0,
+    "podiums": 2,
+    "points": 318,
+    "poles": 0,
+    "fastest": 1,
+    "best": 3,
+    "bestSeason": 7,
+    "source": "https://en.wikipedia.org/wiki/Alex_Albon",
+    "stats": "https://www.statsf1.com/en/alexander-albon.aspx",
+    "official": "https://www.formula1.com/en/drivers/alexander-albon",
+    "bio": "Born in London, Albon races for Thailand. He competed against Charles Leclerc in GP3 and won four races in his second Formula 2 season. A planned move to Formula E gave way to a Toro Rosso seat for 2019. Red Bull promoted him midway through that season. He later returned to Formula 1 with Williams after a year that included racing in the DTM.",
+    "timeline": [
+      {
+        "year": 2018,
+        "event": "Formula 2 race winner"
+      },
+      {
+        "year": 2019,
+        "event": "Toro Rosso debut and Red Bull Racing promotion"
+      },
+      {
+        "year": 2020,
+        "event": "First podium at Mugello"
+      },
+      {
+        "year": 2022,
+        "event": "Williams"
+      }
+    ]
+  },
+  "tsunoda": {
+    "fullName": "Yuki Tsunoda",
+    "born": "2000-05-11",
+    "place": "Sagamihara, Kanagawa, Japan",
+    "debut": "2021 Bahrain Grand Prix",
+    "starts": 114,
+    "titles": 0,
+    "wins": 0,
+    "podiums": 0,
+    "points": 125,
+    "poles": 0,
+    "fastest": 1,
+    "best": 4,
+    "bestSeason": 12,
+    "source": "https://en.wikipedia.org/wiki/Yuki_Tsunoda",
+    "stats": "https://www.statsf1.com/en/yuki-tsunoda.aspx",
+    "official": null,
+    "bio": "Honda supported Tsunoda’s rise from Japanese Formula 4 champion to a European single-seater programme. He won three races on his way to third in Formula 2 in 2020. AlphaTauri gave him his Grand Prix debut in Bahrain, where he finished ninth. He ended that rookie season with fourth in Abu Dhabi and later moved to Red Bull Racing during the 2025 season.",
+    "timeline": [
+      {
+        "year": 2018,
+        "event": "Japanese F4 champion"
+      },
+      {
+        "year": 2021,
+        "event": "AlphaTauri debut"
+      },
+      {
+        "year": 2024,
+        "event": "RB"
+      },
+      {
+        "year": 2025,
+        "event": "Racing Bulls and Red Bull Racing"
+      },
+      {
+        "year": 2026,
+        "event": "Racing Bulls appearances"
+      }
+    ]
+  },
+  "ryo_hirakawa": {
+    "fullName": "Ryō Hirakawa",
+    "born": "1994-03-07",
+    "place": "Kure, Hiroshima, Japan",
+    "debut": "2026 Mexico City Grand Prix",
+    "starts": 1,
+    "titles": 0,
+    "wins": 0,
+    "podiums": 0,
+    "points": 1,
+    "poles": 0,
+    "fastest": 0,
+    "best": 10,
+    "bestSeason": 21,
+    "source": "https://en.wikipedia.org/wiki/Ry%C5%8D_Hirakawa",
+    "stats": "https://www.statsf1.com/en/ryo-hirakawa.aspx",
+    "official": null,
+    "bio": "Hirakawa reached Formula 1 by way of a long career in Japanese single-seaters and international endurance racing. He won the Japanese Formula 3 championship, then the GT500 class of Super GT with Nick Cassidy. At Toyota he shared the winning car at Le Mans in 2022. His first Grand Prix for Haas in Mexico brought him tenth place and a point on debut.",
+    "timeline": [
+      {
+        "year": 2012,
+        "event": "Japanese Formula 3 champion"
+      },
+      {
+        "year": 2017,
+        "event": "Super GT champion"
+      },
+      {
+        "year": 2022,
+        "event": "Le Mans winner with Toyota"
+      },
+      {
+        "year": 2026,
+        "event": "Haas debut in Mexico"
+      }
+    ]
+  },
+  "stroll": {
+    "fullName": "Lance Jacob Strulovitch",
+    "born": "1998-10-29",
+    "place": "Montreal, Quebec, Canada",
+    "debut": "2017 Australian Grand Prix",
+    "starts": 212,
+    "titles": 0,
+    "wins": 0,
+    "podiums": 3,
+    "points": 325,
+    "poles": 1,
+    "fastest": 0,
+    "best": 3,
+    "bestSeason": 10,
+    "source": "https://en.wikipedia.org/wiki/Lance_Stroll",
+    "stats": "https://www.statsf1.com/en/lance-stroll.aspx",
+    "official": "https://www.formula1.com/en/drivers/lance-stroll",
+    "bio": "Stroll won titles in Italian Formula 4, New Zealand’s Toyota Racing Series and European Formula 3 before joining Williams. At eighteen he finished third in Azerbaijan, losing second to Valtteri Bottas by a fraction of a second at the line. With Racing Point he took pole on a wet track in Turkey. He remained with the Silverstone team when it became Aston Martin.",
+    "timeline": [
+      {
+        "year": 2016,
+        "event": "European Formula 3 champion"
+      },
+      {
+        "year": 2017,
+        "event": "Williams debut and first podium"
+      },
+      {
+        "year": 2019,
+        "event": "Racing Point"
+      },
+      {
+        "year": 2020,
+        "event": "First pole in Turkey"
+      },
+      {
+        "year": 2021,
+        "event": "Aston Martin"
+      }
+    ]
+  },
+  "bottas": {
+    "fullName": "Valtteri Viktor Bottas",
+    "born": "1989-08-28",
+    "place": "Nastola, Päijät-Häme, Finland",
+    "debut": "2013 Australian Grand Prix",
+    "starts": 268,
+    "titles": 0,
+    "wins": 10,
+    "podiums": 67,
+    "points": 1797,
+    "poles": 20,
+    "fastest": 19,
+    "best": 1,
+    "bestSeason": 2,
+    "source": "https://en.wikipedia.org/wiki/Valtteri_Bottas",
+    "stats": "https://www.statsf1.com/en/valtteri-bottas.aspx",
+    "official": "https://www.formula1.com/en/drivers/valtteri-bottas",
+    "bio": "Bottas won GP3 and spent a season as Williams’ reserve before taking a race seat. Six podiums in 2014 helped Williams finish third in the constructors’ standings. He moved to Mercedes after Nico Rosberg retired and claimed his first Grand Prix victory at Sochi. After racing for the Hinwil team, he spent a year as a Mercedes reserve before returning with Cadillac.",
+    "timeline": [
+      {
+        "year": 2011,
+        "event": "GP3 champion"
+      },
+      {
+        "year": 2013,
+        "event": "Williams debut"
+      },
+      {
+        "year": 2017,
+        "event": "Mercedes and first victory in Russia"
+      },
+      {
+        "year": 2022,
+        "event": "Alfa Romeo"
+      },
+      {
+        "year": 2024,
+        "event": "Sauber"
+      },
+      {
+        "year": 2026,
+        "event": "Cadillac"
+      }
+    ]
+  },
+  "perez": {
+    "fullName": "Sergio Michel Pérez Mendoza",
+    "born": "1990-01-26",
+    "place": "Guadalajara, Jalisco, Mexico",
+    "debut": "2011 Australian Grand Prix",
+    "starts": 304,
+    "titles": 0,
+    "wins": 6,
+    "podiums": 39,
+    "points": 1638,
+    "poles": 3,
+    "fastest": 12,
+    "best": 1,
+    "bestSeason": 2,
+    "source": "https://en.wikipedia.org/wiki/Sergio_P%C3%A9rez",
+    "stats": "https://www.statsf1.com/en/sergio-perez.aspx",
+    "official": "https://www.formula1.com/en/drivers/sergio-perez",
+    "bio": "Pérez left Mexico to compete in Europe and finished second in GP2 before joining Sauber. His tyre management helped him challenge Fernando Alonso for victory in Malaysia in 2012. After a season with McLaren he spent seven years with the Silverstone team. At Sakhir in 2020 he recovered from a first-lap collision to win. He finished runner-up in the 2023 championship for Red Bull.",
+    "timeline": [
+      {
+        "year": 2011,
+        "event": "Sauber debut"
+      },
+      {
+        "year": 2013,
+        "event": "McLaren"
+      },
+      {
+        "year": 2014,
+        "event": "Force India"
+      },
+      {
+        "year": 2018,
+        "event": "Racing Point Force India"
+      },
+      {
+        "year": 2019,
+        "event": "Racing Point"
+      },
+      {
+        "year": 2020,
+        "event": "First win at Sakhir"
+      },
+      {
+        "year": 2021,
+        "event": "Red Bull Racing"
+      },
+      {
+        "year": 2026,
+        "event": "Cadillac"
+      }
+    ]
+  },
+  "rafael_camara": {
+    "fullName": "Rafael Chaves Câmara",
+    "born": "2005-05-05",
+    "place": "Recife, Pernambuco, Brazil",
+    "debut": "2026 São Paulo Grand Prix",
+    "starts": 4,
+    "titles": 0,
+    "wins": 0,
+    "podiums": 0,
+    "points": 0,
+    "poles": 0,
+    "fastest": 0,
+    "best": 15,
+    "bestSeason": 25,
+    "source": "https://en.wikipedia.org/wiki/Rafael_C%C3%A2mara",
+    "stats": "https://www.statsf1.com/en/rafael-camara.aspx",
+    "official": "https://www.formula1.com/en/drivers/rafael-camara",
+    "bio": "Câmara began karting in Brazil before moving into Formula 4 with Prema. A member of Ferrari’s driver academy, he won the Formula Regional European title in his second season in the series. He then won Formula 3 at his first attempt with Trident. His move from Formula 2 to Haas brought a rare chance to make his Formula 1 debut in front of a home crowd in São Paulo.",
+    "timeline": [
+      {
+        "year": 2024,
+        "event": "Formula Regional European champion"
+      },
+      {
+        "year": 2025,
+        "event": "Formula 3 champion"
+      },
+      {
+        "year": 2026,
+        "event": "Haas debut at Interlagos"
+      }
+    ]
+  }
+}
