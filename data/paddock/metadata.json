@@ -1,0 +1,21 @@
+{
+  "count": 19,
+  "failed": [],
+  "lastAttempt": "2026-12-31T01:22:01Z",
+  "lastSuccess": "2026-12-31T01:22:01Z",
+  "newest": "2026-12-29T11:00:13Z",
+  "schema": 1,
+  "sha256": "8d4f6eef0cb61ca42baf6d04326d27f80ec5915248774fd2283afc6a2d4a8845",
+  "sources": {
+    "editorial": {
+      "available": true,
+      "count": 16,
+      "lastSuccess": "2026-12-31T01:16:35Z"
+    },
+    "formula1": {
+      "available": true,
+      "count": 3,
+      "lastSuccess": "2026-12-31T01:22:01Z"
+    }
+  }
+}

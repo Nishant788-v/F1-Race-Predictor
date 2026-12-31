@@ -1,0 +1,369 @@
+[
+  {
+    "category": "Drivers",
+    "date": "2026-12-29T11:00:13Z",
+    "drivers": [],
+    "external": true,
+    "id": "f1-e7d87c2a8f36608c",
+    "source": "Formula 1",
+    "teams": [],
+    "title": "The F1 team bosses choose their top 10 drivers of 2026",
+    "url": "https://www.formula1.com/en/latest/article/exclusive-the-f1-team-bosses-choose-their-top-10-drivers-of-2026.1qfFMIiQemefd1G7bFCR1h"
+  },
+  {
+    "category": "Teams",
+    "date": "2026-12-29T10:57:50Z",
+    "drivers": [],
+    "external": true,
+    "id": "f1-1d8060df08d8cdec",
+    "source": "Formula 1",
+    "teams": [
+      "red_bull"
+    ],
+    "title": "Red Bull’s best and worst moments from 2026",
+    "url": "https://www.formula1.com/en/latest/article/end-of-year-report-red-bulls-best-and-worst-moments-from-2026-and-driver-head-to-heads.4IT1IvBsUJykicgna22fsK"
+  },
+  {
+    "category": "Teams",
+    "date": "2026-12-28T08:40:43Z",
+    "drivers": [],
+    "external": true,
+    "id": "f1-32e984b6bbe8c7dd",
+    "source": "Formula 1",
+    "teams": [
+      "mclaren"
+    ],
+    "title": "McLaren’s best and worst moments from 2026",
+    "url": "https://www.formula1.com/en/latest/article/end-of-year-report-mclarens-best-and-worst-moments-from-2026-and-driver-head-to-heads.5rZjxzWlMuLv4OW2GVcEtP"
+  },
+  {
+    "category": "Technical",
+    "date": "2026-12-16T17:24:55Z",
+    "drivers": [],
+    "id": "ferrari-sf27",
+    "image": "ferrari",
+    "source": "Formula 1",
+    "summary": "Ferrari has named its 2027 car and scheduled its unveiling for 17 February. Benedetto Vigna announced the plans while taking on the team principal’s duties.",
+    "takeaways": [
+      "The SF-27 name follows the pattern Ferrari adopted in 2015.",
+      "The announcement sets a launch date. The car pictured here is the 2026 Ferrari."
+    ],
+    "teams": [
+      "ferrari"
+    ],
+    "title": "Ferrari sets a February date for the SF-27",
+    "url": "https://www.formula1.com/en/latest/article/ferrari-ceo-benedetto-vigna-reveals-launch-date-and-name-of-2027-challenger.1NgILRLBj14c3CQuhAiMQk"
+  },
+  {
+    "category": "Interviews",
+    "circuit": "shanghai",
+    "date": "2026-12-16T15:33:48Z",
+    "drivers": [
+      "antonelli"
+    ],
+    "event": "2026/2",
+    "featured": true,
+    "id": "antonelli-shanghai",
+    "image": "person:antonelli",
+    "source": "Formula 1",
+    "summary": "On Beyond The Grid, Kimi Antonelli looked back at Shanghai and the relief of proving he could turn pole position into a Grand Prix victory.",
+    "takeaways": [
+      "China was his first pole and his first win in Formula 1.",
+      "Antonelli described how clearing that hurdle changed his sense of what he could achieve in his second season."
+    ],
+    "teams": [
+      "mercedes"
+    ],
+    "title": "The win that changed Antonelli’s expectations",
+    "url": "https://www.formula1.com/en/latest/article/it-was-a-big-relief-why-antonelli-felt-his-first-win-was-like-unlocking-a-new-video-game-level.3Q2AYUIWDAmXXuRTp3f8M2"
+  },
+  {
+    "category": "Teams",
+    "circuit": "yas_marina",
+    "date": "2026-12-15T16:09:51Z",
+    "drivers": [
+      "max_verstappen"
+    ],
+    "event": "2026/23",
+    "featured": true,
+    "id": "red-bull-radio",
+    "image": "singapore",
+    "source": "Formula 1",
+    "summary": "Tom Hart will take over as Max Verstappen’s race engineer in 2027. The handover ends a partnership with Gianpiero Lambiase that began in 2016.",
+    "takeaways": [
+      "Hart already covered four races in 2026, including Qatar.",
+      "Lambiase’s final race with Verstappen was their victory at Yas Marina. He is due to join McLaren as Chief Racing Officer on 1 July."
+    ],
+    "teams": [
+      "red_bull",
+      "mclaren"
+    ],
+    "title": "Red Bull changes the voice on Verstappen’s radio",
+    "url": "https://www.formula1.com/en/latest/article/red-bull-confirm-departure-of-verstappens-race-engineer-lambiase-as-new-racing-structure-announced.2vRviEoMAm2XpxZmGMkEQH"
+  },
+  {
+    "category": "Teams",
+    "date": "2026-12-14T09:34:19Z",
+    "drivers": [],
+    "id": "ferrari-vasseur",
+    "image": "ferrari",
+    "source": "Formula 1",
+    "summary": "Ferrari accepted Fred Vasseur’s resignation after four seasons in charge. He left both the team principal and general manager positions with immediate effect.",
+    "takeaways": [
+      "Vasseur ran the team from 2023 through the end of 2026.",
+      "The announcement came just over a week after the season finale in Abu Dhabi."
+    ],
+    "teams": [
+      "ferrari"
+    ],
+    "title": "Vasseur steps down at Ferrari",
+    "url": "https://www.formula1.com/en/latest/article/ferrari-announce-shock-resignation-of-vasseur-as-team-principal.6sDbGd3CnEIpptINL4jMUw"
+  },
+  {
+    "category": "Drivers",
+    "circuit": "rodriguez",
+    "date": "2026-12-13T14:03:15Z",
+    "drivers": [
+      "antonelli"
+    ],
+    "event": "2026/19",
+    "id": "antonelli-trophy",
+    "image": "mercedes",
+    "source": "Formula 1",
+    "summary": "Kimi Antonelli returned to the city of his first Grand Prix win to receive the drivers’ trophy. Mercedes collected the constructors’ award at the same FIA ceremony.",
+    "takeaways": [
+      "Antonelli secured the title in Mexico City in his second season.",
+      "Ten victories and 18 podium finishes helped him become the youngest champion in the sport’s history."
+    ],
+    "teams": [
+      "mercedes"
+    ],
+    "title": "Antonelli collects his first world title in Shanghai",
+    "url": "https://www.formula1.com/en/latest/article/this-is-just-the-beginning-antonelli-reflects-on-historic-title-triumph-as-he-receives-world-championship-trophy-at-fia-awards.2Rs13ay4pwKZsEFtaO7ndg"
+  },
+  {
+    "category": "FIA and Regulations",
+    "date": "2026-12-11T09:28:56Z",
+    "drivers": [],
+    "featured": true,
+    "id": "v8-framework",
+    "image": "venue:monza",
+    "source": "Formula 1",
+    "summary": "The World Motor Sport Council approved an engine framework for 2030. The plan pairs a turbocharged 2.1-litre V8 with electric power and sustainable fuel.",
+    "takeaways": [
+      "The framework sets a minimum power unit mass of 150 kg.",
+      "Detailed power unit rules are due before the council in June 2027. The chassis rules follow separately."
+    ],
+    "teams": [],
+    "title": "What the FIA has agreed for the return of the V8",
+    "url": "https://www.formula1.com/en/latest/article/v8-power-unit-framework-approved-by-fia-for-2030.5sLuRsAlpez9ili2KgTaQo"
+  },
+  {
+    "category": "Teams",
+    "date": "2026-12-10T16:47:58Z",
+    "drivers": [],
+    "id": "aston-martin-wheatley",
+    "image": "aston_martin",
+    "source": "Formula 1",
+    "summary": "Jonathan Wheatley will become Aston Martin team principal on 1 January 2027. The move allows Adrian Newey to concentrate on his work as managing technical partner.",
+    "takeaways": [
+      "Wheatley previously led Audi’s transition from Sauber and left in March.",
+      "He will take charge of the Silverstone team after it finished tenth in the 2026 constructors’ standings."
+    ],
+    "teams": [
+      "aston_martin"
+    ],
+    "title": "Wheatley takes the lead at Aston Martin in January",
+    "url": "https://www.formula1.com/en/latest/article/aston-martin-announce-wheatley-as-new-team-principal-in-managerial-reshuffle.6H2o0obz0nexXWW5aSGsZV"
+  },
+  {
+    "category": "Interviews",
+    "date": "2026-12-09T13:38:00Z",
+    "drivers": [
+      "lawson"
+    ],
+    "id": "lawson-contract",
+    "image": "person:lawson",
+    "source": "Formula 1",
+    "summary": "Liam Lawson spoke to Beyond The Grid about racing without a confirmed seat and how he dealt with that pressure differently in 2026.",
+    "takeaways": [
+      "Lawson contrasted the uncertainty with the impact it had on his racing the year before.",
+      "Racing Bulls eventually retained both Lawson and Arvid Lindblad for 2027."
+    ],
+    "teams": [
+      "rb"
+    ],
+    "title": "How Lawson handled the wait for a new contract",
+    "url": "https://www.formula1.com/en/latest/article/i-didnt-like-that-it-was-dragged-out-lawson-questioned-whether-they-were-waiting-for-me-to-fail-amid-contract-delay.T6MsllHnxPkWRFAVlxQjL"
+  },
+  {
+    "category": "FIA and Regulations",
+    "circuit": "yas_marina",
+    "date": "2026-12-09T11:11:47Z",
+    "drivers": [],
+    "id": "race-starts",
+    "image": "venue:bahrain",
+    "source": "Formula 1",
+    "summary": "The FIA has published local start times for all 24 rounds of the 2027 season, from the March opener in Bahrain to December’s finale in Abu Dhabi.",
+    "takeaways": [
+      "The Bahrain race is scheduled for 18:00 local time on 14 March.",
+      "The final weekend at Yas Marina runs from 10 to 12 December."
+    ],
+    "teams": [],
+    "title": "Start times announced for the 2027 calendar",
+    "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2027-f1-season-confirmed.1rQfmyNMmlfKoSXqRXuP6G"
+  },
+  {
+    "category": "Technical",
+    "circuit": "yas_marina",
+    "date": "2026-12-08T15:39:40Z",
+    "drivers": [
+      "hadjar",
+      "rafael_camara"
+    ],
+    "id": "hadjar-testing",
+    "image": "red_bull",
+    "source": "Formula 1",
+    "summary": "Isack Hadjar set the fastest lap for Red Bull when all eleven teams returned to the circuit after the Abu Dhabi Grand Prix.",
+    "takeaways": [
+      "Each team ran two cars during the test.",
+      "Rafael Câmara lost close to two hours after a hydraulic problem stopped his Haas early in the day."
+    ],
+    "teams": [
+      "red_bull",
+      "haas"
+    ],
+    "title": "Hadjar tops the final test at Yas Marina",
+    "url": "https://www.formula1.com/en/latest/article/hadjar-fastest-for-red-bull-as-f1-season-concludes-with-abu-dhabi-test.6fp3zS6IW1BTDPc4oakenw"
+  },
+  {
+    "category": "Technical",
+    "circuit": "yas_marina",
+    "date": "2026-12-08",
+    "drivers": [
+      "russell",
+      "antonelli"
+    ],
+    "id": "mercedes-tyres",
+    "image": "mercedes",
+    "source": "Mercedes",
+    "summary": "Kimi Antonelli and George Russell shared the tyre programme in Abu Dhabi. Fred Vesti used the second W17 for a full day of young driver testing.",
+    "takeaways": [
+      "Antonelli logged 82 laps in the morning and Russell added 71 after the changeover.",
+      "The race drivers worked on Pirelli’s 2027 tyres. Their laps were separate from Vesti’s programme."
+    ],
+    "teams": [
+      "mercedes"
+    ],
+    "title": "Mercedes splits the last day of running between three drivers",
+    "url": "https://www.mercedesamgf1.com/news/curtain-comes-down-on-2026-season-as-post-season-test-concludes-in-abu-dhabi"
+  },
+  {
+    "category": "Race Weekend",
+    "circuit": "yas_marina",
+    "date": "2026-12-06T14:52:24Z",
+    "drivers": [
+      "max_verstappen",
+      "piastri"
+    ],
+    "event": "2026/23",
+    "id": "abu-dhabi-finale",
+    "image": "venue:yas_marina",
+    "source": "Formula 1",
+    "summary": "Max Verstappen recovered from sixth to take the lead from Oscar Piastri on the penultimate lap of the Abu Dhabi Grand Prix.",
+    "takeaways": [
+      "Verstappen started fourth and was running second early on, before struggling on the medium tyres.",
+      "His fifth win of the season came in his last Grand Prix with race engineer Gianpiero Lambiase."
+    ],
+    "teams": [
+      "red_bull",
+      "mclaren"
+    ],
+    "title": "Verstappen catches Piastri with two laps to go",
+    "url": "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW"
+  },
+  {
+    "category": "Drivers",
+    "circuit": "yas_marina",
+    "date": "2026-12-06",
+    "drivers": [
+      "max_verstappen"
+    ],
+    "event": "2026/23",
+    "id": "verstappen-fan-vote",
+    "image": "person:max_verstappen",
+    "source": "Verstappen.com",
+    "summary": "Max Verstappen’s official site reports that he won the Driver of the Day vote after his late charge to victory in Abu Dhabi.",
+    "takeaways": [
+      "It was his twelfth such award of the season.",
+      "Verstappen made two pit stops while the McLarens stopped once."
+    ],
+    "teams": [
+      "red_bull"
+    ],
+    "title": "Verstappen takes the fan vote at the finale",
+    "url": "https://news.verstappen.com/en/article/6389"
+  },
+  {
+    "category": "Driver Market",
+    "date": "2026-11-26T09:04:19Z",
+    "drivers": [
+      "bearman"
+    ],
+    "id": "bearman-haas",
+    "image": "haas",
+    "source": "Formula 1",
+    "summary": "Ollie Bearman has signed a new deal with Haas. The announcement ahead of the Qatar Grand Prix settled the last open seat for next season.",
+    "takeaways": [
+      "The extension gives Bearman a third consecutive season with Haas.",
+      "He was the last driver on the 2027 grid to be confirmed."
+    ],
+    "teams": [
+      "haas"
+    ],
+    "title": "Bearman fills the final seat on the 2027 grid",
+    "url": "https://www.formula1.com/en/latest/article/bearman-to-continue-with-haas-for-2027-as-he-completes-next-years-grid.dRq9fWh9OGjhXuShgGnqE"
+  },
+  {
+    "category": "Driver Market",
+    "date": "2026-11-18T21:25:06Z",
+    "drivers": [
+      "bottas",
+      "perez"
+    ],
+    "id": "bottas-cadillac",
+    "image": "cadillac",
+    "source": "Formula 1",
+    "summary": "Cadillac has settled on an unchanged pairing for its second Formula 1 season. Valtteri Bottas joins Sergio Pérez on the team’s confirmed 2027 roster.",
+    "takeaways": [
+      "Pérez had already agreed a multi-year extension in Mexico.",
+      "Cadillac confirmed Bottas ahead of its home race in Las Vegas."
+    ],
+    "teams": [
+      "cadillac"
+    ],
+    "title": "Cadillac keeps Bottas alongside Pérez",
+    "url": "https://www.formula1.com/en/latest/article/cadillac-confirm-bottas-will-remain-with-the-team-in-2027.2FzTQfliXlMixOPFUMpPB4"
+  },
+  {
+    "category": "Driver Market",
+    "date": "2026-11-12T11:01:47Z",
+    "drivers": [
+      "lawson",
+      "arvid_lindblad"
+    ],
+    "id": "racing-bulls-lineup",
+    "image": "rb",
+    "source": "Formula 1",
+    "summary": "Racing Bulls has extended both drivers’ contracts for 2027, keeping Liam Lawson and Arvid Lindblad together for another season.",
+    "takeaways": [
+      "The joint announcement settled both seats at the Italian team.",
+      "Lawson’s position had been uncertain in the months before the decision."
+    ],
+    "teams": [
+      "rb"
+    ],
+    "title": "Lawson and Lindblad stay together at Racing Bulls",
+    "url": "https://www.formula1.com/en/latest/article/lawson-and-lindblad-to-remain-at-racing-bulls-for-2027-as-team-confirm-unchanged-line-up.1vwKafZKAx8zw2Tb4B8fPx"
+  }
+]
