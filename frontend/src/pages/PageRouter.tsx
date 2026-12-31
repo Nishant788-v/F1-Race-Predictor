@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import type { AppRoute } from "../types";
 
+const PaddockPage = lazy(() => import("./PaddockPage"));
 const DashboardPage = lazy(() => import("./DashboardPage").then((module) => ({ default: module.DashboardPage })));
 const StandingsPage = lazy(() => import("./StandingsPage").then((module) => ({ default: module.StandingsPage })));
 const DriversPage = lazy(() => import("./DriversPage").then((module) => ({ default: module.DriversPage })));
@@ -24,6 +25,8 @@ type PageRouterProps = {
 
 function Route({ route, onNavigateRoute }: PageRouterProps) {
   switch (route.page) {
+    case "paddock":
+      return <PaddockPage key={route.story} slug={route.story} />;
     case "driver-standings":
       return <StandingsPage key="drivers" kind="drivers" />;
     case "constructor-standings":

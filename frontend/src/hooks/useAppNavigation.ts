@@ -3,7 +3,7 @@ import type { AppRoute, PageId } from "../types";
 
 const VALID_PAGES = new Set<PageId>([
   "overview", "driver-standings", "constructor-standings", "drivers", "teams", "circuits",
-  "calendar", "results", "what-if", "comparison", "analytics", "data-management",
+  "calendar", "results", "paddock", "what-if", "comparison", "analytics", "data-management",
 ]);
 
 type PodiumHistoryState = { podiumPredict?: true; depth?: number };
@@ -12,6 +12,7 @@ export function routeFromHash(hash: string): AppRoute {
   const segments = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   const page = segments[0] as PageId;
   if (!VALID_PAGES.has(page)) return { page: "overview" };
+  if (page === "paddock" && segments.length > 1) return { page, story: segments.slice(1).join("/") };
   if (page === "calendar" && segments.length === 2) return { page, season: segments[1] };
   if (page === "results" && segments.length === 3 && /^\d{4}$/.test(segments[1]) && /^\d+$/.test(segments[2])) {
     return { page, season: segments[1], round: Number(segments[2]) };
@@ -50,6 +51,7 @@ function routeFromLocation() {
 }
 
 export function hashForRoute(route: AppRoute) {
+  if (route.page === "paddock" && route.story) return "#/paddock/" + route.story;
   if (route.invalidPath) return `#/${route.page}/${route.invalidPath}`;
   if (route.page === "calendar" && route.season) return `#/calendar/${route.season}`;
   if (route.page === "results" && route.round !== undefined) {

@@ -7,6 +7,7 @@ export type PageId =
   | "circuits"
   | "calendar"
   | "results"
+  | "paddock"
   | "what-if"
   | "comparison"
   | "analytics"
@@ -20,6 +21,7 @@ export type PageDefinition = {
 
 export type AppRoute = {
   page: PageId;
+  story?: string;
   driverNumber?: number;
   teamId?: string;
   season?: string;

@@ -68,7 +68,7 @@
 }
 .pp-brand { gap: 8px; font: italic 900 26px/1 Barlow, sans-serif; letter-spacing: -1px; color: white; }
 .pp-brand svg { width: 44px; height: 32px; }
-.pp-primary { gap: clamp(17px, 2vw, 36px); font-size: 15px; font-weight: 700; }
+.pp-primary { gap: clamp(16px, 1.7vw, 32px); font-size: 15px; font-weight: 700; }
 .pp-primary > *, .pp-primary button { position: relative; gap: 4px; }
 .pp-primary > a::after, .pp-primary > div > button::after {
   content: "";
@@ -112,7 +112,7 @@ body:has(#pp-drawer[open]) { overflow: hidden; }
   .pp-primary { gap: 15px; font-size: 14px; }
   .pp-brand { font-size: 23px; }
 }
-@media (max-width: 940px) {
+@media (max-width: 1010px) {
   :root { --race-nav-height: 70px; }
   .pp-primary { display: none; }
   .pp-menu { display: flex; min-height: 44px; }

@@ -8,10 +8,10 @@ import { SiteFooter } from "./SiteFooter";
 
 const labels: Record<PageId, string> = {
   overview: "Home", "driver-standings": "Driver standings", "constructor-standings": "Constructor standings",
-  drivers: "Drivers", teams: "Teams", circuits: "Circuits", calendar: "Calendar", results: "Results",
+  drivers: "Drivers", teams: "Teams", circuits: "Circuits", calendar: "Calendar", results: "Results", paddock: "Paddock",
   analytics: "Analytics", comparison: "Driver comparison", "data-management": "Data status", "what-if": "What-if (planned)",
 };
-const primary: PageId[] = ["overview", "driver-standings", "drivers", "teams", "circuits", "calendar", "results"];
+const primary: PageId[] = ["overview", "driver-standings", "drivers", "teams", "circuits", "calendar", "results", "paddock"];
 const more: PageId[] = ["constructor-standings", "comparison", "analytics", "data-management", "what-if"];
 
 export function Brand() {
@@ -34,7 +34,7 @@ type AppShellProps = {
 
 export function AppShell({ currentPage, onGoBack, onReplayIntro, theme, onToggleTheme, children }: AppShellProps) {
   const home = currentPage === "overview";
-  const competition = ["driver-standings", "constructor-standings", "results", "drivers", "teams", "circuits", "calendar"].includes(currentPage);
+  const competition = ["driver-standings", "constructor-standings", "results", "drivers", "teams", "circuits", "calendar", "paddock"].includes(currentPage);
   const [scrolled, setScrolled] = useState(() => window.scrollY > 24);
   const [expanded, setExpanded] = useState(false);
   const disclosure = useRef<HTMLDivElement>(null);
@@ -43,7 +43,7 @@ export function AppShell({ currentPage, onGoBack, onReplayIntro, theme, onToggle
 
   useEffect(() => {
     const scroll = () => setScrolled(window.scrollY > 24);
-    const desktop = window.matchMedia("(min-width: 941px)");
+    const desktop = window.matchMedia("(min-width: 1011px)");
     const close = () => {
       mobile.current?.close();
       setExpanded(false);
