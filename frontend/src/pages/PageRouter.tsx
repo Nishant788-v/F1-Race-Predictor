@@ -15,7 +15,7 @@ const CalendarPage = lazy(() => import("./RacePages").then((module) => ({ defaul
 const ResultsPage = lazy(() => import("./ResultsPage").then((module) => ({ default: module.ResultsPage })));
 const WhatIfPage = lazy(() => import("./FuturePages").then((module) => ({ default: module.WhatIfPage })));
 const ComparisonPage = lazy(() => import("./ComparisonPage"));
-const AnalyticsPage = lazy(() => import("./FuturePages").then((module) => ({ default: module.AnalyticsPage })));
+const AnalyticsPage = lazy(() => import("./AnalyticsPage"));
 const DataManagementPage = lazy(() => import("./DataManagementPage").then((module) => ({ default: module.DataManagementPage })));
 
 type PageRouterProps = {

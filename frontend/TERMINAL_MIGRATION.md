@@ -28,5 +28,5 @@ The C++ terminal application remains the source implementation for all of these 
 
 - `drivers.csv`, `circuits.csv`, live standings, calendar, results, and metadata are bundled as read-only snapshots at frontend build time.
 - The What-if Predictor intentionally makes no prediction. Its inputs are visual and interaction-ready only.
-- Driver Comparison shows only existing local metrics. Analytics shows only current standings data; historical progression is explicitly pending.
+- Driver Comparison and Analytics use the read-only Grand Prix archive and existing pre-race features. The official standings snapshot has its own cutoff. Data Management shows coverage, missing values and validation reports for each dataset.
 - A future FastAPI service should expose read-only data endpoints and a controlled update endpoint that calls the existing Python updater rather than rewriting it in JavaScript.

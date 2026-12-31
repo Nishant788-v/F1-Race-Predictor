@@ -51,6 +51,14 @@ The page covers 34 drivers in the 2022–2026 Grand Prix archive. A shared race 
 
 Run `node --test tests/comparison.test.mjs` from `frontend` for the comparison checks or `node --test --test-concurrency=1 tests/*.test.mjs` for the full frontend suite.
 
+## Analytics and data management
+
+[Analytics](http://localhost:5173/#/analytics) shows the selected driver or constructor alongside up to four other GP points leaders. Select a legend name to isolate a series. Filter the field by circuit and season, then select a year in the points-per-GP panel to change the season. The field table shows the sample sizes behind averages, population standard deviations and rates.
+
+Team points combine the cars for each race. Reliability counts car starts individually. Grid versus finish uses only paired observations because starting slots can be missing or invalid. The archive contains no qualifying classifications. Pre-race form uses earlier races across all circuits, even with a circuit filter active.
+
+[Data management](http://localhost:5173/#/data-management) compares the bundled records with the archive and feature metadata. It shows the results of saved integration and leakage checks, along with disagreements between the archive and the standings snapshot. Run `node --test tests/analytics.test.mjs` from `frontend` to reconcile field totals, dataset checksums and blank counts against the source CSVs.
+
 ## Homepage data and photography
 
 The 2026 standings and classifications come from the same [Jolpica snapshot](../data/standings_metadata.json). Its results stop at Qatar, Round 22. Its calendar also lists Abu Dhabi, Round 23. The [historical archive](../data/historical/metadata.json) was generated later, on 27 December, and includes that final race. The footer reads the archive and feature metadata separately. The homepage never adds the extra race to Round 22 points, wins or podiums.
