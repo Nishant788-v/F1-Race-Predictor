@@ -1,3 +1,4 @@
+import { InsidePaddock } from "../components/Paddock";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { teamStyle } from "../components/Competition";
 import { Flag, Logo, PerformanceChart, Portrait, Sources, Stats, Timeline } from "../components/ProfileElements";
@@ -81,6 +82,7 @@ export function DriverProfilePage({ driverNumber, onNavigateRoute }: {
         ["Best championship", "P"+bio.bestSeason]]} />
     </section>
     <section className="pf-section pf-split"><h2>Career timeline</h2><Timeline items={bio.timeline} /></section>
+    <InsidePaddock subject={{ driver: driver.id }} />
     <Sources links={links} images={[driver.portrait, ...profileAssets.filter((item) => item.entity === team.team_id)]} />
   </article>;
 }

@@ -1,3 +1,4 @@
+import { InsidePaddock } from "../components/Paddock";
 import { ArrowLeft } from "lucide-react";
 import { teamStyle } from "../components/Competition";
 import { Flag, Logo, PerformanceChart, Sources, Stats, Timeline } from "../components/ProfileElements";
@@ -110,6 +111,7 @@ export function TeamProfilePage({ teamId, onNavigateRoute }: {
         {teamId === "haas" && " The 2022 São Paulo qualifying result counts as a pole in this record."}</p>
       <Timeline items={bio.timeline} />
     </section>
+    <InsidePaddock subject={{ team: teamId }} />
     <Sources images={credits} links={links} />
   </article>;
 }

@@ -1,3 +1,4 @@
+import { InsidePaddock } from "../components/Paddock";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Stats } from "../components/ProfileElements";
@@ -147,6 +148,7 @@ export function CircuitProfilePage({ circuitId, season, showHistory, onNavigateR
     <DriverComparison events={v.events} />
     <RaceHistory key={event.id} event={event} />
     <CircuitLeaders events={v.events} />
+    <InsidePaddock subject={{ circuit: v.key }} />
     <VenueCredits list={[v]} season={event.season} />
   </article>;
 }

@@ -1,3 +1,4 @@
+import { InsidePaddock } from "../components/Paddock";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { RaceHero } from "../components/RaceHero";
@@ -132,6 +133,7 @@ export function DashboardPage() {
         <Standings />
         {race && <RaceInsights race={race} />}
       </div>
+      <InsidePaddock />
       <Profiles />
       <CalendarPreview />
     </div>

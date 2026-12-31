@@ -1,3 +1,4 @@
+import { InsidePaddock } from "../components/Paddock";
 import { useState } from "react";
 import type { CSSProperties } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -198,6 +199,7 @@ export function ResultsPage({ selectedRound, season = currentSeason }: { selecte
         <p className="cp-note">A zero grid does not confirm a pit-lane start. A lapped driver may still have a recorded time gap.
           Links open current profiles. Names, numbers and teams in this table follow the selected race.</p>
       </section>
+    <InsidePaddock subject={{ event: event.id }} />
     <VenueCredits list={[v]} season={season} />
     <Sources links={[]} images={images} />
   </div>;
