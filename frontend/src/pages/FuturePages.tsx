@@ -1,5 +1,4 @@
-import { profiles } from "../data/profiles";
-import { BarChart3, CloudRain, Gauge, GitCompareArrows, LockKeyhole, Sparkles } from "lucide-react";
+import { BarChart3, CloudRain, Gauge, LockKeyhole, Sparkles } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
@@ -14,24 +13,6 @@ export function WhatIfPage() {
   return <>
     <PageHeader eyebrow="Future capability" title="What-if predictor" description="The prediction engine does not exist yet. The controls below are an interaction-ready interface only and produce no prediction." />
     <section className="future-layout"><form className="panel predictor-panel" onSubmit={(event) => event.preventDefault()}><div className="panel-heading"><div><p className="eyebrow">Conditions</p><h2>Race setup</h2></div><CloudRain size={19} /></div><label>Driver<select value={driver} onChange={(event) => setDriver(event.target.value)}>{currentDrivers.map((entry) => <option key={entry.number}>{entry.driver_name}</option>)}</select></label><label>Grand Prix / circuit<select value={circuit} onChange={(event) => setCircuit(event.target.value)}>{circuits.map((entry) => <option key={entry.circuit_id}>{entry.circuit_name}</option>)}</select></label><fieldset><legend>Weather</legend><div className="segmented">{["Dry", "Wet"].map((entry) => <button className={weather === entry ? "selected" : ""} key={entry} type="button" onClick={() => setWeather(entry)}>{entry}</button>)}</div></fieldset><label>Starting grid: <strong>P{grid}</strong><input type="range" min="1" max="20" value={grid} onChange={(event) => setGrid(Number(event.target.value))} /></label><fieldset><legend>Tyre strategy</legend><div className="segmented">{["One-stop", "Two-stop"].map((entry) => <button className={strategy === entry ? "selected" : ""} key={entry} type="button" onClick={() => setStrategy(entry)}>{entry}</button>)}</div></fieldset><p className="data-note">Inputs are not sent anywhere. Backend prediction integration is pending.</p></form><article className="panel prediction-pending"><span className="coming-soon"><LockKeyhole size={14} /> Coming soon</span><Sparkles size={32} /><h2>Prediction engine pending</h2><p>Expected finishing position, win probability, podium probability and contribution factors will appear here after a validated engine is implemented.</p><div className="prediction-placeholders"><div><span>Expected finish</span><b>—</b></div><div><span>Win chance</span><b>—</b></div><div><span>Podium chance</span><b>—</b></div></div><p className="muted">No calculation or probability is shown because the project does not provide a prediction model.</p></article></section>
-  </>;
-}
-
-export function ComparisonPage({ initialDriver }: { initialDriver?: number }) {
-  const [first, setFirst] = useState(initialDriver ?? currentDrivers[0]?.number ?? 0);
-  const [second, setSecond] = useState(currentDrivers.find((driver) => driver.number !== first)?.number ?? 0);
-  const firstDriver = currentDrivers.find((driver) => driver.number === first) ?? currentDrivers[0];
-  const secondDriver = currentDrivers.find((driver) => driver.number === second) ?? currentDrivers[1];
-  const metricRows = [
-    ["Current points", firstDriver?.points ?? 0, secondDriver?.points ?? 0],
-    ["Current wins", firstDriver?.wins ?? 0, secondDriver?.wins ?? 0],
-    ["Championship position", firstDriver?.position ?? 0, secondDriver?.position ?? 0],
-    ["Titles through the 2026 finale", profiles.find((p) => p.number === first)?.bio.titles ?? 0, profiles.find((p) => p.number === second)?.bio.titles ?? 0],
-  ] as const;
-  return <>
-    <PageHeader eyebrow={`Driver comparison · ${currentSeason}`} title="Driver comparison" description="Compare points, wins and championship positions." />
-    <section className="panel comparison-controls"><GitCompareArrows size={19} /><label>Driver A<select value={first} onChange={(event) => setFirst(Number(event.target.value))}>{currentDrivers.map((entry) => <option value={entry.number} key={entry.number}>{entry.driver_name}</option>)}</select></label><span>vs</span><label>Driver B<select value={second} onChange={(event) => setSecond(Number(event.target.value))}>{currentDrivers.map((entry) => <option value={entry.number} key={entry.number}>{entry.driver_name}</option>)}</select></label></section>
-    <section className="panel comparison-table"><div className="compare-name"><div><small>Driver A</small><h2>{firstDriver?.driver_name}</h2><span>{firstDriver?.team}</span></div><strong>ACTUAL<br />METRICS</strong><div><small>Driver B</small><h2>{secondDriver?.driver_name}</h2><span>{secondDriver?.team}</span></div></div>{metricRows.map(([label, firstValue, secondValue]) => { const total = Math.max(firstValue, secondValue, 1); return <div className="comparison-row" key={label}><strong>{firstValue}</strong><div><span>{label}</span><div className="dual-bar"><i style={{ width: `${(firstValue / total) * 50}%` }} /><i style={{ width: `${(secondValue / total) * 50}%` }} /></div></div><strong>{secondValue}</strong></div>; })}<p className="data-note">Season points and wins reflect Round 22. World titles include the 2026 finale.</p></section>
   </>;
 }
 

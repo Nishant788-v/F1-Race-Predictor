@@ -23,6 +23,7 @@ export type AppRoute = {
   page: PageId;
   story?: string;
   driverNumber?: number;
+  comparison?: { left: string; right: string; circuit: string; view?: string; detail?: string };
   teamId?: string;
   season?: string;
   round?: number;

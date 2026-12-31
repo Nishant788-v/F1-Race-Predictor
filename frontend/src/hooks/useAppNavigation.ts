@@ -21,6 +21,10 @@ export function routeFromHash(hash: string): AppRoute {
     return { page, round: Number(segments[1]) };
   }
   if (page === "results" && segments.length > 1) return { page, invalidPath: segments.slice(1).join("/") };
+  if (page === "comparison" && segments.length >= 5 && segments.length <= 7) {
+    const [, left, right, season, circuit, view, detail] = segments;
+    return { page, season, comparison: { left, right, circuit, view, detail } };
+  }
   if ((page === "drivers" || page === "comparison") && segments.length > 1) {
     if (segments.length === 2 && /^\d+$/.test(segments[1])) {
       return { page, driverNumber: Number(segments[1]) };
@@ -51,6 +55,10 @@ function routeFromLocation() {
 }
 
 export function hashForRoute(route: AppRoute) {
+  if (route.page === "comparison" && route.comparison) {
+    const { left, right, circuit, view, detail } = route.comparison;
+    return ["#", "comparison", left, right, route.season, circuit, view, detail].filter(Boolean).join("/");
+  }
   if (route.page === "paddock" && route.story) return "#/paddock/" + route.story;
   if (route.invalidPath) return `#/${route.page}/${route.invalidPath}`;
   if (route.page === "calendar" && route.season) return `#/calendar/${route.season}`;

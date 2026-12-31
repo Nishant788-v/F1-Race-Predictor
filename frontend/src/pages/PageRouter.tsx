@@ -14,7 +14,7 @@ const NotFoundProfile = lazy(() => import("./ProfilePages").then((module) => ({ 
 const CalendarPage = lazy(() => import("./RacePages").then((module) => ({ default: module.CalendarPage })));
 const ResultsPage = lazy(() => import("./ResultsPage").then((module) => ({ default: module.ResultsPage })));
 const WhatIfPage = lazy(() => import("./FuturePages").then((module) => ({ default: module.WhatIfPage })));
-const ComparisonPage = lazy(() => import("./FuturePages").then((module) => ({ default: module.ComparisonPage })));
+const ComparisonPage = lazy(() => import("./ComparisonPage"));
 const AnalyticsPage = lazy(() => import("./FuturePages").then((module) => ({ default: module.AnalyticsPage })));
 const DataManagementPage = lazy(() => import("./DataManagementPage").then((module) => ({ default: module.DataManagementPage })));
 
@@ -62,7 +62,7 @@ function Route({ route, onNavigateRoute }: PageRouterProps) {
     case "what-if":
       return <WhatIfPage />;
     case "comparison":
-      return <ComparisonPage key={route.driverNumber} initialDriver={route.driverNumber} />;
+      return <ComparisonPage route={route} navigate={onNavigateRoute} />;
     case "analytics":
       return <AnalyticsPage />;
     case "data-management":

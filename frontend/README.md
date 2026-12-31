@@ -39,6 +39,18 @@ npm run build
 
 See [TERMINAL_MIGRATION.md](./TERMINAL_MIGRATION.md) for the V0.1–V0.4 menu mapping and backend boundaries.
 
+## Driver comparison
+
+Open **More → Driver comparison** or choose **Compare drivers** on a driver profile. Select either portrait to search by name, code, number or team. **Copy link** preserves the drivers, season, circuit, view and selected chart or pre-race cutoff. For example, [Norris vs Piastri at Monza](http://localhost:5173/#/comparison/norris/piastri/all/monza/history) opens their circuit history.
+
+The page covers 34 drivers in the 2022–2026 Grand Prix archive. A shared race counts toward the head-to-head score only when both drivers have numeric finishes with finished or lapped status. A tie awards no win. A dash indicates missing or ineligible data. Unequal samples show their counts without highlighting a winner.
+
+- **Overview, trends and race results** use the selected Grand Prix classifications. The 2026 archive includes Round 23. Official standings use the separate Round 22 snapshot, including sprint points and championship adjustments.
+- **Circuit history** includes earlier seasons from 2022 through the selected year. **Career** uses profile totals through the 2026 finale, independent of filters.
+- **Pre-race form** reads the existing [combined features](../data/features/combined_features.csv) for the selected race and constructor. The calculation windows exclude that race and can cross seasons and circuits.
+
+Run `node --test tests/comparison.test.mjs` from `frontend` for the comparison checks or `node --test --test-concurrency=1 tests/*.test.mjs` for the full frontend suite.
+
 ## Homepage data and photography
 
 The 2026 standings and classifications come from the same [Jolpica snapshot](../data/standings_metadata.json). Its results stop at Qatar, Round 22. Its calendar also lists Abu Dhabi, Round 23. The [historical archive](../data/historical/metadata.json) was generated later, on 27 December, and includes that final race. The footer reads the archive and feature metadata separately. The homepage never adds the extra race to Round 22 points, wins or podiums.

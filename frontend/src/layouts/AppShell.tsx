@@ -34,7 +34,7 @@ type AppShellProps = {
 
 export function AppShell({ currentPage, onGoBack, onReplayIntro, theme, onToggleTheme, children }: AppShellProps) {
   const home = currentPage === "overview";
-  const competition = ["driver-standings", "constructor-standings", "results", "drivers", "teams", "circuits", "calendar", "paddock"].includes(currentPage);
+  const competition = ["driver-standings", "constructor-standings", "results", "drivers", "teams", "circuits", "calendar", "paddock", "comparison"].includes(currentPage);
   const [scrolled, setScrolled] = useState(() => window.scrollY > 24);
   const [expanded, setExpanded] = useState(false);
   const disclosure = useRef<HTMLDivElement>(null);
