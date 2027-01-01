@@ -46,6 +46,12 @@ jobs:
       - name: Run Python tests
         run: python -m unittest discover -s scripts -p "test_*.py" -v
 
+      - name: Regenerate and verify the retrospective dataset in temporary storage
+        run: |
+          python scripts/build_ml_dataset.py --output-dir "$RUNNER_TEMP/ml-071"
+          python scripts/verify_ml_dataset.py --output-dir "$RUNNER_TEMP/ml-071"
+          echo "701bb403335a5d5905f2f205ab4fe40882c5ce16b9f4dc36cfba5025b118243b  $RUNNER_TEMP/ml-071/manifest.json" | sha256sum --check
+
       - name: Configure CMake
         run: cmake -S . -B build
 

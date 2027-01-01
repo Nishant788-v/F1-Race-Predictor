@@ -9,3 +9,6 @@ __pycache__/
 *.pem
 *.key
 *.pfx
+
+# Regenerate locally. Derived datasets and staging backups await redistribution review.
+/data/ml/
