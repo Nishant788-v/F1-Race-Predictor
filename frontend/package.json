@@ -1,10 +1,12 @@
 {
   "name": "podiumpredict-frontend",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.6.10",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "typecheck": "tsc --noEmit --noUnusedLocals --noUnusedParameters && tsc --noEmit -p tsconfig.node.json --tsBuildInfoFile node_modules/.tmp/vite.tsbuildinfo",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },
@@ -23,6 +25,6 @@
     "postcss": "^8.5.1",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.2",
-    "vite": "^5.4.14"
+    "vite": "^6.4.6"
   }
 }

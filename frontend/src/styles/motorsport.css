@@ -1,0 +1,148 @@
+@font-face {
+  font-family: "Space Grotesk";
+  font-weight: 300 700;
+  src: url("/fonts/SpaceGrotesk-wght.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 700;
+  src: url("/fonts/BarlowCondensed-Bold.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  font-weight: 900;
+  font-style: italic;
+  src: url("/fonts/Barlow-BlackItalic.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --race-bg: #0b0d12;
+  --race-text: #f7f8fb;
+  --race-muted: #b2b7c4;
+  --race-line: #353a45;
+  --race-hot: #ff554c;
+  --race-accent: #ff837c;
+  --race-nav-height: 92px;
+  scroll-padding-top: calc(var(--race-nav-height) + 12px);
+}
+:root[data-theme="light"] :is(.pp-home, .pp-competition) {
+  --race-bg: #fafafc;
+  --race-text: #12141b;
+  --race-muted: #545861;
+  --race-line: #c8cbd2;
+  --race-accent: #b42016;
+}
+.pp-header, .pp-home, .pp-competition, .pp-footer, #pp-drawer {
+  color: var(--race-text);
+  background: var(--race-bg);
+  font: 400 16px/1.5 "Space Grotesk", Arial, sans-serif;
+}
+.pp-wrap { width: min(89%, 1320px); margin-inline: auto; }
+:is(.pp-header, .pp-home, .pp-competition, .pp-footer) :focus-visible { outline: 3px solid var(--race-accent); outline-offset: 3px; }
+.pp-skip { position: fixed; top: -100px; left: 12px; background: white; color: black; padding: 10px; z-index: 60; }
+.pp-skip:focus { top: 12px; }
+#main:focus { outline: none; }
+.site-shell .route-loading, .content-shell .predictor-panel :is(label,legend,.data-note),
+.content-shell .eyebrow { color:var(--pp-muted); }
+.content-shell .predictor-panel :is(label,legend,.data-note,.segmented button,select) { font-size:.875rem; }
+html[data-theme] .predictor-panel .segmented button[aria-pressed=true] {
+  background:#be1610; color:#fff; border-color:#be1610;
+}
+.content-shell :is(.page-header h1,.panel-heading h2,.prediction-pending h2) {
+  font-family:"Space Grotesk",sans-serif; font-weight:700; letter-spacing:-.04em;
+}
+.content-shell .prediction-pending { background:#17171b; color:#fff; }
+.content-shell .section-crumb span { color:var(--pp-muted); }
+.content-shell :focus-visible, #pp-drawer :focus-visible {
+  outline:3px solid var(--race-accent); outline-offset:3px;
+}
+.route-error { padding-block:64px; font:500 18px/1.5 "Space Grotesk", sans-serif; }
+.route-error h1 { font-size:clamp(32px,5vw,62px); font-weight:650; }
+.route-error :is(a,button) { display:inline-block; margin:20px 24px 0 0; text-decoration:underline; }
+/* Keep the profile hit area below the separate photo credit link. */
+.driver-card-media-link { position: relative; }
+.pp-portrait-link { position: absolute; inset: 0; z-index: 1; }
+
+.pp-header { position: sticky; z-index: 40; top: 0; }
+.pp-header.pp-overlay {
+  position: fixed;
+  inset: 0 0 auto;
+  background: linear-gradient(#070911b8, transparent);
+  transition: background-color .22s;
+}
+.pp-header.pp-solid { background-color: #0b0d12; }
+.pp-bar, .pp-brand, .pp-primary, .pp-primary button, .pp-foot-top {
+  display: flex;
+  align-items: center;
+}
+.pp-bar {
+  justify-content: space-between;
+  height: var(--race-nav-height);
+  border-bottom: 1px solid #ffffff4d;
+}
+.pp-brand { gap: 8px; font: italic 900 26px/1 Barlow, sans-serif; letter-spacing: -1px; color: white; }
+.pp-brand svg { width: 44px; height: 32px; }
+.pp-primary { gap: clamp(16px, 1.7vw, 32px); font-size: 15px; font-weight: 700; }
+.pp-primary > *, .pp-primary button { position: relative; gap: 4px; }
+.pp-primary > a::after, .pp-primary > div > button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -9px;
+  height: 3px;
+  background: var(--race-hot);
+  transform: scaleX(0);
+  transition: transform .18s;
+}
+.pp-primary > :is(a:hover, a[aria-current], .pp-current)::after, .pp-primary > div > :is(button:hover, .pp-current, [aria-expanded=true])::after {
+  transform: scaleX(1);
+}
+.pp-season { color: #d9dce6; font: 700 14px/1.35 "Space Grotesk", sans-serif; letter-spacing: .11em; white-space: nowrap; }
+.pp-season span { margin: 0 6px; color: var(--race-hot); }
+.pp-menu { display: none; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; }
+#pp-more { position: absolute; top: calc(100% + 20px); right: 0; width: 244px; padding: 6px 20px; background: #121620; }
+.pp-options > * { display: block; width: 100%; text-align: left; padding: 11px 0; min-height: 44px; }
+.pp-options > * + * { border-top: 1px solid var(--race-line); }
+.pp-options :is(:hover, [aria-current]), .pp-footer a:hover { color: var(--race-accent); }
+#pp-drawer { margin: 0 0 0 auto; width: min(100%, 420px); max-width: 100%; height: 100dvh; max-height: none; overscroll-behavior: contain; }
+#pp-drawer::backdrop { background: #030610ab; }
+body:has(#pp-drawer[open]) { overflow: hidden; }
+.pp-drawer-inner { padding: 0 5% 24px; }
+.pp-drawer-inner .pp-bar { position: sticky; top: 0; background: var(--race-bg); }
+.pp-drawer-inner button { min-width: 44px; min-height: 44px; }
+.pp-drawer-inner button svg { margin-left: auto; }
+.pp-drawer-inner nav { font-size: 18px; font-weight: 600; }
+
+.pp-footer { padding: 44px 0; color: var(--race-muted); font-size: 14px; border-top: 1px solid var(--race-line); }
+.pp-foot-top { justify-content: space-between; color: white; }
+.pp-footer nav { display: flex; flex-wrap: wrap; gap: 14px 24px; padding: 26px 0; margin-bottom: 24px; border-bottom: 1px solid var(--race-line); color: white; }
+.pp-footer p { margin-block: 8px; }
+.pp-footer details { margin-block: 16px; overflow-wrap: anywhere; }
+.pp-footer summary { cursor: pointer; color: white; }
+.pp-footer :is(p, li) a { text-decoration: underline; text-underline-offset: 3px; }
+.pp-footer li { margin: 10px 0; }
+
+@media (max-width: 1150px) {
+  .pp-wrap { width: 93%; }
+  .pp-primary { gap: 15px; font-size: 14px; }
+  .pp-brand { font-size: 23px; }
+}
+@media (max-width: 1010px) {
+  :root { --race-nav-height: 70px; }
+  .pp-primary { display: none; }
+  .pp-menu { display: flex; min-height: 44px; }
+}
+@media (max-width: 700px) {
+  :root { --race-nav-height: 64px; }
+  .pp-wrap { width: 90%; }
+  .pp-season { display: none; }
+  .pp-brand { font-size: 22px; gap: 6px; }
+  .pp-brand svg { width: 35px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  :is(.pp-header, .pp-home, .pp-footer), :is(.pp-header, .pp-home, .pp-footer) *,
+  .pp-primary > a::after, .pp-primary button::after { animation: none !important; transition: none !important; }
+}

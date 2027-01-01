@@ -1,24 +1,68 @@
-import { CalendarCheck2, ChevronRight, Flag, Search } from "lucide-react";
-import { useMemo, useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { calendar, completedRaces, formatDate, resultsByRound } from "../data/projectData";
+import { ArrowRight, LayoutGrid, List } from "lucide-react";
+import { countries, Location, normal, Photo, Track, useFilters, VenueCredits } from "../components/VenueElements";
+import { eventStatus, resultsUrl, schedule, seasons } from "../data/archive";
+import { currentSeason, formatDate } from "../data/projectData";
+import { venueIndex } from "../data/venues";
 
-export function CalendarPage() {
-  const [query, setQuery] = useState("");
-  const completed = new Set(completedRaces.map((race) => race.round));
-  const races = useMemo(() => calendar.filter((race) => `${race.race_name} ${race.circuit_name} ${race.country}`.toLowerCase().includes(query.toLowerCase())), [query]);
-  return <>
-    <PageHeader eyebrow="V0.4 Jolpica data" title="Race calendar" description="The scheduled season calendar from the existing generated CSV snapshot." />
-    <section className="panel table-panel"><div className="toolbar"><label className="search-field"><Search size={16} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search Grand Prix, circuit or country" /></label><span className="toolbar-status"><CalendarCheck2 size={15} /> {completed.size} completed</span></div><div className="calendar-list">{races.map((race) => <article key={race.round} className="calendar-row"><span className="round-number">{race.round.toString().padStart(2, "0")}</span><div><h2>{race.race_name}</h2><p>{race.circuit_name} · {race.locality}, {race.country}</p></div><time dateTime={race.date}>{formatDate(race.date)}</time><span className={completed.has(race.round) ? "race-status race-complete" : "race-status"}>{completed.has(race.round) ? "Completed" : "Scheduled"}</span><ChevronRight size={17} /></article>)}</div></section>
-  </>;
-}
-
-export function ResultsPage() {
-  const [round, setRound] = useState(completedRaces[completedRaces.length - 1]?.round ?? 0);
-  const race = completedRaces.find((entry) => entry.round === round);
-  const rows = resultsByRound[round] ?? [];
-  return <>
-    <PageHeader eyebrow="V0.4 Jolpica data" title="Race results" description="Completed-race summaries and classifications from the existing generated result files." actions={<select value={round} onChange={(event) => setRound(Number(event.target.value))} aria-label="Choose race result">{completedRaces.map((entry) => <option key={entry.round} value={entry.round}>R{entry.round} · {entry.race_name}</option>)}</select>} />
-    {race ? <><section className="race-page-hero"><img src="/images/rb19-inspired-concept.png" alt="Illustrative Formula 1 concept visual" /><div><p className="kicker">Round {race.round} · {formatDate(race.date)}</p><h2>{race.race_name}</h2><p>{race.circuit_name}</p><small>Illustrative concept visual, not a photograph of this Grand Prix.</small></div></section><section className="results-layout"><article className="panel result-hero"><p className="eyebrow">Race result</p><h2>{race.winner}</h2><p>Winner · {race.winning_team}</p><div className="winner-block"><Flag size={18} /><div><small>Classification details</small><strong>{race.laps} laps</strong><span>{race.total_finishers} classified finishers</span></div></div></article><article className="panel table-panel"><div className="panel-heading"><div><p className="eyebrow">Classification</p><h2>Finishing order</h2></div><span className="data-chip">Actual result</span></div><div className="table-scroll"><table><thead><tr><th>Pos.</th><th>Driver</th><th>Team</th><th>Grid</th><th>Laps</th><th>Points</th><th>Status / time</th></tr></thead><tbody>{rows.map((entry) => <tr key={`${entry.position}-${entry.driver_name}`}><td><span className="position-pill">P{entry.position}</span></td><td><strong>{entry.driver_name}</strong><small>#{entry.number}</small></td><td>{entry.team}</td><td>{entry.grid}</td><td>{entry.laps}</td><td className="numeric">{entry.points}</td><td>{entry.time || entry.status}</td></tr>)}</tbody></table></div>{rows.length === 0 ? <div className="empty-state">The selected completed-race summary exists, but no classification file was found in the snapshot.</div> : null}</article></section></> : <div className="empty-state">No completed race data is available in the current snapshot.</div>}
-  </>;
+export function CalendarPage({ season = currentSeason }: { season?: string }) {
+  const initial = { search: "", country: "", completed: false, newest: false, list: false };
+  const [f, update] = useFilters("seasonFilters", initial);
+  const races = schedule(season);
+  const shown = races.filter((race) => {
+    const v = venueIndex.get(race.circuitId)!;
+    return (!f.country || f.country === v.country) && (!f.completed || race.result)
+      && normal([race.name, v.name, v.location, v.country].join(" ")).includes(normal(f.search));
+  });
+  if (f.newest) shown.reverse();
+  if (!seasons.includes(season)) return <div className="pp-wrap pf-page"><h1>Season unavailable</h1><a href="#/calendar">Return to calendar</a></div>;
+  return <div className="pp-wrap pf-page vn-page">
+    <div className="pf-label">{season} &nbsp; / &nbsp; {races.length} Grands Prix</div>
+    <h1>Race calendar</h1>
+    <div className="pf-tools">
+      <select value={season} aria-label="Calendar season" onChange={(e) => { location.hash = "#/calendar/" + e.target.value; }}>
+        {seasons.map((year) => <option key={year}>{year}</option>)}
+      </select>
+      <input type="search" aria-label="Search calendar" value={f.search} placeholder="Search race, circuit or country" onChange={(e) => update({ search: e.target.value })} />
+      <select aria-label="Country" value={f.country} onChange={(e) => update({ country: e.target.value })}>
+        <option value="">All countries</option>{countries
+          .map((country) => <option key={country}>{country}</option>)}
+      </select>
+      <select aria-label="Calendar order" value={String(f.newest)} onChange={(e) => update({ newest: e.target.value === "true" })}>
+        <option value="false">Earliest first</option><option value="true">Latest first</option>
+      </select>
+      <label><input type="checkbox" checked={f.completed} onChange={(e) => update({ completed: e.target.checked })} /> Completed only</label>
+    </div>
+    <div className="pf-count">
+      <span role="status">{shown.length} of {races.length} races</span>
+      <button onClick={() => update({ ...initial, list: f.list })}>Clear filters</button>
+      <div className="pf-switch">
+        <button aria-pressed={!f.list} onClick={() => update({ list: false })}><LayoutGrid size={16} /> Grid</button>
+        <button aria-pressed={f.list} onClick={() => update({ list: true })}><List size={16} /> List</button>
+      </div>
+    </div>
+    <div className={f.list ? "vn-list" : "vn-grid"}>
+      {shown.map((race) => {
+        const v = venueIndex.get(race.circuitId)!;
+        const winner = race.result?.classification.podium.find((row) => row.position === 1);
+        return <article className="vn-event" key={race.id} data-event={race.id}>
+          <a href={`#/circuits/${v.id}/${season}`} className="vn-picture" aria-label={v.name + " profile"}>
+            {!f.list && <Photo venue={v} small />}
+            <Track venue={v} season={race.season} />
+          </a>
+          <div className="vn-event-text">
+            <div className="vn-caption">R{String(race.round).padStart(2,"0")} &nbsp; / &nbsp; {formatDate(race.date)}</div>
+            <h2>{race.name}</h2>
+            <Location venue={v} />
+            <a className="vn-route" href={`#/circuits/${v.id}/${season}`}>{v.name}</a>
+          </div>
+          <div className="vn-outcome">
+            <span>{eventStatus(!!race.result, race.date)}{winner && ` · ${winner.driver_name}`}</span>
+            <div>{race.result && <a href={resultsUrl(race)}>Results <ArrowRight size={15} /></a>}
+              <a href={`#/circuits/${v.id}/${season}/history`}>Circuit history</a></div>
+          </div>
+        </article>;
+      })}
+    </div>
+    <VenueCredits list={shown.map((r) => venueIndex.get(r.circuitId)!)} season={season} />
+  </div>;
 }

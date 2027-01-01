@@ -6,9 +6,9 @@ const THEME_STORAGE_KEY = "podiumpredict-theme";
 
 function initialTheme(): Theme {
   try {
-    return window.localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light";
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === "light" ? "light" : "dark";
   } catch {
-    return "light";
+    return "dark";
   }
 }
 

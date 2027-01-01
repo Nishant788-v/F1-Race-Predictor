@@ -1,0 +1,491 @@
+{
+  "albert_park": {
+    "id": 1,
+    "code": "AU",
+    "direction": "Clockwise",
+    "distance": 306.124,
+    "about": "Melbourne took over the Australian Grand Prix from Adelaide in 1996. The lap follows roads around Albert Park Lake, where the removal of the old Turn 9 chicane in 2022 opened up a fast run along the water. Cars arrive at the first right-hander with a long braking zone and little room on exit.",
+    "official": "https://www.formula1.com/en/racing/2026/australia",
+    "history": "https://en.wikipedia.org/wiki/Albert_Park_Circuit",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:2014_Melbourne_Grand_Prix_(From_Eureka_Skydeck).jpg",
+      "author": "Chris Phutully",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "type": "circuit"
+    },
+    "reference": null
+  },
+  "shanghai": {
+    "id": 2,
+    "code": "CN",
+    "direction": "Clockwise",
+    "distance": 305.066,
+    "about": "Built on marshland outside Shanghai, the circuit staged China’s first Formula 1 race in 2004. The opening right-hander tightens almost back on itself. Later in the lap the banked exit of Turn 13 sends cars onto the long back straight, setting up a braking contest into the hairpin.",
+    "official": "https://www.formula1.com/en/racing/2026/china",
+    "history": "https://en.wikipedia.org/wiki/Shanghai_International_Circuit",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Shanghai_Circuit_Main_Grandstand_o.jpg",
+      "author": "https://www.flickr.com/photos/triplefivechina/",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "type": "circuit"
+    },
+    "reference": null
+  },
+  "suzuka": {
+    "id": 3,
+    "code": "JP",
+    "direction": "Figure eight",
+    "distance": 307.471,
+    "about": "Honda built Suzuka as a test track in the early 1960s. Its first championship Grand Prix in 1987 began a run of title deciders. The Esses reward a clean sequence of direction changes, while the bridge carries one part of the figure-eight over the other. Spoon and 130R lead towards the final chicane.",
+    "official": "https://www.formula1.com/en/racing/2026/japan",
+    "history": "https://en.wikipedia.org/wiki/Suzuka_International_Racing_Course",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:F1_2014_JAP_Lewis_Hamilton_4968.jpg",
+      "author": "Takayuki Suzuki",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "type": "circuit"
+    },
+    "reference": null
+  },
+  "miami": {
+    "id": 4,
+    "code": "US",
+    "direction": "Anti-clockwise",
+    "distance": 308.326,
+    "about": "Miami’s venue opened for the 2022 Grand Prix around Hard Rock Stadium in Miami Gardens. The opening sector flows through quick changes of direction. Beyond the marina, the lap slows sharply under the highway before a long acceleration zone brings the cars to the tight Turn 17.",
+    "official": "https://www.formula1.com/en/racing/2026/miami",
+    "history": "https://en.wikipedia.org/wiki/Miami_International_Autodrome",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Miami_Skyline_at_Sunrise_9_Apr_2025_from_arriving_cruise_ship.jpg",
+      "author": "Euthman",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "type": "city"
+    },
+    "reference": null
+  },
+  "villeneuve": {
+    "id": 5,
+    "code": "CA",
+    "direction": "Clockwise",
+    "distance": 305.27,
+    "about": "Montreal first held the Canadian Grand Prix in 1978, when local favourite Gilles Villeneuve won on Île Notre-Dame. The circuit later took his name. Cars accelerate out of the hairpin onto a long straight before braking for the final chicane, whose exit barrier became known as the Wall of Champions.",
+    "official": "https://www.formula1.com/en/racing/2026/canada",
+    "history": "https://en.wikipedia.org/wiki/Circuit_Gilles_Villeneuve",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Salut-gilles-Start-finish-line.jpg",
+      "author": "Jbitte",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "type": "circuit"
+    },
+    "reference": null
+  },
+  "monaco": {
+    "id": 6,
+    "code": "MC",
+    "direction": "Clockwise",
+    "distance": 260.286,
+    "about": "The first Monaco Grand Prix ran in 1929. The streets joined the World Championship in 1950, with a lap climbing from Sainte Dévote towards Casino Square before dropping to the hairpin. The tunnel opens onto a rare passing opportunity under braking for the Nouvelle Chicane. Narrow roads give grid position unusual weight here.",
+    "official": "https://www.formula1.com/en/racing/2026/monaco",
+    "history": "https://en.wikipedia.org/wiki/Circuit_de_Monaco",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Harbour_of_Fontvielle,_Monaco_(view_from_above)_2009-05-09.jpg",
+      "author": "Georges Jansoone (JoJan)",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "type": "city"
+    },
+    "reference": null
+  },
+  "catalunya": {
+    "id": 7,
+    "code": "ES",
+    "direction": "Clockwise",
+    "distance": 307.236,
+    "about": "Opened in 1991 near Montmeló, this circuit hosted the Spanish Grand Prix that autumn. The long straight into Turn 1 rewards a good exit from the final corner. In 2023 Formula 1 returned to the fast right-handers at the end of the lap, bypassing the chicane used in 2022.",
+    "official": "https://www.formula1.com/en/racing/2026/barcelona-catalunya",
+    "history": "https://en.wikipedia.org/wiki/Circuit_de_Barcelona-Catalunya",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Curvas_1-6_de_Circuit_de_Barcelona-Catalunya_Montmel%C3%B3_(2023).jpg",
+      "author": "Wilnel José Verdú Guerrero",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "type": "circuit"
+    },
+    "reference": {
+      "commonsUrl": "https://commons.wikimedia.org/wiki/File:Formula1_Circuit_Catalunya_2021.svg",
+      "author": "GabrielStella",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "red_bull_ring": {
+    "id": 8,
+    "code": "AT",
+    "direction": "Clockwise",
+    "distance": 307.026,
+    "about": "The Österreichring hosted its first championship Grand Prix in 1970. A shorter circuit returned as the A1-Ring in 1997 and later became the Red Bull Ring. The climb to the tight Turn 3 offers a chance to pass before a downhill run through faster corners towards the finish.",
+    "official": "https://www.formula1.com/en/racing/2026/austria",
+    "history": "https://en.wikipedia.org/wiki/Red_Bull_Ring",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Luftaufnahme_(c)Red_Bull_Ring.jpg",
+      "author": "Vanessa Machelett",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "type": "circuit"
+    },
+    "reference": null
+  },
+  "silverstone": {
+    "id": 9,
+    "code": "GB",
+    "direction": "Clockwise",
+    "distance": 306.198,
+    "about": "Silverstone grew out of a wartime airfield and hosted the first World Championship race in 1950. The sweep through Maggotts, Becketts and Chapel tests balance as the car changes direction at speed. A clean exit matters all the way down Hangar Straight to Stowe.",
+    "official": "https://www.formula1.com/en/racing/2026/great-britain",
+    "history": "https://en.wikipedia.org/wiki/Silverstone_Circuit",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:2024_British_Grand_Prix,_Hamilton_(5).jpg",
+      "author": "Jen Ross",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "type": "circuit"
+    },
+    "reference": null
+  },
+  "spa": {
+    "id": 10,
+    "code": "BE",
+    "direction": "Clockwise",
+    "distance": 308.054,
+    "about": "The original Spa course linked public roads in the Ardennes. It featured in the 1950 championship, long before the shorter modern layout opened in 1979. The climb from Eau Rouge through Raidillon leads to the Kemmel Straight and the braking zone at Les Combes. Weather can differ across the same lap.",
+    "official": "https://www.formula1.com/en/racing/2026/belgium",
+    "history": "https://en.wikipedia.org/wiki/Circuit_de_Spa-Francorchamps",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:%C2%A9J.Breuer.jpg",
+      "author": "Carsofgab",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "type": "circuit"
+    },
+    "reference": null
+  },
+  "hungaroring": {
+    "id": 11,
+    "code": "HU",
+    "direction": "Clockwise",
+    "distance": 306.63,
+    "about": "Built near Mogyoród for Hungary’s first championship Grand Prix in 1986, the Hungaroring winds through a natural bowl. The longest straight ends with the downhill approach to Turn 1. From there, tightly linked corners make it difficult to follow closely enough to pass.",
+    "official": "https://www.formula1.com/en/racing/2026/hungary",
+    "history": "https://en.wikipedia.org/wiki/Hungaroring",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:View_from_Gell%C3%A9rt_Hill_to_the_Danube,_Hungary_-_Budapest_(28493220635).jpg",
+      "author": "Visions of Domino",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "type": "city"
+    },
+    "reference": null
+  },
+  "zandvoort": {
+    "id": 12,
+    "code": "NL",
+    "direction": "Clockwise",
+    "distance": 306.592,
+    "about": "Zandvoort opened among the coastal dunes after the Second World War and joined the championship in 1952. For the Dutch Grand Prix’s return in 2021, steep banking reshaped Hugenholtz and the final corner. The banking helps carry speed onto the main straight towards Tarzan.",
+    "official": "https://www.formula1.com/en/racing/2026/netherlands",
+    "history": "https://en.wikipedia.org/wiki/Circuit_Zandvoort",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Circuit_Zandvoort_motorsport_race_track_in_the_Netherlands_(46940292845).jpg",
+      "author": "dronepicr",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "type": "circuit"
+    },
+    "reference": null
+  },
+  "monza": {
+    "id": 13,
+    "code": "IT",
+    "direction": "Clockwise",
+    "distance": 306.72,
+    "about": "Monza opened in the royal park in 1922 and held the Italian Grand Prix in the inaugural championship season. Long straights reward low drag, while the Rettifilo chicane demands heavy braking. The two Lesmo bends, Ascari and the final Alboreto curve interrupt the long runs at full throttle.",
+    "official": "https://www.formula1.com/en/racing/2026/italy",
+    "history": "https://en.wikipedia.org/wiki/Monza_Circuit",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Autodromo_Monza.jpg",
+      "author": "No machine-readable author provided. Luca Ulk assumed (based on copyright claims).",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "type": "circuit"
+    },
+    "reference": null
+  },
+  "madring": {
+    "id": 14,
+    "code": "ES",
+    "direction": "Clockwise",
+    "distance": 308.399,
+    "about": "Formula 1 returned to the Madrid region in 2026 at a new venue around the IFEMA exhibition grounds. Unlike the earlier races at Jarama, the Madring combines public roads with purpose-built sections. Elevation changes and a long banked bend give the lap its distinctive shape.",
+    "official": "https://www.formula1.com/en/racing/2026/spain",
+    "history": "https://en.wikipedia.org/wiki/Madring",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Madrid_-_Sky_Bar_360%C2%BA_(Hotel_Riu_Plaza_Espa%C3%B1a),_vistas_19.jpg",
+      "author": "Zarateman",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "type": "city"
+    },
+    "reference": null
+  },
+  "baku": {
+    "id": 15,
+    "code": "AZ",
+    "direction": "Anti-clockwise",
+    "distance": 306.042,
+    "about": "Baku’s street circuit debuted with the European Grand Prix in 2016. The narrow climb beside the old city walls contrasts with the wide road along the Caspian waterfront. A long run from the final bends makes the right-angle first corner an important place to attack.",
+    "official": "https://www.formula1.com/en/racing/2026/azerbaijan",
+    "history": "https://en.wikipedia.org/wiki/Baku_City_Circuit",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Baku_city_at_night.jpg",
+      "author": "President.az",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "type": "city"
+    },
+    "reference": null
+  },
+  "sepang": {
+    "id": 16,
+    "code": "MY",
+    "direction": "Clockwise",
+    "distance": 310.417,
+    "about": "Sepang opened in 1999 for Malaysia’s first championship Grand Prix. Two long straights sit either side of the final hairpin, giving drivers a second chance to pass if the first attempt fails. In 2026 the venue returned to the calendar as host of the Bahrain Grand Prix in Malaysia.",
+    "official": "https://www.formula1.com/en/racing/2026/bahrain",
+    "history": "https://en.wikipedia.org/wiki/Sepang_International_Circuit",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Starting_grid_of_2010_Malaysian_GP.jpg",
+      "author": "Morio",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "type": "circuit"
+    },
+    "reference": null
+  },
+  "marina_bay": {
+    "id": 17,
+    "code": "SG",
+    "direction": "Anti-clockwise",
+    "distance": 305.337,
+    "about": "Singapore staged Formula 1’s first night race in 2008. The route runs around Marina Bay, crossing the Anderson Bridge and passing the illuminated waterfront. Construction work prompted a layout change in 2023, replacing four corners near the floating platform with a faster straight section.",
+    "official": "https://www.formula1.com/en/racing/2026/singapore",
+    "history": "https://en.wikipedia.org/wiki/Marina_Bay_Street_Circuit",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Singapore_(SG),_View_from_Marina_Bay_Sands,_Singapore_Flyer_--_2019_--_4720.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "type": "circuit"
+    },
+    "reference": {
+      "commonsUrl": "https://commons.wikimedia.org/wiki/File:2022_F1_CourseLayout_Singapore.svg",
+      "author": "ごひょううべこ",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "americas": {
+    "id": 18,
+    "code": "US",
+    "direction": "Anti-clockwise",
+    "distance": 308.432,
+    "about": "The Circuit of the Americas opened in 2012 as a purpose-built home for the United States Grand Prix. The first corner sits at the top of a steep climb. A sequence of fast bends follows, before the hairpin sends cars onto the long back straight towards Turn 12.",
+    "official": "https://www.formula1.com/en/racing/2026/united-states",
+    "history": "https://en.wikipedia.org/wiki/Circuit_of_the_Americas",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:2018_US_Grand_Prix_at_the_Circuit_of_the_Americas.jpg",
+      "author": "HoverVan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "type": "circuit"
+    },
+    "reference": null
+  },
+  "rodriguez": {
+    "id": 19,
+    "code": "MX",
+    "direction": "Clockwise",
+    "distance": 305.354,
+    "about": "Mexico City’s circuit in the Magdalena Mixhuca sports complex joined the championship in 1963. At more than 2,000 metres above sea level, the thinner air changes the way the cars generate downforce. The long pit straight contrasts with the slow stadium section near the end of the lap.",
+    "official": "https://www.formula1.com/en/racing/2026/mexico",
+    "history": "https://en.wikipedia.org/wiki/Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Sobrevuelos_CDMX_HJ2A4913_(25514321687)_(cropped).jpg",
+      "author": "Gobierno CDMX",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "type": "city"
+    },
+    "reference": null
+  },
+  "interlagos": {
+    "id": 20,
+    "code": "BR",
+    "direction": "Anti-clockwise",
+    "distance": 305.879,
+    "about": "Interlagos opened in 1940 and hosted its first championship Grand Prix in 1973. The shorter modern course descends through the Senna S before turning onto the back straight. The uphill run from Junção rewards traction and can set up a pass at the start of the next lap.",
+    "official": "https://www.formula1.com/en/racing/2026/brazil",
+    "history": "https://en.wikipedia.org/wiki/Interlagos_Circuit",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Grande_Pr%C3%AAmio_S%C3%A3o_Paulo_de_F%C3%B3rmula_1_(52497080967).jpg",
+      "author": "Governo do Estado de São Paulo",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "type": "circuit"
+    },
+    "reference": null
+  },
+  "vegas": {
+    "id": 21,
+    "code": "US",
+    "direction": "Anti-clockwise",
+    "distance": 309.958,
+    "about": "The Strip circuit debuted in 2023 on a different route from the Caesars Palace races of the early 1980s. The lap passes the Sphere before reaching Las Vegas Boulevard. The straight along the Strip gives drivers time to slipstream a rival before braking into the closing complex.",
+    "official": "https://www.formula1.com/en/racing/2026/las-vegas",
+    "history": "https://en.wikipedia.org/wiki/Las_Vegas_Strip_Circuit",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:2024_Las_Vegas_Grand_Prix_at_the_Sphere_-_Saturday,_November_23,_Orbi.jpg",
+      "author": "Nascar9919",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "type": "circuit"
+    },
+    "reference": null
+  },
+  "losail": {
+    "id": 22,
+    "code": "QA",
+    "direction": "Clockwise",
+    "distance": 308.611,
+    "about": "Lusail was built for motorcycle racing and hosted Qatar’s first Formula 1 Grand Prix in 2021. Long sequences of medium and high-speed corners put sustained loads through the tyres. The start straight provides a much longer acceleration zone than most of the rest of the lap.",
+    "official": "https://www.formula1.com/en/racing/2026/qatar",
+    "history": "https://en.wikipedia.org/wiki/Lusail_International_Circuit",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Doha_Dhow_Harbour_Skyline_View_01.jpg",
+      "author": "Zairon",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "type": "city"
+    },
+    "reference": null
+  },
+  "yas_marina": {
+    "id": 23,
+    "code": "AE",
+    "direction": "Anti-clockwise",
+    "distance": 306.188,
+    "about": "Yas Marina opened on Yas Island for the first Abu Dhabi Grand Prix in 2009. The race runs from daylight into darkness. Changes in 2021 simplified the approach to the hairpin and replaced a series of corners with a sweeping banked turn before the hotel section.",
+    "official": "https://www.formula1.com/en/racing/2026/united-arab-emirates",
+    "history": "https://en.wikipedia.org/wiki/Yas_Marina_Circuit",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:YasMarina2.jpeg",
+      "author": "Pi3.124",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "type": "circuit"
+    },
+    "reference": null
+  },
+  "bahrain": {
+    "id": 24,
+    "code": "BH",
+    "direction": "Clockwise",
+    "distance": 308.238,
+    "about": "Bahrain International Circuit opened in the desert at Sakhir for the region’s first Formula 1 Grand Prix in 2004. The end of the main straight is a natural passing point. Further round the lap, drivers must brake while turning into the downhill left at Turn 10.",
+    "official": "https://www.formula1.com/en/racing/2025/bahrain",
+    "history": "https://en.wikipedia.org/wiki/Bahrain_International_Circuit",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Bahrain_International_Circuit_back_straight.jpg",
+      "author": "Derek Morrison from Kuwait, Kuwait",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "type": "circuit"
+    },
+    "reference": {
+      "commonsUrl": "https://commons.wikimedia.org/wiki/File:Bahrain_International_Circuit--Grand_Prix_Layout.svg",
+      "author": "Will Pittenger",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "jeddah": {
+    "id": 25,
+    "code": "SA",
+    "direction": "Anti-clockwise",
+    "distance": 308.45,
+    "about": "Jeddah’s waterfront streets hosted Saudi Arabia’s first Grand Prix in 2021. The opening chicane leads into a series of fast bends lined by barriers. The banked Turn 13 and the final hairpin break up a lap on which approaching traffic can be hard to see.",
+    "official": "https://www.formula1.com/en/racing/2025/saudi-arabia",
+    "history": "https://en.wikipedia.org/wiki/Jeddah_Corniche_Circuit",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Market_street_in_old_Jedddah,_Saudi_Arabia,_on_Friday_morning_(2)_(50703555462).jpg",
+      "author": "Richard Mortel from Riyadh, Saudi Arabia",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "type": "city"
+    },
+    "reference": {
+      "commonsUrl": "https://commons.wikimedia.org/wiki/File:Jeddah_Street_Circuit_2021.svg",
+      "author": "GabrielStella",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "imola": {
+    "id": 26,
+    "code": "IT",
+    "direction": "Anti-clockwise",
+    "distance": 309.049,
+    "about": "Imola first held a championship race when it hosted the Italian Grand Prix in 1980. It later became home to the San Marino Grand Prix. The circuit runs beside the Santerno river, climbing through Acque Minerali before dropping back towards Rivazza. The rebuilt Tamburello is now a chicane.",
+    "official": "https://www.formula1.com/en/racing/2025/emiliaromagna",
+    "history": "https://en.wikipedia.org/wiki/Imola_Circuit",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Imola_Circuit,_1998_-_Main_straight_and_pit.jpg",
+      "author": "© 1998 Daniele Costantini / Wikimedia Commons / CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "type": "city"
+    },
+    "reference": {
+      "commonsUrl": "https://commons.wikimedia.org/wiki/File:Imola_2009.svg",
+      "author": "Sentoan",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+  },
+  "ricard": {
+    "id": 27,
+    "code": "FR",
+    "direction": "Clockwise",
+    "distance": 309.69,
+    "about": "Built near Le Castellet, Paul Ricard hosted the French Grand Prix for the first time in 1971. Its long Mistral Straight is split by a chicane in the configuration used in 2022. The fast Signes right-hander leads into the long double apex at Le Beausset.",
+    "official": "https://www.formula1.com/en/racing/2022/france",
+    "history": "https://en.wikipedia.org/wiki/Circuit_Paul_Ricard",
+    "photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:2011_WSR_Paul_Ricard_-_Daniel_Ricciardo.jpg",
+      "author": "Nicolas Garcia",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "type": "circuit"
+    },
+    "reference": {
+      "commonsUrl": "https://commons.wikimedia.org/wiki/File:Le_Castellet_circuit_map_Formula_One_2019_and_2021_with_corner_names_June_2021.svg",
+      "author": "HumanBodyPiloter5",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  }
+}

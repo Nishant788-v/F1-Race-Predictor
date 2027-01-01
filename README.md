@@ -1,10 +1,30 @@
 # PodiumPredict
 
-**V0.6.9 · Formula 1 historical data and pre-race analysis**
+**V0.6.10 · Formula 1 results, interactive analytics and pre-race data engineering**
+
+[V0.6.10 release notes](CHANGELOG.md) · [V0.7 proposal](V0.7_ROADMAP.md)
 
 PodiumPredict lets you reconstruct a driver's form immediately before a Grand Prix and compare it with their team's results and circuit history. Before Miami 2025, Lando Norris averaged **17.6 points** over his last five races and **8.33 points** over three earlier visits to Miami. You can inspect both figures on the same row without using the Miami 2025 result.
 
-[Combined dataset](data/features/combined_features.csv) · [Feature guide](FEATURE_ENGINEERING.md) · [Analysis reports](data/analysis/README.md) · [Offline explorer](data/visualizations/correlation_explorer.html)
+[Website guide](frontend/README.md) · [Combined dataset](data/features/combined_features.csv) · [Feature guide](FEATURE_ENGINEERING.md) · [Analysis reports](data/analysis/README.md) · [Offline explorer](data/visualizations/correlation_explorer.html)
+
+## Run the website
+
+Use a current Node.js LTS release with npm. From the repository root, run the following commands.
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. Start with **Results** for individual classifications, **Driver comparison** for head-to-head records, or **Analytics** for season and circuit trends. **Data management** explains coverage, missing values and validation. The What-if Predictor is a placeholder. No model is trained and no probabilities are generated.
+
+The React and TypeScript application loads pages on demand. Vite bundles local CSV and JSON snapshots, so the analysis works without a running Python process, terminal executable or API server. See the [route map and frontend tests](frontend/README.md) for details.
+
+### Reading the snapshots
+
+The Jolpica Grand Prix archive ends at **2026 round 23**. Standings and season profiles use a separate **round 22** snapshot. Earlier years have GP results and points totals, without official historical championship tables. Sprint scores and championship adjustments can affect standings. The archive has no qualifying classifications. [Three conflicting grid entries](frontend/RACE_ARCHIVE.md#calendar-and-classification-checks) are preserved and excluded from archive position changes. Race-day reports confirm pit-lane starts in those cases.
 
 ## Explore a race
 
@@ -56,6 +76,8 @@ Of 2,278 unique pairs, [24 warrant review](data/analysis/highly_correlated_featu
 ```powershell
 python scripts/validate_feature_inputs.py
 python scripts/verify_combined_features.py
+python scripts/verify_feature_correlations.py
+python scripts/audit_data_leakage.py --failures
 python scripts/analyze_missing_data.py --summary
 python scripts/analyze_feature_correlations.py --summary
 python -m unittest discover -s scripts -p "test_*.py"
@@ -63,10 +85,20 @@ python -m unittest discover -s scripts -p "test_*.py"
 
 An [independent replay](data/analysis/leakage_by_feature.csv) reconstructed all 159,392 cells within tolerance, including the blanks. Changing current and future results left earlier features unchanged in the tested cases. Historical publication times and later corrections remain uncertain. See the [integration guide](FEATURE_ENGINEERING.md#v069-integration-and-validation) for the full audit and evaluation plan.
 
+## Refresh data
+
+The verification commands above read saved files. Regeneration writes new files. Use a separate working copy to review changes before replacing a known snapshot.
+
+1. Stage a season update with `python scripts/update_standings.py --season 2026 --output-dir build/season-review`. This requires network access. Review the standings, round files, calendar and metadata as a set. Confirm that drivers, teams and circuit IDs resolve and the archive covers the new cutoff.
+2. For historical updates follow the [archive procedure](HISTORICAL_DATA.md). Compare per-season rows, dates and classifications before accepting revised results. Keep the two snapshots separate. Record new discrepancies and never backfill one from the other.
+3. After changing history, regenerate all eight families using the [feature guide](FEATURE_ENGINEERING.md), then follow [integration and report regeneration](FEATURE_ENGINEERING.md#inspect-or-regenerate) in order. A fresh `python scripts/audit_data_leakage.py --full` rewrites leakage reports. Summary and failures modes only inspect saved results.
+4. After accepting a changed cutoff or changed features, run `node frontend/scripts/profile-form.mjs`, review the generated extract and run it again with `--check`. Review manually maintained biographies, car seasons, credits, cutoff labels and mapping tests before serving a new season. Rebuild and rerun [website verification](frontend/README.md#verification).
+5. [Paddock refresh](frontend/PADDOCK.md) is independent. The default build ships saved headlines. No job or remote feed is required to browse the site.
+
 ## Other ways to use the project
 
 - **C++ terminal.** Browse local driver and circuit snapshots, search standings or inspect completed races. Option 14 refreshes one season and requires Python on PATH and network access. The terminal retains its V0.4 menu.
-- **React interface.** The [frontend guide](frontend/README.md) covers Node.js, local development and the production build. The interface reads project snapshots. The offline explorer runs independently.
+- **Offline explorer.** Open the standalone correlation HTML file locally to compare feature pairs without starting the website.
 
 To compile and launch the terminal with a C++17 compiler on Windows, run the following from the repository root.
 
@@ -76,7 +108,11 @@ g++ -std=c++17 main.cpp Driver.cpp Circuit.cpp -o build/PodiumPredict.exe
 .\build\PodiumPredict.exe
 ```
 
-[GitHub Actions](.github/workflows/ci.yml) runs the Python suite and three C++ suites on pushes and pull requests. See [local regression checks](FEATURE_ENGINEERING.md#local-regression-checks) for the compiler and frontend commands.
+[GitHub Actions](.github/workflows/ci.yml) runs Python and three C++ suites plus a separate website job for the profile extract, type checks, tests and production build. Run the [website checks](frontend/README.md#verification) and [terminal regression checks](FEATURE_ENGINEERING.md#local-regression-checks) locally before submitting changes.
+
+## Data rights and attribution
+
+The project reformats and aggregates [Jolpica F1 data](https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The source terms address commercial licensing separately. Photos, circuit graphics, fonts, flags, marks and publisher content have separate sources and conditions. See the [public deployment review](CHANGELOG.md#public-deployment-review). No project-wide software licence has been selected. This independent project has no affiliation with Formula 1, the FIA or the teams.
 
 ## Repository layout
 
@@ -94,4 +130,5 @@ g++ -std=c++17 main.cpp Driver.cpp Circuit.cpp -o build/PodiumPredict.exe
 
 - **Implemented through V0.5** — driver and circuit tools, standings updates, race results and the historical archive.
 - **Implemented in V0.6.1–V0.6.9** — eight pre-race feature families, validated integration, exploratory analysis, visualizations and temporal leakage checks.
-- **Planned** — define prediction targets, compare baselines on later races and evaluate models chronologically. Race prediction, machine learning and strategy simulation remain future work.
+- **Implemented in V0.6.10** — responsive website, searchable profiles, race archive, driver comparison, field analytics and dataset health reports.
+- **Planned for V0.7** — define a target and prediction cutoff, fit preprocessing on training races only, and evaluate baselines chronologically. Keep every driver in a Grand Prix in the same partition. The proposed split uses 2022–2024 for training, 2025 for validation and 2026 for retrospective evaluation.

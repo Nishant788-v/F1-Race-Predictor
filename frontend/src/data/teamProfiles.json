@@ -1,0 +1,401 @@
+{
+  "mercedes": {
+    "name": "Mercedes-AMG PETRONAS Formula One Team",
+    "base": "Brackley, United Kingdom",
+    "lead": "Toto Wolff",
+    "technical": "James Allison",
+    "origin": "1954 works entry · 2010 return",
+    "debut": "France 1954",
+    "firstWin": "France 1954",
+    "titles": 9,
+    "driverTitles": 10,
+    "wins": 144,
+    "podiums": 337,
+    "poles": 156,
+    "best": 1,
+    "intro": "Mercedes won on its championship debut at Reims with Juan Manuel Fangio at the wheel of the streamlined W196. The factory withdrew after 1955 and decades passed before a Mercedes works team returned. That return came through the purchase of Brawn GP, with the chassis operation in Brackley and engines built nearby in Brixworth. Nico Rosberg delivered the modern team’s first win in Shanghai. The switch to turbo hybrids in 2014 began a run of eight consecutive constructors’ championships, with Lewis Hamilton driving throughout that period.",
+    "timeline": [
+      {
+        "year": 1954,
+        "event": "Fangio wins on the W196’s debut at Reims."
+      },
+      {
+        "year": 2010,
+        "event": "The Brackley team races as Mercedes."
+      },
+      {
+        "year": 2012,
+        "event": "Rosberg wins the Chinese Grand Prix."
+      },
+      {
+        "year": 2021,
+        "event": "An eighth consecutive constructors’ title."
+      }
+    ],
+    "source": "https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One",
+    "stats": "https://www.statsf1.com/en/mercedes.aspx",
+    "official": "https://www.formula1.com/en/teams/mercedes"
+  },
+  "ferrari": {
+    "name": "Scuderia Ferrari HP",
+    "base": "Maranello, Italy",
+    "lead": "Benedetto Vigna (interim)",
+    "technical": "Loic Serra / Enrico Gualtieri",
+    "origin": "1929",
+    "debut": "Monaco 1950",
+    "firstWin": "Britain 1951",
+    "titles": 16,
+    "driverTitles": 15,
+    "wins": 250,
+    "podiums": 849,
+    "poles": 255,
+    "best": 1,
+    "intro": "Enzo Ferrari originally ran Scuderia Ferrari as a racing stable for Alfa Romeo machinery. By the first World Championship season the team was building its own cars. José Froilán González beat the Alfas at Silverstone in 1951, and Alberto Ascari won back-to-back drivers’ titles soon afterwards. The Maranello operation builds both its chassis and power units in Italy. Its longest run of constructors’ titles began in 1999, a year before Michael Schumacher won the first of his five consecutive drivers’ championships for Ferrari.",
+    "timeline": [
+      {
+        "year": 1929,
+        "event": "Enzo Ferrari establishes the Scuderia in Modena."
+      },
+      {
+        "year": 1951,
+        "event": "González wins at Silverstone."
+      },
+      {
+        "year": 1961,
+        "event": "First constructors’ championship."
+      },
+      {
+        "year": 2004,
+        "event": "Six constructors’ titles in a row."
+      }
+    ],
+    "source": "https://en.wikipedia.org/wiki/Scuderia_Ferrari",
+    "stats": "https://www.statsf1.com/en/ferrari.aspx",
+    "official": "https://www.formula1.com/en/teams/ferrari"
+  },
+  "red_bull": {
+    "name": "Oracle Red Bull Racing",
+    "base": "Milton Keynes, United Kingdom",
+    "lead": "Laurent Mekies",
+    "technical": "Pierre Waché",
+    "origin": "2004",
+    "debut": "Australia 2005",
+    "firstWin": "China 2009",
+    "titles": 6,
+    "driverTitles": 8,
+    "wins": 135,
+    "podiums": 314,
+    "poles": 115,
+    "best": 1,
+    "intro": "Red Bull bought Jaguar Racing from Ford at the end of 2004, keeping the team’s Milton Keynes base. David Coulthard scored points on the new constructor’s debut in Melbourne. Four years later Sebastian Vettel led Mark Webber home in a wet Chinese Grand Prix to give the team its first victory. Vettel’s four championship seasons brought four constructors’ titles too. Max Verstappen opened a second title-winning era in 2021. For 2026, Red Bull Powertrains and Ford supplied the engine for the RB22.",
+    "timeline": [
+      {
+        "year": 2005,
+        "event": "Coulthard finishes fourth on debut in Australia."
+      },
+      {
+        "year": 2009,
+        "event": "First one-two finish in Shanghai."
+      },
+      {
+        "year": 2010,
+        "event": "First drivers’ and constructors’ double."
+      },
+      {
+        "year": 2026,
+        "event": "The Red Bull Ford power unit makes its race debut."
+      }
+    ],
+    "source": "https://en.wikipedia.org/wiki/Red_Bull_Racing",
+    "stats": "https://www.statsf1.com/en/red-bull.aspx",
+    "official": "https://www.formula1.com/en/teams/red-bull-racing"
+  },
+  "mclaren": {
+    "name": "McLaren Mastercard F1 Team",
+    "base": "Woking, United Kingdom",
+    "lead": "Andrea Stella",
+    "technical": "Peter Prodromou / Neil Houldey",
+    "origin": "1963",
+    "debut": "Monaco 1966",
+    "firstWin": "Belgium 1968",
+    "titles": 10,
+    "driverTitles": 13,
+    "wins": 206,
+    "podiums": 570,
+    "poles": 181,
+    "best": 1,
+    "intro": "New Zealander Bruce McLaren founded his racing company in England while still driving for Cooper. He raced his own Formula 1 car at Monaco in 1966 and took its successor to victory at Spa two years later. Emerson Fittipaldi delivered the team’s first drivers’ title in 1974. Under Ron Dennis, McLaren introduced the carbon fibre MP4/1 and later won 15 of 16 races in 1988 with Ayrton Senna and Alain Prost. The Woking team returned to the top of the constructors’ standings in 2024.",
+    "timeline": [
+      {
+        "year": 1963,
+        "event": "Bruce McLaren Motor Racing is founded."
+      },
+      {
+        "year": 1968,
+        "event": "Bruce wins in his own car at Spa."
+      },
+      {
+        "year": 1974,
+        "event": "First championship double."
+      },
+      {
+        "year": 2024,
+        "event": "First constructors’ title since 1998."
+      }
+    ],
+    "source": "https://en.wikipedia.org/wiki/McLaren",
+    "stats": "https://www.statsf1.com/en/mclaren.aspx",
+    "official": "https://www.formula1.com/en/teams/mclaren"
+  },
+  "rb": {
+    "name": "Visa Cash App Racing Bulls Formula One Team",
+    "base": "Faenza, Italy",
+    "lead": "Alan Permane",
+    "technical": "Tim Goss",
+    "origin": "2025 identity · 2024 as RB",
+    "debut": "Australia 2025",
+    "firstWin": "",
+    "titles": 0,
+    "driverTitles": 0,
+    "wins": 0,
+    "podiums": 1,
+    "poles": 0,
+    "best": 5,
+    "intro": "Faenza’s Formula 1 factory has housed several different constructors. Minardi raced from there until Red Bull bought the team and entered Toro Rosso for 2006. The operation later became AlphaTauri, then competed as RB in 2024. The Racing Bulls name appeared on the constructor entry in 2025. Isack Hadjar earned its first podium by finishing third at Zandvoort in his rookie season. The team works across Faenza and Milton Keynes, and shares a power unit supplier with sister team Red Bull Racing.",
+    "timeline": [
+      {
+        "year": 2006,
+        "event": "Toro Rosso takes over the Faenza entry."
+      },
+      {
+        "year": 2024,
+        "event": "The team enters as RB."
+      },
+      {
+        "year": 2025,
+        "event": "Racing Bulls takes third at the Dutch Grand Prix."
+      },
+      {
+        "year": 2026,
+        "event": "The VCARB 03 switches to Red Bull Ford power."
+      }
+    ],
+    "source": "https://en.wikipedia.org/wiki/Racing_Bulls",
+    "stats": "https://www.statsf1.com/en/racing-bulls.aspx",
+    "official": "https://www.formula1.com/en/teams/racing-bulls"
+  },
+  "alpine": {
+    "name": "BWT Alpine Formula One Team",
+    "base": "Enstone, United Kingdom",
+    "lead": "Flavio Briatore (Executive Advisor), Steve Nielsen (Managing Director)",
+    "technical": "David Sanchez",
+    "origin": "2021 identity · 1955 road marque",
+    "debut": "Bahrain 2021",
+    "firstWin": "Hungary 2021",
+    "titles": 0,
+    "driverTitles": 0,
+    "wins": 1,
+    "podiums": 6,
+    "poles": 1,
+    "best": 4,
+    "intro": "Renault brought the name of its French sports car marque to Formula 1 when it renamed the Enstone team for 2021. Esteban Ocon won in Hungary that summer, defending the lead from Sebastian Vettel as Fernando Alonso held off a recovering Lewis Hamilton. Fourth in the following season’s constructors’ standings remains a high point for the Alpine name. Ocon and Pierre Gasly shared the podium in the rain at Interlagos in 2024. For 2026 the chassis department paired its A526 with a Mercedes power unit.",
+    "timeline": [
+      {
+        "year": 2021,
+        "event": "Ocon wins in Budapest."
+      },
+      {
+        "year": 2022,
+        "event": "Fourth in the constructors’ championship."
+      },
+      {
+        "year": 2024,
+        "event": "Two cars on the podium in São Paulo."
+      },
+      {
+        "year": 2026,
+        "event": "First Mercedes-powered Alpine."
+      }
+    ],
+    "source": "https://en.wikipedia.org/wiki/Alpine_F1_Team",
+    "stats": "https://www.statsf1.com/en/alpine.aspx",
+    "official": "https://www.formula1.com/en/teams/alpine"
+  },
+  "haas": {
+    "name": "TGR Haas F1 Team",
+    "base": "Kannapolis, United States",
+    "lead": "Ayao Komatsu",
+    "technical": "Andrea De Zordo",
+    "origin": "2014",
+    "debut": "Australia 2016",
+    "firstWin": "",
+    "titles": 0,
+    "driverTitles": 0,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 1,
+    "best": 5,
+    "intro": "American industrialist Gene Haas had already won in NASCAR when he set up a Formula 1 team. The project based its headquarters in North Carolina, with a European operation in Banbury and a close technical relationship with Ferrari. Romain Grosjean finished sixth on the team’s debut in Melbourne and improved to fifth in Bahrain. In 2018 Grosjean and Kevin Magnussen helped Haas finish fifth in the championship. Magnussen later put a Haas at the head of the grid for the São Paulo Sprint in 2022.",
+    "timeline": [
+      {
+        "year": 2014,
+        "event": "The FIA accepts the Haas entry."
+      },
+      {
+        "year": 2016,
+        "event": "Points on debut in Melbourne."
+      },
+      {
+        "year": 2018,
+        "event": "Fifth in the constructors’ standings."
+      },
+      {
+        "year": 2022,
+        "event": "Magnussen tops Friday qualifying at Interlagos."
+      }
+    ],
+    "source": "https://en.wikipedia.org/wiki/Haas_F1_Team",
+    "stats": "https://www.statsf1.com/en/haas.aspx",
+    "official": "https://www.formula1.com/en/teams/haas"
+  },
+  "audi": {
+    "name": "Audi Revolut F1 Team",
+    "base": "Hinwil, Switzerland",
+    "lead": "Mattia Binotto",
+    "technical": "James Key",
+    "origin": "2022 project · 2026 works entry",
+    "debut": "Australia 2026",
+    "firstWin": "",
+    "titles": 0,
+    "driverTitles": 0,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "best": 8,
+    "intro": "Audi announced its Formula 1 programme at Spa in 2022, targeting the change in power unit regulations four seasons later. The German manufacturer chose Sauber as its partner and acquired the Swiss operation to build a works team. The chassis group remained in Hinwil, while engineers in Neuburg developed Audi’s first Formula 1 hybrid power unit. Nico Hülkenberg and Gabriel Bortoleto continued together from Sauber’s final season. Bortoleto scored the first points for the new constructor with ninth place in Melbourne.",
+    "timeline": [
+      {
+        "year": 2022,
+        "event": "Audi announces its Formula 1 project."
+      },
+      {
+        "year": 2024,
+        "event": "Audi announces plans to take full ownership of Sauber."
+      },
+      {
+        "year": 2026,
+        "event": "The R26 scores on debut in Australia."
+      }
+    ],
+    "source": "https://en.wikipedia.org/wiki/Audi_in_Formula_One",
+    "stats": "https://www.statsf1.com/en/audi.aspx",
+    "official": "https://www.formula1.com/en/teams/audi"
+  },
+  "williams": {
+    "name": "Atlassian Williams F1 Team",
+    "base": "Grove, United Kingdom",
+    "lead": "James Vowles",
+    "technical": "Pat Fry",
+    "origin": "1977",
+    "debut": "Spain 1977 · own car Argentina 1978",
+    "firstWin": "Britain 1979",
+    "titles": 9,
+    "driverTitles": 7,
+    "wins": 114,
+    "podiums": 315,
+    "poles": 128,
+    "best": 1,
+    "intro": "Frank Williams and Patrick Head formed Williams Grand Prix Engineering in 1977. The new team initially ran a March for Patrick Nève before Head’s FW06 appeared in Argentina the following season. Clay Regazzoni took the first win at Silverstone in 1979. A year later Alan Jones became world champion and Williams won the constructors’ title. The team’s Renault partnership produced five more constructors’ championships in the 1990s. The Williams family sold the business to Dorilton Capital in 2020, retaining the team name and its home in Grove.",
+    "timeline": [
+      {
+        "year": 1977,
+        "event": "Frank Williams and Patrick Head establish the team."
+      },
+      {
+        "year": 1979,
+        "event": "Regazzoni wins the British Grand Prix."
+      },
+      {
+        "year": 1980,
+        "event": "First championship double."
+      },
+      {
+        "year": 2020,
+        "event": "Dorilton Capital acquires Williams."
+      }
+    ],
+    "source": "https://en.wikipedia.org/wiki/Williams_Racing",
+    "stats": "https://www.statsf1.com/en/williams.aspx",
+    "official": "https://www.formula1.com/en/teams/williams"
+  },
+  "aston_martin": {
+    "name": "Aston Martin Aramco Formula One Team",
+    "base": "Silverstone, United Kingdom",
+    "lead": "Adrian Newey",
+    "technical": "Enrico Cardile",
+    "origin": "1959 works entry · 2021 return",
+    "debut": "Netherlands 1959",
+    "firstWin": "",
+    "titles": 0,
+    "driverTitles": 0,
+    "wins": 0,
+    "podiums": 9,
+    "poles": 0,
+    "best": 5,
+    "intro": "Aston Martin’s first Formula 1 programme lasted just two seasons. Its front-engined DBR4 arrived as rivals were moving their engines behind the driver. The name returned in 2021 when Lawrence Stroll’s Racing Point operation adopted the British marque’s identity. Sebastian Vettel finished second in Azerbaijan that year. Fernando Alonso followed with eight podium finishes in 2023, including third in a close finish with Sergio Pérez at Interlagos. The Silverstone team began a works engine partnership with Honda for the 2026 regulations.",
+    "timeline": [
+      {
+        "year": 1959,
+        "event": "The DBR4 makes its championship debut at Zandvoort."
+      },
+      {
+        "year": 2021,
+        "event": "Vettel scores a podium in Baku."
+      },
+      {
+        "year": 2023,
+        "event": "Alonso records eight podiums."
+      },
+      {
+        "year": 2026,
+        "event": "Honda supplies the AMR26."
+      }
+    ],
+    "source": "https://en.wikipedia.org/wiki/Aston_Martin_in_Formula_One",
+    "stats": "https://www.statsf1.com/en/aston-martin.aspx",
+    "official": "https://www.formula1.com/en/teams/aston-martin"
+  },
+  "cadillac": {
+    "name": "Cadillac Formula 1 Team",
+    "base": "Silverstone, United Kingdom",
+    "lead": "Marcin Budkowski",
+    "technical": "Nick Chester",
+    "origin": "2025 entry approved",
+    "debut": "Australia 2026",
+    "firstWin": "",
+    "titles": 0,
+    "driverTitles": 0,
+    "wins": 0,
+    "podiums": 0,
+    "poles": 0,
+    "best": 11,
+    "intro": "Cadillac entered Formula 1 through a partnership between General Motors and TWG Motorsports. Approval in 2025 gave the championship an eleventh team for the following season. The programme draws on facilities in the United States and a British operation at Silverstone. For its debut the team chose two Grand Prix winners, Sergio Pérez and Valtteri Bottas, both returning after a season away from racing in Formula 1. The first chassis, the MAC-26, honours American world champion Mario Andretti and uses a Ferrari power unit.",
+    "timeline": [
+      {
+        "year": 2024,
+        "event": "General Motors and Formula 1 reach an agreement in principle."
+      },
+      {
+        "year": 2025,
+        "event": "The entry receives final approval."
+      },
+      {
+        "year": 2026,
+        "event": "Pérez and Bottas debut the MAC-26 in Melbourne."
+      }
+    ],
+    "source": "https://en.wikipedia.org/wiki/Cadillac_Formula_1_Team",
+    "stats": "https://www.statsf1.com/en/cadillac.aspx",
+    "official": "https://www.formula1.com/en/teams/cadillac"
+  }
+}

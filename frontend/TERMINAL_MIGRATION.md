@@ -1,32 +1,17 @@
 # Terminal-to-web functionality map
 
-The C++ terminal application remains the source implementation for all of these operations. The web interface is additive and does not launch, replace, or require the terminal executable.
+The C++ terminal keeps its original menu and local catalogues. The website runs independently and uses the saved championship and historical snapshots. Some terminal summaries have no direct web equivalent.
 
-| Terminal option | Existing terminal operation | Web location | Status / limitation |
-| --- | --- | --- | --- |
-| 1 | Show all local drivers | Drivers | Implemented: all `drivers.csv` rows are shown. |
-| 2 | Search local drivers by name | Drivers search | Implemented: searches name, team, and nationality. |
-| 3 | Sort drivers by season points | Drivers sort | Implemented: points, wins, and name sort choices. |
-| 4 | Show local season points leader | Overview / Drivers | Implemented: overview leader card and sorted driver records use local/live data as labelled. |
-| 5 | Show World Champions | Drivers | Implemented: World Champions filter and title count from `drivers.csv`. |
-| 6 | Filter local drivers by team | Drivers team filter | Implemented. |
-| 7 | Local driver championship summary | Drivers summary strip | Implemented: active drivers, teams, points, and champions use `drivers.csv`. |
-| 8 | Show all local circuits | Circuits | Implemented: all `circuits.csv` rows are shown. |
-| 9 | Search circuits by name | Circuits search | Implemented: searches circuit, location, and country. |
-| 10 | Filter circuits by country | Circuits country filter | Implemented. |
-| 11 | Sort circuits by track length | Circuits sort | Implemented: track length, name, and first Grand Prix sort choices. |
-| 12 | Show longest and shortest circuit | Circuits summary strip | Implemented from actual track-length values. |
-| 13 | Circuit summary | Circuits summary strip | Implemented: circuit count, country count, average, longest and shortest. |
-| 14 | Run Python/Jolpica championship-data update | Data Management | Pending backend integration. The browser never duplicates or runs the updater, preserving V0.4 transactional safeguards. |
-| 15 | Show current driver standings | Driver Standings | Implemented from `data/live_driver_standings.csv`; searchable, filterable, sortable. |
-| 16 | Show constructor standings | Constructor Standings | Implemented from `data/live_constructor_standings.csv`; searchable, filterable, sortable. |
-| 17 | Show completed race results | Race Results | Implemented from `completed_races.csv` and available `round_XX_results.csv` classifications. |
-| 18 | Show last successful update time / metadata | Data Management | Implemented from `data/standings_metadata.json`. |
-| 19 | Exit terminal application | Not applicable | The browser does not need a matching Exit action. |
+| Terminal options | Website equivalent | Scope |
+| --- | --- | --- |
+| 1–3, 6 · Driver list, search, sorting and teams | Drivers | Uses the championship roster and team at last appearance. Filters include team, nationality and world champions. |
+| 4–5, 7 · Leader, champions and summaries | Overview, Drivers and Driver standings | The standings supply championship order. Driver profiles show title counts and season records with their own cutoffs. |
+| 8–11 · Circuit directory, search, country and length | Circuits | Includes archive venues, circuit type and calendar order. |
+| 12–13 · Length extremes and summaries | Circuits | Use longest or shortest first. The browser shows a filtered count and venue cards. The aggregate terminal summary remains available in C++. |
+| 14 · Refresh season data | Data management | Read-only. Use the terminal or Python updater for changes. Check derived profile data before rebuilding the website. |
+| 15–16 · Driver and constructor standings | Driver standings and Constructor standings | Search, filter and sort the saved championship tables. |
+| 17 · Completed races | Calendar and Results | The browser uses the multi-season Grand Prix archive. Season profiles retain the earlier round files. |
+| 18 · Update metadata | Data management | Shows the standings timestamp separately from archive and feature generation dates. |
+| 19 · Exit | Close the tab | No browser exit command is required. |
 
-## Data boundaries
-
-- `drivers.csv`, `circuits.csv`, live standings, calendar, results, and metadata are bundled as read-only snapshots at frontend build time.
-- The What-if Predictor intentionally makes no prediction. Its inputs are visual and interaction-ready only.
-- Driver Comparison shows only existing local metrics. Analytics shows only current standings data; historical progression is explicitly pending.
-- A future FastAPI service should expose read-only data endpoints and a controlled update endpoint that calls the existing Python updater rather than rewriting it in JavaScript.
+The website also provides field analytics, driver comparison and a [race archive](RACE_ARCHIVE.md). The What-if Predictor is a placeholder with no prediction engine. See the [website guide](README.md) for routes, checks and data boundaries.

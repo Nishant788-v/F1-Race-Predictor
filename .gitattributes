@@ -5,3 +5,5 @@ data/features/constructor_features.csv text eol=lf
 data/features/constructor_metadata.json text eol=lf
 data/features/circuit_features.csv text eol=lf
 data/features/circuit_metadata.json text eol=lf
+data/paddock/news.json text eol=lf
+data/paddock/metadata.json text eol=lf

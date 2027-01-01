@@ -1,0 +1,132 @@
+[
+  {
+    "entity": "vettel",
+    "type": "portrait",
+    "season": null,
+    "path": "/comparison/vettel.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Sebastian_Vettel_at_the_2026_Italian_Grand_Prix_(cropped).jpg",
+    "author": "Andrea Diodato",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "entity": "de_vries",
+    "type": "portrait",
+    "season": null,
+    "path": "/comparison/de_vries.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:TGR_Nyck_de_Vries_240908.jpg",
+    "author": "NickeldimeC",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "mick_schumacher",
+    "type": "portrait",
+    "season": null,
+    "path": "/comparison/mick_schumacher.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Mick_Schumacher_2024_WEC_Fuji.jpg",
+    "author": "Morio",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "ricciardo",
+    "type": "portrait",
+    "season": null,
+    "path": "/comparison/ricciardo.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Daniel_Ricciardo_January_2024.jpg",
+    "author": "DaHuzyBru",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "kevin_magnussen",
+    "type": "portrait",
+    "season": null,
+    "path": "/comparison/kevin_magnussen.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Kevin_Magnussen,_2019_Formula_One_Tests_Barcelona_(cropped).jpg",
+    "author": "Marc Alvarado",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    "entity": "zhou",
+    "type": "portrait",
+    "season": null,
+    "path": "/comparison/zhou.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Zhou_Guanyu_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A7999).jpg",
+    "author": "Yu Chu Chin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "latifi",
+    "type": "portrait",
+    "season": null,
+    "path": "/comparison/latifi.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Nicholas_Latifi_at_Singapore_in_2022_(cropped).jpg",
+    "author": "TIB1245L",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "doohan",
+    "type": "portrait",
+    "season": null,
+    "path": "/comparison/doohan.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Jack_Doohan_2023.jpg",
+    "author": "Byxelized",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "entity": "sargeant",
+    "type": "portrait",
+    "season": null,
+    "path": "/comparison/sargeant.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Logan_Sargeant_NYC_(cropped).jpg",
+    "author": "JazzyJoeyD",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "entity": "alphatauri",
+    "author": "Scuderia AlphaTauri",
+    "season": null,
+    "type": "logo",
+    "path": "/comparison/alphatauri.png",
+    "url": "https://en.wikipedia.org/wiki/File:Scuderia_Alpha-Tauri.svg",
+    "license": "Copyrighted team logo · source and rights",
+    "licenseUrl": "https://en.wikipedia.org/wiki/File:Scuderia_Alpha-Tauri.svg"
+  },
+  {
+    "entity": "rb",
+    "author": "Racing Bulls",
+    "season": null,
+    "type": "logo",
+    "path": "/comparison/rb.png",
+    "url": "https://en.wikipedia.org/wiki/File:VCARB_F1_logo.svg",
+    "license": "Copyrighted team logo · source and rights",
+    "licenseUrl": "https://en.wikipedia.org/wiki/File:VCARB_F1_logo.svg"
+  },
+  {
+    "entity": "alfa",
+    "author": "Alfa Romeo F1 Team Stake",
+    "season": null,
+    "type": "logo",
+    "path": "/comparison/alfa.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Alfa_Romeo_F1_Team_Stake_Logo.svg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Alfa_Romeo_F1_Team_Stake_Logo.svg"
+  },
+  {
+    "entity": "sauber",
+    "author": "Stake F1 Team",
+    "season": null,
+    "type": "logo",
+    "path": "/comparison/sauber.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Stake_F1_Team_logo.png",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Stake_F1_Team_logo.png"
+  }
+]
