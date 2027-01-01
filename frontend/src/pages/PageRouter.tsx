@@ -24,6 +24,11 @@ type PageRouterProps = {
 };
 
 function Route({ route, onNavigateRoute }: PageRouterProps) {
+  if (route.page === "overview" && route.invalidPath) {
+    return <section className="pp-wrap route-error">
+      <h1>Page not found</h1><a href="#/overview">Return home</a>
+    </section>;
+  }
   switch (route.page) {
     case "paddock":
       return <PaddockPage key={route.story} slug={route.story} />;
@@ -74,7 +79,7 @@ function Route({ route, onNavigateRoute }: PageRouterProps) {
 
 export function PageRouter({ route, onNavigateRoute }: PageRouterProps) {
   return (
-    <Suspense fallback={<div className="route-loading">Loading race data…</div>}>
+    <Suspense fallback={<div className="route-loading" role="status">Loading race data…</div>}>
       <Route route={route} onNavigateRoute={onNavigateRoute} />
     </Suspense>
   );

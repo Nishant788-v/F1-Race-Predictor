@@ -1,7 +1,8 @@
 import { InsidePaddock } from "../components/Paddock";
 import { ArrowLeft } from "lucide-react";
 import { teamStyle } from "../components/Competition";
-import { Flag, Logo, PerformanceChart, Sources, Stats, Timeline } from "../components/ProfileElements";
+import { Flag, Logo, Sources, Stats, Timeline } from "../components/ProfileElements";
+import { PerformanceChart } from "../components/PerformanceChart";
 import { currentSeason } from "../data/projectData";
 import { cutoff, profileAssets } from "../data/profiles";
 import { carAssets, teams } from "../data/teams";

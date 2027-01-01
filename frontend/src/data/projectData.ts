@@ -1,4 +1,4 @@
-import driversCsv from "../../../drivers.csv?raw";
+import { parseCsv } from "./csv";
 import circuitsCsv from "../../../circuits.csv?raw";
 import driverStandingsCsv from "../../../data/live_driver_standings.csv?raw";
 import constructorStandingsCsv from "../../../data/live_constructor_standings.csv?raw";
@@ -7,19 +7,8 @@ import completedRacesCsv from "../../../data/race_results/completed_races.csv?ra
 import metadata from "../../../data/standings_metadata.json";
 import { circuitProfiles } from "./circuitProfiles";
 import type { CircuitProfile } from "./circuitProfiles";
-import { referenceTeamIdForDriver, teamIdFromSnapshot, teamReferences } from "./referenceProfiles";
+import { teamIdFromSnapshot, teamReferences } from "./referenceProfiles";
 import type { TeamId } from "./referenceProfiles";
-
-export type LocalDriver = {
-  number: number;
-  name: string;
-  team: string;
-  nationality: string;
-  season_points: number;
-  season_wins: number;
-  season_podiums: number;
-  world_championships: number;
-};
 
 export type Circuit = {
   circuit_id: number;
@@ -92,69 +81,14 @@ export type ResultRow = {
   time: string;
 };
 
-export type CurrentDriver = DriverStanding & {
-  team_id: TeamId;
-  display_team: string;
-  career_titles?: number;
-  local_record_available: boolean;
-};
-
 export type CurrentConstructor = ConstructorStanding & {
   team_id: TeamId;
   display_name: string;
 };
 
-type CsvRecord = Record<string, string>;
-
-export function parseCsv(raw: string): CsvRecord[] {
-  const rows: string[][] = [];
-  let field = "";
-  let row: string[] = [];
-  let quoted = false;
-
-  for (let index = 0; index < raw.length; index += 1) {
-    const character = raw[index];
-    if (quoted && character === '"' && raw[index + 1] === '"') {
-      field += '"';
-      index += 1;
-    } else if (character === '"') {
-      quoted = !quoted;
-    } else if (character === "," && !quoted) {
-      row.push(field.trim());
-      field = "";
-    } else if ((character === "\n" || character === "\r") && !quoted) {
-      if (character === "\r" && raw[index + 1] === "\n") index += 1;
-      row.push(field.trim());
-      if (row.some((value) => value.length > 0)) rows.push(row);
-      row = [];
-      field = "";
-    } else {
-      field += character;
-    }
-  }
-  if (field.length > 0 || row.length > 0) {
-    row.push(field.trim());
-    rows.push(row);
-  }
-
-  const [headers = [], ...records] = rows;
-  return records.map((values) =>
-    Object.fromEntries(headers.map((header, index) => [header, values[index] ?? ""])),
-  );
-}
+export { parseCsv } from "./csv";
 
 const number = (value: string) => Number(value || 0);
-
-export const localDrivers: LocalDriver[] = parseCsv(driversCsv).map((row) => ({
-  number: number(row.number),
-  name: row.name,
-  team: row.team,
-  nationality: row.nationality,
-  season_points: number(row.season_points),
-  season_wins: number(row.season_wins),
-  season_podiums: number(row.season_podiums),
-  world_championships: number(row.world_championships),
-}));
 
 export type CircuitDetail = Circuit & {
   round: number | null;
@@ -271,40 +205,13 @@ export const resultsByRound: Record<number, ResultRow[]> = Object.fromEntries(
 
 export const updateMetadata = metadata;
 
-// `drivers.csv` predates the transactional V0.4 standings snapshot and does
-// not carry a season or round. It is therefore career context only. Current
-// points, wins, teams and positions always come from the one V0.4 snapshot.
-const localDriverByNumber = new Map(localDrivers.map((driver) => [driver.number, driver]));
-const teamAliases: Record<string, string> = {
-  "Red Bull Racing": "Red Bull",
-  "Racing Bulls": "RB F1 Team",
-};
-
-export const canonicalTeam = (team: string) => teamAliases[team] ?? team;
-export const currentDrivers: CurrentDriver[] = driverStandings.flatMap((standing) => {
-  const teamId = referenceTeamIdForDriver(standing.number, standing.team);
-  if (!teamId) return [];
-  const local = localDriverByNumber.get(standing.number);
-  return [{
-    ...standing,
-    team_id: teamId,
-    display_team: teamReferences[teamId].displayName,
-    career_titles: local?.world_championships,
-    local_record_available: Boolean(local),
-  }];
-});
 export const currentConstructors: CurrentConstructor[] = constructorStandings.flatMap((standing) => {
   const teamId = teamIdFromSnapshot(standing.team, standing.constructor_id);
   return teamId ? [{ ...standing, team_id: teamId, display_name: teamReferences[teamId].displayName }] : [];
 });
-export const driversForTeam = (teamId: TeamId) => currentDrivers.filter((driver) => driver.team_id === teamId);
-export const primaryDriversForTeam = (teamId: TeamId) => teamReferences[teamId].primaryDriverNumbers.flatMap((number) => currentDrivers.find((driver) => driver.number === number) ?? []);
-export const additionalSnapshotDriversForTeam = (teamId: TeamId) => driversForTeam(teamId).filter((driver) => !teamReferences[teamId].primaryDriverNumbers.includes(driver.number));
 export const currentSeason = updateMetadata.season;
 export const raceStart = (race: CalendarRace) => new Date(`${race.date}T${race.time || "12:00:00Z"}`);
-export const upcomingRace = calendar.find((race) => !Number.isNaN(raceStart(race).getTime()) && raceStart(race).getTime() > Date.now());
-export const latestCompletedRace = completedRaces[completedRaces.length - 1];
 export const formatDate = (date: string) =>
-  new Intl.DateTimeFormat("en", { day: "2-digit", month: "short", year: "numeric" }).format(
+  new Intl.DateTimeFormat("en", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }).format(
     new Date(`${date}T12:00:00Z`),
   );

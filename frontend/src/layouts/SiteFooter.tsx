@@ -40,7 +40,8 @@ export function SiteFooter({ brand, links }: { brand: ReactNode; links: ReactNod
       </div>
       <nav aria-label="Footer">{links}</nav>
       <p>{currentSeason} standings and results through Round {updateMetadata.round} · Updated {dateLabel(updateMetadata.last_updated_utc)} UTC
-        {" · "}<a href={updateMetadata.api_source}>Jolpica F1</a></p>
+        {" · "}<a href={updateMetadata.api_source}>Jolpica F1</a> data, reformatted and analysed under{" "}
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
       {archiveInfo.races && <p>Separate historical archive through {currentSeason} Round {archiveInfo.races}
         {" · "}{archiveInfo.records.toLocaleString("en-GB")} driver results · {archiveInfo.features} pre-race features.
         {" "}Archive results are excluded from the season snapshot.</p>}

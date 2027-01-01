@@ -1,7 +1,7 @@
 import archive from "../../../data/historical/metadata.json";
 import { feature_count, total_records } from "../../../data/features/combined_metadata.json";
 import {
-  calendar, circuitDetails, completedRaces, currentConstructors, currentDrivers,
+  calendar, circuitDetails, completedRaces, currentConstructors, driverStandings,
   currentSeason, raceStart, resultsByRound, updateMetadata,
 } from "./projectData";
 
@@ -52,7 +52,7 @@ export const featuredRaces = photography.flatMap((photo) => {
 });
 export type FeaturedRace = (typeof featuredRaces)[number];
 
-export const spotlightDriver = currentDrivers.find((driver) => driver.code === "ANT" && driver.driver_name.includes("Antonelli"));
+export const spotlightDriver = driverStandings.find((driver) => driver.code === "ANT" && driver.driver_name.includes("Antonelli"));
 export const spotlightTeam = currentConstructors.find((team) => team.constructor_id === "mercedes");
 
 const firstPending = calendar.findIndex((race) => race.round > Number(updateMetadata.round));

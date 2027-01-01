@@ -29,7 +29,7 @@ export function IntroScreen({ onEnter }: IntroScreenProps) {
       >
         <p className="eyebrow"><Gauge size={14} /> Performance intelligence</p>
         <h1>PODIUM<span>PREDICT</span></h1>
-        <p className="intro-tagline">Predict the Race. Understand the Strategy. Own the Podium.</p>
+        <p className="intro-tagline">Explore race results, driver form and circuit history.</p>
       </motion.div>
 
       <motion.button

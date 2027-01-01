@@ -7,12 +7,12 @@ import {
   calendarPreview, dateLabel, featuredRaces, shortName, spotlightDriver, spotlightTeam,
 } from "../data/homepage";
 import type { FeaturedRace } from "../data/homepage";
-import { currentConstructors, currentDrivers, currentSeason, updateMetadata } from "../data/projectData";
+import { currentConstructors, driverStandings, currentSeason, updateMetadata } from "../data/projectData";
 import "../styles/home.css";
 
 function Standings() {
   const [teams, setTeams] = useState(false);
-  const rows = teams ? currentConstructors : currentDrivers;
+  const rows = teams ? currentConstructors : driverStandings;
   return <section className="pp-standings">
     <div className="pp-kicker">{currentSeason} &nbsp; / &nbsp; After round {updateMetadata.round}</div>
     <h2>Championship</h2>

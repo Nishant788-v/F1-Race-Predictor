@@ -1,9 +1,11 @@
 import { InsidePaddock } from "../components/Paddock";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { teamStyle } from "../components/Competition";
-import { Flag, Logo, PerformanceChart, Portrait, Sources, Stats, Timeline } from "../components/ProfileElements";
+import { Flag, Logo, Portrait, Sources, Stats, Timeline } from "../components/ProfileElements";
+import { PerformanceChart } from "../components/PerformanceChart";
 import { ageAt, cutoff, profileAssets, profiles, seasonRaces } from "../data/profiles";
 import { currentSeason } from "../data/projectData";
+import { pitLaneReport } from "../data/gridReports";
 import { dateLabel } from "../data/homepage";
 import { NotFoundProfile } from "./ProfilePages";
 import type { AppRoute } from "../types";
@@ -60,6 +62,11 @@ export function DriverProfilePage({ driverNumber, onNavigateRoute }: {
       {label: "Finishes", lines: ["Finish"], positions: true}, {label: "Grand Prix points", lines: ["Points"]},
       {label: "Grid vs finish", lines: ["Grid", "Finish"], positions: true},
     ]} />
+    {entries.filter(row => pitLaneReport(currentSeason, row.round, driver.id)).map(row =>
+      <p className="pf-muted" key={row.round}>
+        <a href={`#/results/${currentSeason}/${row.round}`}>R{row.round} · {row.race}</a> — The chart shows
+        the saved grid assignment. The driver started from the pit lane.
+      </p>)}
     {latest && <section className="pf-section">
       <div className="pf-label">Pre-race form · Round {form.round}</div>
       <h2>Before the {latest.race_name}</h2>

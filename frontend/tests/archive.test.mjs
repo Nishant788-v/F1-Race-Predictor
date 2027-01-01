@@ -6,12 +6,16 @@ import { createServer } from "vite";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const server = await createServer({
-  root, configFile: false, server: { middlewareMode: true, hmr: false, watch: null, fs: { allow: [root + ".."] } },
+  root, server: { middlewareMode: true, hmr: false, watch: null, fs: { allow: [root + ".."] } },
   optimizeDeps: { noDiscovery: true },
 });
 const { readArchive, races, schedule, seasons, raceIndex, gridDifferences, raceSubjects, performanceAt, eventStatus, gapSeconds } =
   await server.ssrLoadModule("/src/data/archive.ts");
 const { venues, layoutFor } = await server.ssrLoadModule("/src/data/venues.ts");
+const { circuitPrior, featureIndex } = await server.ssrLoadModule("/src/data/comparisonFeatures.ts");
+const { projectFeatures } = await server.ssrLoadModule("/scripts/projectFeatures.ts");
+const { parseCsv } = await server.ssrLoadModule("/src/data/csv.ts");
+const { pitLaneReport } = await server.ssrLoadModule("/src/data/gridReports.ts");
 const { routeFromHash, hashForRoute } = await server.ssrLoadModule("/src/hooks/useAppNavigation.ts");
 await server.close();
 
@@ -26,6 +30,37 @@ function csv(path) {
 }
 
 const original = csv("historical/driver_race_results.csv");
+test("Every season file and calendar matches the combined historical archive", () => {
+  for (const year of seasons) {
+    const prefix = "historical/seasons/" + year + "/";
+    const rows = csv(prefix + "driver_race_results.csv");
+    assert.deepEqual(rows, original.filter(r => r.season === year));
+    const calendar = csv(prefix + "race_calendar.csv");
+    assert.equal(calendar.length, races.filter(r => r.season === year).length);
+    for (const event of calendar) {
+      const race = raceIndex.get(year + "/" + event.round);
+      assert.deepEqual([event.season, event.race_date, event.race_name, event.circuit_id],
+        [race.season, race.date, race.name, race.circuitId]);
+      assert.deepEqual(race.classification.podium.map(r => r.position), [1,2,3]);
+    }
+  }
+});
+test("CSV import distinguishes empty cells from corrupt or ambiguous rows", () => {
+  assert.deepEqual(parseCsv('driver,notes,grid\r\n"Last, First","a ""quote""",\r\n'),
+    [{ driver: "Last, First", notes: 'a "quote"', grid: "" }]);
+  assert.throws(() => parseCsv("id,id\n1,2"), /Duplicate CSV header/);
+  assert.throws(() => parseCsv('id,name\n1,"broken'), /Unclosed/);
+  for (const row of ["1", "1,2,3"]) assert.throws(() => parseCsv("id,grid\n"+row), /field count/);
+});
+test("Unknown routes and malformed team IDs are recoverable and keep the original URL", () => {
+  for (const hash of ["#/no-such-page", "#/teams/%E0%A4%A", "#/analytics/bad", "#/calendar/2025/bad", "#/drivers//44"]) {
+    const route = routeFromHash(hash);
+    assert.ok(route.invalidPath);
+    assert.equal(hashForRoute(route),hash);
+  }
+  assert.deepEqual(routeFromHash(""), {page:"overview"});
+  assert.deepEqual(routeFromHash("#/teams/red%5Fbull"), {page:"teams",teamId:"red_bull"});
+});
 const features = csv("features/circuit_features.csv");
 const key = (row) => row.season + "/" + row.round;
 const raceRows = new Map();
@@ -52,8 +87,9 @@ test("Composite identities align every outcome, pre-race feature and constructor
       const f = input.get(id + "/" + row.driver_id);
       const fields = ["circuit_prior_races_count","circuit_avg_finish","circuit_avg_points","circuit_wins",
         "circuit_podiums","circuit_avg_positions_gained","team_circuit_avg_points","team_circuit_prior_races_count"];
-      assert.deepEqual(Object.values(item.prior), fields.map((field) => f[field] === "" ? null : +f[field]));
-      assert.equal(item.prior.count, original.filter((other) => other.driver_id === row.driver_id &&
+      const prior = circuitPrior(raceIndex.get(id),item);
+      assert.deepEqual(Object.values(prior), fields.map((field) => f[field] === "" ? null : +f[field]));
+      assert.equal(prior.count, original.filter((other) => other.driver_id === row.driver_id &&
         other.circuit_id === circuitId && other.race_date < date).length);
       input.delete(id + "/" + row.driver_id);
     }
@@ -63,12 +99,26 @@ test("Composite identities align every outcome, pre-race feature and constructor
 
 test("Duplicate, missing, extra and cross-team pre-race records are rejected", () => {
   const r = original[0], f = features[0];
-  assert.throws(() => readArchive([r,r],[f]), /Duplicate result/);
-  assert.throws(() => readArchive([r],[f,f]), /Duplicate circuit/);
-  assert.throws(() => readArchive([r],[]), /Inconsistent/);
-  assert.throws(() => readArchive([], [f]), /Unmatched/);
-  assert.throws(() => readArchive([r],[{ ...f, constructor_id: "other" }]), /Inconsistent/);
-  assert.deepEqual(readArchive([...original].reverse(), [...features].reverse()), races);
+  const single = readArchive([r]);
+  assert.throws(() => readArchive([r,r]), /Duplicate result/);
+  assert.throws(() => featureIndex(single,[f,f]), /Duplicate/);
+  assert.throws(() => featureIndex(single,[]), /Inconsistent/);
+  assert.throws(() => featureIndex([], [f]), /Unmatched/);
+  assert.throws(() => featureIndex(single,[{ ...f, constructor_id: "other" }]), /Inconsistent/);
+  assert.deepEqual(readArchive([...original].reverse()), races);
+  assert.equal(featureIndex(races, [...features].reverse()).size,original.length);
+});
+
+test("The browser projection preserves every retained feature, blank and join key", () => {
+  const raw = readFileSync(root+"../data/features/combined_features.csv", "utf8");
+  const records = parseCsv(raw);
+  const projected = parseCsv(projectFeatures(raw));
+  assert.equal(featureIndex(races, projected).size,records.length);
+  assert.equal(Object.keys(projected[0]).length,24);
+  projected.forEach((row,i) => {
+    for (const [name,value] of Object.entries(row)) assert.equal(value,records[i][name]);
+  });
+  assert.throws(() => projectFeatures(raw.replace("circuit_avg_points,", "missing,")), /Missing feature/);
 });
 
 test("All calendar identities, dates and winners agree with the source races", () => {
@@ -190,6 +240,8 @@ test("Cross-source grid differences remain visible and cannot affect archive gai
     assert.deepEqual(subjects.driverIds, new Set(rows.map((r) => r.driver_id)));
     assert.deepEqual(subjects.constructorIds, new Set(rows.map((r) => r.constructor_id)));
     for (const conflict of gridDifferences(event)) {
+      assert.ok(pitLaneReport(event.season, event.round, conflict.driverId)?.startsWith("https://www.formula1.com/"));
+      assert.equal(pitLaneReport("2025", event.round, conflict.driverId), undefined);
       actual.push([event.id, conflict.driverId, conflict.archive, conflict.snapshot]);
       assert.equal(event.classification.rows.find((r) => r.driverId === conflict.driverId).change, null);
     }

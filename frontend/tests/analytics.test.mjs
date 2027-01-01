@@ -7,7 +7,7 @@ import { createServer } from "vite";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const server = await createServer({
-  root, configFile: false, server: { middlewareMode: true, hmr: false, watch: null, fs: { allow: [root+".."] } },
+  root, server: { middlewareMode: true, hmr: false, watch: null, fs: { allow: [root+".."] } },
   optimizeDeps: { noDiscovery: true },
 });
 const { races } = await server.ssrLoadModule("/src/data/archive.ts");

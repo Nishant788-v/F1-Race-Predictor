@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { CSSProperties } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { currentSeason, updateMetadata } from "../data/projectData";
+import { pitLaneReport } from "../data/gridReports";
 import { eventKey, gapSeconds, gridDifferences, races, raceSubjects, raceIndex, resultsUrl, seasons } from "../data/archive";
 import type { Race, Result } from "../data/archive";
 import { profileAssets, profiles } from "../data/profiles";
@@ -175,10 +176,14 @@ export function ResultsPage({ selectedRound, season = currentSeason }: { selecte
       <Track venue={v} season={season} />
     </header>
     <p className="pf-muted">Recorded Grand Prix results · {season}. Championship standings cover {currentSeason} through round {updateMetadata.round}.</p>
-    {gridDifferences(event).map((entry) => <p key={entry.driverId} className="vn-discrepancy">
-      {entry.name} · The archive lists grid {entry.archive}, while the season profile lists {entry.snapshot}.
-      Only valid archive slots count towards position changes.
-    </p>)}
+    {gridDifferences(event).map((entry) => {
+      const report = pitLaneReport(season, event.round, entry.driverId);
+      return <p key={entry.driverId} className="vn-discrepancy">
+        {entry.name} · The archive lists grid {entry.archive}, while the season profile lists {entry.snapshot}.
+        {report && <> The <a href={report}>race report</a> confirms a pit-lane start.</>}
+        {" "}Only valid archive slots count towards position changes.
+      </p>;
+    })}
     <Podium race={event} />
     <RaceInsights race={classification} />
     <RaceChart key={event.id} race={classification} />

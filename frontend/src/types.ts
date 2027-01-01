@@ -13,12 +13,6 @@ export type PageId =
   | "analytics"
   | "data-management";
 
-export type PageDefinition = {
-  id: PageId;
-  label: string;
-  description: string;
-};
-
 export type AppRoute = {
   page: PageId;
   story?: string;

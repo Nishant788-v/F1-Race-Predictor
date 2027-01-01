@@ -3,7 +3,8 @@ import { refresh, stories, type Story } from "../data/paddock";
 
 const repo = "Nishant788-v/F1-Race-Predictor";
 const origin = "https://raw.githubusercontent.com/" + repo + "/paddock-data/headlines.json";
-const endpoint = import.meta.env.VITE_PADDOCK_URL || (import.meta.env.PROD ? origin : "");
+// A snapshot-only build must work before the optional delivery branch exists.
+const endpoint = import.meta.env.VITE_PADDOCK_URL || "";
 const runs = "https://api.github.com/repos/" + repo + "/actions/workflows/paddock.yml/runs?event=schedule&branch=main&per_page=6";
 const hour = 3600_000;
 const cacheKey = "paddock-v1:" + endpoint;

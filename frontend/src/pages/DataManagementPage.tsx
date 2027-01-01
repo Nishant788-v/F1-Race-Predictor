@@ -11,7 +11,8 @@ const timestamp = (date: string) => dateLabel(date) + " · " + date.slice(11, 19
 const checks = reportChecks();
 const passed = checks.filter(check => check.ok).length;
 const latest = coverage[0];
-const repository = "https://github.com/Nishant788-v/F1-Race-Predictor/tree/v0.6.10-website-redesign/data/";
+// Link to the matching dataset revision even after the redesign branch is removed.
+const repository = "https://github.com/Nishant788-v/F1-Race-Predictor/tree/5a5d108a29681264e0e7681bb7b4195e82ac22ac/data/";
 
 function Completeness({ cells, blanks }: { cells: number; blanks: number }) {
   if (!cells || !Number.isFinite(blanks) || blanks < 0 || blanks > cells) return <>Unavailable</>;
@@ -94,7 +95,8 @@ export function DataManagementPage() {
     </div>
     {gridConflicts.length > 0 && <details className="ds-note" open>
       <summary>Starting grid differences ({gridConflicts.length})</summary>
-      <p>Analytics uses archive slots. Season profiles use the earlier snapshot.</p>
+      <p>Season profiles show the earlier grid assignments. The archive excludes out-of-field slots from gains.
+        Open each result for the race-day report.</p>
       {gridConflicts.map(({race,entry}) => <a key={race.id+entry.driverId} href={resultsUrl(race)}>
         {race.season} · R{race.round} · {entry.name} · Archive {entry.archive} / Snapshot {entry.snapshot} ↗
       </a>)}

@@ -9,9 +9,11 @@ const VALID_PAGES = new Set<PageId>([
 type PodiumHistoryState = { podiumPredict?: true; depth?: number };
 
 export function routeFromHash(hash: string): AppRoute {
-  const segments = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  const path = hash.replace(/^#\/?/, "").replace(/\/$/, "");
+  if (!path) return { page: "overview" };
+  const segments = path.split("/");
   const page = segments[0] as PageId;
-  if (!VALID_PAGES.has(page)) return { page: "overview" };
+  if (!VALID_PAGES.has(page) || segments.includes("")) return { page: "overview", invalidPath: path };
   if (page === "paddock" && segments.length > 1) return { page, story: segments.slice(1).join("/") };
   if (page === "calendar" && segments.length === 2) return { page, season: segments[1] };
   if (page === "results" && segments.length === 3 && /^\d{4}$/.test(segments[1]) && /^\d+$/.test(segments[2])) {
@@ -33,7 +35,11 @@ export function routeFromHash(hash: string): AppRoute {
   }
   if (page === "teams" && segments.length > 1) {
     if (segments.length === 2) {
-      return { page, teamId: decodeURIComponent(segments[1]) };
+      try {
+        return { page, teamId: decodeURIComponent(segments[1]) };
+      } catch {
+        return { page, invalidPath: segments[1] };
+      }
     }
     return { page, invalidPath: segments.slice(1).join("/") };
   }
@@ -47,7 +53,7 @@ export function routeFromHash(hash: string): AppRoute {
     }
     return { page, invalidPath: segments.slice(1).join("/") };
   }
-  return { page };
+  return segments.length > 1 ? { page: "overview", invalidPath: path } : { page };
 }
 
 function routeFromLocation() {
@@ -55,6 +61,7 @@ function routeFromLocation() {
 }
 
 export function hashForRoute(route: AppRoute) {
+  if (route.page === "overview" && route.invalidPath) return "#/" + route.invalidPath;
   if (route.page === "comparison" && route.comparison) {
     const { left, right, circuit, view, detail } = route.comparison;
     return ["#", "comparison", left, right, route.season, circuit, view, detail].filter(Boolean).join("/");
@@ -103,8 +110,10 @@ export function useAppNavigation() {
 
   const navigateRoute = useCallback((nextRoute: AppRoute, replace = false) => {
     const nextHash = hashForRoute(nextRoute);
-    window.scrollTo({ top: 0, behavior: "instant" });
-    if (nextHash === hashForRoute(route)) return;
+    if (nextHash === hashForRoute(route)) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
     const currentState = window.history.state as PodiumHistoryState | null;
     const nextState: PodiumHistoryState = {
       podiumPredict: true,
@@ -112,11 +121,12 @@ export function useAppNavigation() {
     };
     if (replace) window.history.replaceState(nextState, "", nextHash);
     else window.history.pushState(nextState, "", nextHash);
+    // Save the previous scroll position before moving to the new page.
+    window.scrollTo({ top: 0, behavior: "instant" });
+    document.getElementById("main")?.focus({ preventScroll: true });
     lastDepth.current = nextState.depth ?? 0;
     setRoute(nextRoute);
   }, [route]);
-
-  const navigate = useCallback((page: PageId, replace = false) => navigateRoute({ page }, replace), [navigateRoute]);
 
   useEffect(() => {
     const interceptHashLink = (event: MouseEvent) => {
@@ -142,5 +152,5 @@ export function useAppNavigation() {
     navigateRoute({ page: "overview" }, true);
   }, [navigateRoute]);
 
-  return { route, page: route.page, navigate, navigateRoute, goBack };
+  return { route, page: route.page, navigateRoute, goBack };
 }

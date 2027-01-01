@@ -1,5 +1,4 @@
 import rawResults from "../../../data/historical/driver_race_results.csv?raw";
-import rawFeatures from "../../../data/features/circuit_features.csv?raw";
 import { calendar, currentSeason, parseCsv, resultsByRound } from "./projectData";
 import { classifyRace } from "./competition";
 
@@ -7,22 +6,13 @@ export const eventKey = (season: string, round: number) => `${season}/${round}`;
 export const resultsUrl = (event: { season: string; round: number }) => "#/results/" + eventKey(event.season, event.round);
 type Fields = Record<string, string>;
 const identity = (r: Fields) => eventKey(r.season, Number(r.round)) + "/" + r.driver_id;
-const optional = (s: string) => s === "" ? null : Number(s);
-
-// Use the published pre-race features only for the matching driver, event and constructor.
-export function readArchive(results: Fields[], features: Fields[]) {
-  const lookup = new Map(features.map((row) => [identity(row), row]));
-  if (lookup.size !== features.length) throw Error("Duplicate circuit feature");
+export function readArchive(results: Fields[]) {
   const events = new Map<string, Fields[]>();
   const drivers = new Set<string>();
   for (const row of results) {
     const key = identity(row);
     if (drivers.has(key)) throw Error("Duplicate result " + key);
     drivers.add(key);
-    const feature = lookup.get(key);
-    if (!feature || ["race_date", "race_name", "circuit_id", "constructor_id", "driver_name"].some((k) => row[k] !== feature[k])) {
-      throw Error("Inconsistent circuit history " + key);
-    }
     const id = eventKey(row.season, Number(row.round));
     const rows = events.get(id) ?? [];
     if (rows.length && ["race_date", "race_name", "circuit_id"].some((k) => rows[0][k] !== row[k])) {
@@ -31,21 +21,13 @@ export function readArchive(results: Fields[], features: Fields[]) {
     rows.push(row);
     events.set(id, rows);
   }
-  if (drivers.size !== features.length) throw Error("Unmatched circuit features");
   return Array.from(events, ([id, rows]) => {
     const first = rows[0];
     const classification = classifyRace(rows.map((r) => {
-      const f = lookup.get(identity(r))!;
       return {
         driverId: r.driver_id, teamId: r.constructor_id, number: Number(r.car_number), team: r.constructor_name,
         driver_name: r.driver_name, position: Number(r.finish_position), positionText: r.position_text,
         laps: Number(r.laps), points: Number(r.points), time: r.finish_time, status: r.status, grid: Number(r.grid),
-        prior: {
-          count: Number(f.circuit_prior_races_count), finish: optional(f.circuit_avg_finish),
-          points: optional(f.circuit_avg_points), wins: optional(f.circuit_wins), podiums: optional(f.circuit_podiums),
-          gain: optional(f.circuit_avg_positions_gained), teamPoints: optional(f.team_circuit_avg_points),
-          teamCount: Number(f.team_circuit_prior_races_count),
-        },
       };
     }));
     return {
@@ -56,7 +38,7 @@ export function readArchive(results: Fields[], features: Fields[]) {
   }).sort((a,b) => a.season.localeCompare(b.season) || a.round - b.round);
 }
 
-export const races = readArchive(parseCsv(rawResults), parseCsv(rawFeatures));
+export const races = readArchive(parseCsv(rawResults));
 export type Race = typeof races[number];
 export type Result = Race["classification"]["rows"][number];
 // Shared references for linking race coverage without relying on names, car numbers or a current roster.

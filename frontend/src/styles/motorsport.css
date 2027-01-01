@@ -45,6 +45,23 @@
 .pp-skip { position: fixed; top: -100px; left: 12px; background: white; color: black; padding: 10px; z-index: 60; }
 .pp-skip:focus { top: 12px; }
 #main:focus { outline: none; }
+.site-shell .route-loading, .content-shell .predictor-panel :is(label,legend,.data-note),
+.content-shell .eyebrow { color:var(--pp-muted); }
+.content-shell .predictor-panel :is(label,legend,.data-note,.segmented button,select) { font-size:.875rem; }
+html[data-theme] .predictor-panel .segmented button[aria-pressed=true] {
+  background:#be1610; color:#fff; border-color:#be1610;
+}
+.content-shell :is(.page-header h1,.panel-heading h2,.prediction-pending h2) {
+  font-family:"Space Grotesk",sans-serif; font-weight:700; letter-spacing:-.04em;
+}
+.content-shell .prediction-pending { background:#17171b; color:#fff; }
+.content-shell .section-crumb span { color:var(--pp-muted); }
+.content-shell :focus-visible, #pp-drawer :focus-visible {
+  outline:3px solid var(--race-accent); outline-offset:3px;
+}
+.route-error { padding-block:64px; font:500 18px/1.5 "Space Grotesk", sans-serif; }
+.route-error h1 { font-size:clamp(32px,5vw,62px); font-weight:650; }
+.route-error :is(a,button) { display:inline-block; margin:20px 24px 0 0; text-decoration:underline; }
 /* Keep the profile hit area below the separate photo credit link. */
 .driver-card-media-link { position: relative; }
 .pp-portrait-link { position: absolute; inset: 0; z-index: 1; }

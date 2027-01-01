@@ -74,7 +74,7 @@
 .pf-switch { flex-wrap:wrap; gap:6px 25px; border-bottom:1px solid var(--race-line); }
 .pf-switch button { font-weight:650; min-height:48px; border-bottom:3px solid transparent; color:var(--race-muted); }
 .pf-switch [aria-pressed=true] { color:inherit; border-color:var(--race-hot); }
-.pf-plot { height:300px; margin-block: 16px; font-size:14px; }
+.pf-plot { height:300px; margin-block: 16px; font-size:14px; overflow:clip; }
 .pf-legend { margin-top:22px; font-size:14px; }
 .pf-legend span::before { content:""; display:inline-block; margin-right:7px; width:18px; border-bottom:3px solid var(--race-accent); vertical-align:middle; }
 .pf-legend span + span::before { border-bottom:3px dashed var(--race-muted); }

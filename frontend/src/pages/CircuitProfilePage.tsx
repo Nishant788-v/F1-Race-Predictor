@@ -9,6 +9,7 @@ import { venues } from "../data/venues";
 import { formatDate } from "../data/projectData";
 
 import { NotFoundProfile } from "./ProfilePages";
+import { circuitPrior } from "../data/comparisonFeatures";
 import type { AppRoute } from "../types";
 
 const decimal = (n: number | null) => n === null ? "—" : n.toFixed(2);
@@ -80,7 +81,7 @@ function CircuitLeaders({ events }: { events: Race[] }) {
 function RaceHistory({ event }: { event: Race }) {
   const [selected, change] = useState(event.classification.rows[0].driverId);
   const row = event.classification.rows.find((item) => item.driverId === selected)!;
-  const p = row.prior;
+  const p = circuitPrior(event, row);
   return <section className="pf-section">
     <div className="pf-label">Before round {event.round} · {event.season}</div><h2>Form before this race</h2>
     <div className="pf-tools"><select aria-label="Pre-race driver" value={selected} onChange={(e) => change(e.target.value)}>
