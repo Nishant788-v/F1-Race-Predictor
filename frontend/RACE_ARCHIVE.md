@@ -19,17 +19,25 @@ The 2026 calendar and archive agree on round, race name, date and circuit ID. Th
 - Where the source calendar has a date but no result, only a future date is labelled scheduled. Past entries without results are labelled unavailable.
 - Three 2026 grid slots differ between the archive and the profile snapshots. Each archive value is outside the recorded field of 22. The results page reports the discrepancy and omits the invalid slot from gains. No historical grid is filled from another dataset.
 
-| Race | Driver | Archive grid | Season profile grid |
-| --- | --- | ---: | ---: |
-| Monaco | Gabriel Bortoleto | 23 | 16 |
-| Britain | Fernando Alonso | 23 | 21 |
-| Las Vegas | Liam Lawson | 23 | 7 |
+| Race | Driver | Archive grid | Season profile grid | Recorded finish |
+| --- | --- | ---: | ---: | ---: |
+| [R6 Monaco](../data/race_results/round_06_results.csv) | Gabriel Bortoleto | 23 | 16 | 11 |
+| [R9 Britain](../data/race_results/round_09_results.csv) | Fernando Alonso | 23 | 21 | 18 |
+| [R21 Las Vegas](../data/race_results/round_21_results.csv) | Liam Lawson | 23 | 7 | 14 |
+
+Matching round and car number across the 484 shared entries finds exactly these three grid differences. The season files entered Git on 1 December 2026 (`fd1ca2f`). The [2026 archive](../data/historical/seasons/2026/driver_race_results.csv) entered Git on 27 December (`6457360`) and agrees with the combined archive. Each earlier slot is vacant in the later results.
+
+Both the [season fetcher](../scripts/fetch_race_results.py) and the [historical builder](../scripts/build_historical_dataset.py) read Jolpica’s grid field directly. The snapshots already differ before the website reads them.
+
+Formula 1's race-day accounts confirm pit-lane starts in all three cases. [Bortoleto at Monaco](https://www.formula1.com/en/latest/article/antonelli-secures-brilliant-victory-in-chaotic-monaco-grand-prix-amid-multiple-shock-retirements.27e644586K83z0NZd6efsz) could not take up P16. [Alonso at Silverstone](https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-great-britain-2026.5jSmNfGQuYUf6SCtU5iJnR) had a systems issue on the way to the grid. [Lawson at Las Vegas](https://www.formula1.com/en/latest/article/2026-las-vegas-grand-prix-race-report-and-highlights-verstappen-wins-exhilarating-las-vegas-grand-prix-from-norris-and-piastri.2eeBWqekZdir9mdDVK9YVX) had a fuel leak before the start.
+
+These reports establish what happened to each car. Jolpica’s revision times and the reason it recorded 23 remain unverified. Do not generalize 23 or zero to a pit-lane indicator, infer a penalty, overwrite either value or feed race-day reports into pre-race features. There are no qualifying classifications in this archive.
 
 Lance Stroll in Australia and Alex Albon in Barcelona in 2026 have a lapped status alongside a nonnumeric classification. The display retains the source order and lapped status. Both are ineligible for position changes.
 
 ## Reading the numbers
 
-The pre-race panel reads the existing V0.6 circuit features for the selected entry. Its observation count excludes the selected event. A separate all-season summary describes recorded outcomes through 2026. The mean result uses all recorded positions, including retirement order, consistent with the original circuit calculations. The best finish uses finished or lapped rows. A constructor's points are summed per race and its driver positions averaged per race before averaging across appearances.
+The pre-race panel reads the circuit columns from the combined feature table. Regression tests compare them against the independent circuit feature file. Its observation count excludes the selected event. A separate all-season summary describes recorded outcomes through 2026. The mean result uses all recorded positions, including retirement order, consistent with the original circuit calculations. The best finish uses finished or lapped rows. A constructor's points are summed per race and its driver positions averaged per race before averaging across appearances.
 
 Net places are grid minus finish for a numeric finished or lapped classification with a grid slot between one and the recorded field size. Zero does not identify a pit-lane start. The retirement denominator excludes withdrawals and non-starters. Disqualifications count as starts but do not count as retirements. Gaps to the winner use only same-lap finishers with parseable relative times. No intermediate race positions are inferred.
 
