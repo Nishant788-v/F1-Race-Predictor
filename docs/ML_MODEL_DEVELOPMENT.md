@@ -33,10 +33,10 @@ All 68 historical predictors were audited. The archived rolling windows count tw
 | Component | Responsibility |
 | --- | --- |
 | `build_ml_dataset.py` and `verify_ml_dataset.py` | Build and check the versioned local dataset |
-| `baseline_engine.py` and `baseline_metrics.py` | Enforce chronology, replay baselines, score whole races, handle ties and resample GPs |
+| [baseline_engine.py](../scripts/podium/evaluation/baseline_engine.py) and [baseline_metrics.py](../scripts/podium/evaluation/baseline_metrics.py) | Enforce chronology, replay baselines, score whole races, handle ties and resample GPs |
 | `logistic_inputs.py` | Rebuild and reconcile eligible pre-race inputs |
-| `logistic_model.py` and `evaluate_logistic.py` | Define feature order, perform the L2 search and save its two family finalists |
-| `ml_models.py` | Define the forest and boosting registry, train each complete earlier prefix, time fits and record feature effects |
+| [logistic_model.py](../scripts/podium/evaluation/logistic_model.py) and `evaluate_logistic.py` | Define feature order, perform the L2 search and save its two family finalists |
+| [ml_models.py](../scripts/podium/evaluation/ml_models.py) | Define the forest and boosting registry, train each complete earlier prefix, time fits and record feature effects |
 | `compare_models.py` | Verify the prior studies, replay the selected Logistic Regression and tree candidates, check coverage, select on development and save reports |
 | `model_gallery.py` | Check both stages and build a standalone HTML review with 16 SVGs, score tables and a block sensitivity CSV |
 
@@ -197,6 +197,8 @@ Each training loss averages the in-sample race losses within one earlier prefix,
 
 From the repository root, use an isolated Python 3.11 or 3.12 environment. Local verification used 64-bit Windows, Python 3.12.14, NumPy 2.4.6, pandas 3.0.3, scikit-learn 1.8.0, SciPy 1.17.1, joblib 1.5.3, threadpoolctl 3.6.0 and XGBoost 3.1.2. `requirements-models.txt` extends the existing pinned requirements. Linux x86-64 CI uses the CPU wheel. On Linux, use `.venv/bin/python` in place of the Windows interpreter. No network connection is needed for evaluation after package installation.
 
+Use a fresh source copy to keep previous experiments intact. Code digests are part of the freeze. After a source change, regenerate development and validation in order. See [snapshot and experiment policy](ARCHITECTURE.md#frozen-experiments).
+
 ### Development and freeze
 
 ```powershell
@@ -257,17 +259,13 @@ for stage in ("development", "validation"):
 
 ### Regression and leakage checks
 
-The suite builds its own temporary datasets. These checks need no saved experiments. Use a C++17 compiler and Node.js with npm for the other suites. Run `npm.cmd ci` when preparing a fresh frontend checkout.
+The suite builds its own temporary datasets. These checks need no saved experiments. Use CMake, a C++17 compiler and Node.js with npm for the other suites. Run `npm.cmd ci` when preparing a fresh frontend checkout.
 
 ```powershell
 & $py -m unittest discover -s scripts -p "test_*.py" -v
-New-Item -ItemType Directory -Force build/comparison-checks | Out-Null
-foreach ($suite in '02','03','04') {
-    g++ -std=c++17 -DF1_NO_MAIN tests/test_v$suite.cpp main.cpp Driver.cpp Circuit.cpp -o build/comparison-checks/test_v$suite.exe
-    if ($LASTEXITCODE) { throw "C++ compilation failed" }
-    & "./build/comparison-checks/test_v$suite.exe"
-    if ($LASTEXITCODE) { throw "C++ regression failed" }
-}
+cmake -S . -B build/terminal -DCMAKE_BUILD_TYPE=Release
+cmake --build build/terminal --config Release
+ctest --test-dir build/terminal -C Release --output-on-failure
 Push-Location frontend
 try {
     node scripts/profile-form.mjs --check

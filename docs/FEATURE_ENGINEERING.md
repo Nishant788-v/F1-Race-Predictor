@@ -265,17 +265,13 @@ each feature, including blanks, before adding new outcomes.
 
 ### Local regression checks
 
-Run these commands from the project root with the [full test dependencies](../requirements-models.txt), g++ and the [frontend dependencies](../frontend/README.md) already installed. Build outputs go under the ignored build directory.
+Run these commands from the project root with the [full test dependencies](../requirements-models.txt), CMake, a C++17 compiler and the [frontend dependencies](../frontend/README.md) already installed. Build outputs go under the ignored build directory.
 
 ```powershell
 python -m unittest discover -s scripts -p "test_*.py" -v
-New-Item -ItemType Directory -Force build | Out-Null
-foreach ($v in '02','03','04') {
-    g++ -std=c++17 -Wall -Wextra -Wpedantic -DF1_NO_MAIN "tests/test_v$v.cpp" main.cpp Driver.cpp Circuit.cpp -o "build/test-v$v.exe"
-    if ($LASTEXITCODE) { throw "Compile failed for $v" }
-    & ".\build\test-v$v.exe"
-    if ($LASTEXITCODE) { throw "Test failed for $v" }
-}
+cmake -S . -B build/terminal -DCMAKE_BUILD_TYPE=Release
+cmake --build build/terminal --config Release
+ctest --test-dir build/terminal -C Release --output-on-failure
 npm.cmd --prefix frontend run build -- --outDir ../build/frontend-production
 git diff --check
 git status --short --branch
