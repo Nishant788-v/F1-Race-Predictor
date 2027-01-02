@@ -8,5 +8,5 @@
     "moduleResolution": "Bundler",
     "allowSyntheticDefaultImports": true
   },
-  "include": ["vite.config.ts", "scripts/projectFeatures.ts", "src/data/csv.ts"]
+  "include": ["vite.config.ts", "scripts/projectFeatures.ts", "src/data/csv.ts", "playwright.config.ts", "e2e/**/*.ts"]
 }

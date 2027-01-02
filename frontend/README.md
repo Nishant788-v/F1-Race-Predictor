@@ -4,7 +4,7 @@ Explore the 2022–2026 Grand Prix archive, championship snapshots and pre-race 
 
 ## Run locally
 
-Install a current [Node.js LTS](https://nodejs.org/) release and npm. Keep the repository directory structure intact. Vite reads the datasets one level above `frontend`. From the repository root, run the following commands.
+Install [Node.js](https://nodejs.org/) 24 LTS (the CI version) and npm. Keep the repository directory structure intact. Vite reads the datasets one level above `frontend`. From the repository root, run the following commands.
 
 ```sh
 cd frontend
@@ -46,11 +46,17 @@ Run these commands from `frontend` after installing dependencies.
 
 ```sh
 node scripts/profile-form.mjs --check
+npm run lint
+npm run format:check
 npm run typecheck
 npm test
 npm run build
+npx playwright install chromium
+npm run test:e2e
 npm run preview
 ```
+
+Playwright starts and stops a local preview on port 4179. Build first. On Windows, use `npm.cmd` and `npx.cmd`. If Edge is installed, skip the Chromium download and set `$env:PLAYWRIGHT_CHANNEL = "msedge"` before running `npm.cmd run test:e2e`. Traces of failed tests stay under `build/browser-tests/`. The format check covers the refactored files and browser tests only.
 
 The tests compare the website against repository CSVs and saved reports. For a browser check, open the preview URL, follow a profile into results, change a season, try an empty search and use Back and Forward. Test the mobile menu, keyboard focus, both themes, an unknown URL and the pre-race charts. Check for horizontal page overflow and browser errors.
 
