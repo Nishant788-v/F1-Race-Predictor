@@ -18,7 +18,7 @@ python -m venv build\.venv
 .\build\.venv\Scripts\Activate.ps1
 ```
 
-Use the environment's python.exe directly if activation is restricted.
+Use the environment's python.exe directly if activation is restricted. For the full test suite below, install `python -m pip install -r requirements-models.txt` in that environment. Feature-only commands still need just the feature dependencies.
 
 ```powershell
 python scripts/build_driver_form_features.py --preview

@@ -1,12 +1,18 @@
 # PodiumPredict
 
-**V0.6.10 · Formula 1 results, interactive analytics and pre-race data engineering**
+**Formula 1 results, interactive analytics and retrospective podium probability models**
 
-[V0.6.10 release notes](CHANGELOG.md) · [V0.7 proposal](V0.7_ROADMAP.md)
+[Changelog](CHANGELOG.md) · [V0.7 roadmap](V0.7_ROADMAP.md) · [V0.7.3 model comparison](ML_MODEL_DEVELOPMENT.md)
 
 PodiumPredict lets you reconstruct a driver's form immediately before a Grand Prix and compare it with their team's results and circuit history. Before Miami 2025, Lando Norris averaged **17.6 points** over his last five races and **8.33 points** over three earlier visits to Miami. You can inspect both figures on the same row without using the Miami 2025 result.
 
 [Website guide](frontend/README.md) · [Combined dataset](data/features/combined_features.csv) · [Feature guide](FEATURE_ENGINEERING.md) · [Analysis reports](data/analysis/README.md) · [Offline explorer](data/visualizations/correlation_explorer.html)
+
+## Compare podium probability models offline
+
+The [dataset builder](ML_DATASET.md) verifies 2,342 eligible driver entries across 115 Grands Prix. The [baseline engine](BASELINE_EVALUATION.md) replays complete race fields. The [local ML study](ML_MODEL_DEVELOPMENT.md) compares Logistic Regression, Random Forest and XGBoost on 46 development races in 2023–24 and 24 validation races in 2025. Each fit uses only earlier races. The 2026 evaluation remains locked.
+
+Logistic Regression had the lowest 2025 log loss (0.23804 against driver history at 0.29087). XGBoost averaged 2.00 correct podium picks against 1.85 for recent form. The ranking lead is uncertain. These are retrospective results. Incomplete entrant and publication records prevent us from verifying exactly what was available 60 minutes before each scheduled start. Follow the [PowerShell instructions](ML_MODEL_DEVELOPMENT.md#reproduce-in-powershell) to rebuild the experiments and offline gallery. Keep derived data and forecasts local.
 
 ## Run the website
 
@@ -18,7 +24,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Start with **Results** for individual classifications, **Driver comparison** for head-to-head records, or **Analytics** for season and circuit trends. **Data management** explains coverage, missing values and validation. The What-if Predictor is a placeholder. No model is trained and no probabilities are generated.
+Open the local URL printed by Vite. Start with **Results** for individual classifications, **Driver comparison** for head-to-head records, or **Analytics** for season and circuit trends. **Data management** explains coverage, missing values and validation. The What-if Predictor is a placeholder. Training and evaluation run separately in local Python scripts.
 
 The React and TypeScript application loads pages on demand. Vite bundles local CSV and JSON snapshots, so the analysis works without a running Python process, terminal executable or API server. See the [route map and frontend tests](frontend/README.md) for details.
 
@@ -72,6 +78,8 @@ The heatmap summarizes relationship strength. The diagonal compares different fe
 Of 2,278 unique pairs, [24 warrant review](data/analysis/highly_correlated_features.csv) at an absolute correlation of at least 0.90 under either method. All features remain available. Correlation alone cannot establish predictive value.
 
 ## Verify the snapshot
+
+For the complete test suite, install `python -m pip install -r requirements-models.txt` in your isolated environment. Feature-only checks still use the smaller feature requirements.
 
 ```powershell
 python scripts/validate_feature_inputs.py
@@ -131,4 +139,5 @@ The project reformats and aggregates [Jolpica F1 data](https://github.com/jolpic
 - **Implemented through V0.5** — driver and circuit tools, standings updates, race results and the historical archive.
 - **Implemented in V0.6.1–V0.6.9** — eight pre-race feature families, validated integration, exploratory analysis, visualizations and temporal leakage checks.
 - **Implemented in V0.6.10** — responsive website, searchable profiles, race archive, driver comparison, field analytics and dataset health reports.
-- **Planned for V0.7** — define a target and prediction cutoff, fit preprocessing on training races only, and evaluate baselines chronologically. Keep every driver in a Grand Prix in the same partition. The proposed split uses 2022–2024 for training, 2025 for validation and 2026 for retrospective evaluation.
+- **V0.7.1 and V0.7.2** — verified podium dataset, eligibility policy and chronological statistical benchmarks.
+- **V0.7.3** — fold-local model training, paired race comparisons and offline model diagnostics. Prospective evaluation requires timestamped entrants and inputs.

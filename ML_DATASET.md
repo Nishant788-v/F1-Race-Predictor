@@ -1,6 +1,6 @@
 # PodiumPredict V0.7.1 · Grand Prix podium dataset
 
-**Review status — retrospective proxy.** The question is whether a driver entered one hour before a scheduled Grand Prix eventually occupied an official podium place. The frozen V0.6.10 archive supports historical experiments with important timing limitations. V0.7.1 builds data only. No estimates, fitted preprocessing or model scores exist.
+**Review status — retrospective proxy.** The question is whether a driver entered one hour before a scheduled Grand Prix eventually occupied an official podium place. The frozen V0.6.10 archive supports historical experiments with important timing limitations. V0.7.1 builds data only. The [subsequent model study](ML_MODEL_DEVELOPMENT.md) handles fitted preprocessing and evaluation separately.
 
 ## Reproduce and inspect
 
@@ -15,6 +15,7 @@ python -m pip install -r requirements-features.txt
 python scripts/build_ml_dataset.py
 python scripts/verify_ml_dataset.py
 python scripts/test_ml_dataset.py -v
+python -m pip install -r requirements-models.txt
 python -m unittest discover -s scripts -p "test_*.py" -v
 ```
 
