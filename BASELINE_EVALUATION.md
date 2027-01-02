@@ -18,6 +18,7 @@ python scripts/evaluate_baselines.py
 python scripts/evaluate_baselines.py --validate
 python scripts/baseline_charts.py
 python scripts/test_baselines.py -v
+python -m pip install -r requirements-models.txt
 python -m unittest discover -s scripts -p "test_*.py" -v
 ```
 

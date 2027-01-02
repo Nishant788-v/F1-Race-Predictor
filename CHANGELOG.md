@@ -1,8 +1,24 @@
 # PodiumPredict changelog
 
+## V0.7.3 · Retrospective offline model evaluation
+
+- Compare L2 Logistic Regression, Random Forest and CPU XGBoost on the same expanding race windows. Select settings on 2023–24 and freeze them before the 2025 replay. The 2026 evaluation remains locked.
+- Historical entrant lists and publication times are incomplete. The replay cannot establish availability one hour before each scheduled start.
+- Reconcile two pre-cutoff withdrawals in a separately versioned feature history. Preserve the historical archive and V0.7.1 artifacts.
+- Add training-only preprocessing, seed checks, per-GP ledgers, paired intervals, fold diagnostics and an offline review gallery. See [methodology, results and limitations](ML_MODEL_DEVELOPMENT.md).
+- Keep all predictions, derived datasets and experiment outputs local. The website and its What-if preview remain unchanged.
+
+## V0.7.2 · Chronological benchmarks
+
+Added [equal-field, driver, constructor and recent-form references](BASELINE_EVALUATION.md), tie-aware podium selection, whole-race bootstrap comparisons and separate development and validation runs.
+
+## V0.7.1 · Retrospective dataset
+
+Added a [versioned podium dataset builder and verifier](ML_DATASET.md) with eligibility decisions, chronological partitions, a 68-feature allowlist and checksummed local artifacts.
+
 ## V0.6.10 · 1 January 2027
 
-PodiumPredict brings the 2022–2026 Grand Prix archive, the standings snapshot and pre-race analysis into a read-only web interface. The C++ terminal, Python builders and offline correlation explorer remain available. The What-if page is a control preview. There is no trained model, simulated finish or probability service.
+V0.6.10 brought the 2022–2026 Grand Prix archive, the standings snapshot and pre-race analysis into a read-only web interface. The C++ terminal, Python builders and offline correlation explorer remained available. The What-if page was a control preview without a probability service.
 
 ### Ten phases
 
