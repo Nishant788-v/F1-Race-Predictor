@@ -1,5 +1,11 @@
 # PodiumPredict changelog
 
+## V0.7.4 · Offline calibration and benchmarking
+
+- Compare historical models with a retrospective starting-grid diagnostic on matched fields. Grid publication times remain unverified.
+- Replay chronological calibration, constrain marginal probabilities on eligible complete fields and report paired race and block intervals. See [results and reproduction](docs/CALIBRATION.md).
+- Document [qualifying and timestamp requirements](docs/QUALIFYING_READINESS.md). The website remains a preview and 2026 predictive evaluation stays locked.
+
 ## V0.7.3 · Retrospective offline model evaluation
 
 - Compare L2 Logistic Regression, Random Forest and CPU XGBoost on the same expanding race windows. Select settings on 2023–24 and freeze them before the 2025 replay. The 2026 evaluation remains locked.

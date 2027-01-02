@@ -21,5 +21,7 @@ Start with the [V0.7.3 results](ML_MODEL_DEVELOPMENT.md#results) or follow the [
 2. [V0.7.2 benchmarks](BASELINE_EVALUATION.md) define the reference methods, scoring rules and expanding windows.
 3. [Logistic Regression](LOGISTIC_REGRESSION.md) traces feature corrections, regularization and coefficient interpretation.
 4. [Model comparison](ML_MODEL_DEVELOPMENT.md) evaluates all three model families and reports uncertainty.
+5. [Calibration and benchmarks](CALIBRATION.md) tests the recorded grid, probability transforms and race-level uncertainty.
+6. [Qualifying readiness](QUALIFYING_READINESS.md) describes the evidence needed for a timestamped forecast.
 
 The [original V0.7 proposal](V0.7_ROADMAP.md) records the initial plan. The study above documents the implementation.
