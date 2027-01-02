@@ -16,7 +16,7 @@ Explore Formula 1 race history and test how well previous results predict a driv
 
 ## How well did the models perform?
 
-We trained three model families and evaluated them on the same 24 races in 2025. Before each Grand Prix, we refit each model using only earlier races. Logistic Regression reduced average race log loss by **18.16%** compared with the historical driver rate. XGBoost selected **two of the three podium finishers per race** on average.
+The V0.7.3 study evaluated three model families on the same 24 races in 2025. Before each Grand Prix, we refit each model using only earlier races. Logistic Regression reduced average race log loss by **18.16%** compared with the historical driver rate. XGBoost selected **two of the three podium finishers per race** on average.
 
 | Method | Log loss ↓ | Precision@3 ↑ |
 | --- | ---: | ---: |
@@ -26,6 +26,8 @@ We trained three model families and evaluated them on the same 24 races in 2025.
 | XGBoost | 0.24303 | **66.67%** |
 
 Log loss rewards accurate probabilities across the entire field. Precision@3 measures the share of the three highest-ranked drivers who reached the podium. The sample is too small to establish a clear winner among the trained models. [See the paired confidence intervals](docs/ML_MODEL_DEVELOPMENT.md#paired-comparisons).
+
+The [V0.7.4 calibration study](docs/CALIBRATION.md) revisited the same season. Adjusting Logistic probabilities to sum to three on complete fields reduced log loss to **0.23653** without changing the picks. Ranking by recorded starting grid reached **75%** precision, but the grid comes from final results and its publication time is unknown.
 
 ## Run locally
 
