@@ -32,7 +32,7 @@ With no arguments the builder reads `data/historical/driver_race_results.csv` of
 
 ## What is available immediately before the start?
 
-Imagine standing on the grid in Miami on 4 May 2025. Norris's result there is still unknown. These are his five most recent Grand Prix results from the [source CSV](data/historical/driver_race_results.csv).
+Imagine standing on the grid in Miami on 4 May 2025. Norris's result there is still unknown. These are his five most recent Grand Prix results from the [source CSV](../data/historical/driver_race_results.csv).
 
 | Earlier race | Points | Finish | Win | Podium |
 | --- | ---: | ---: | ---: | ---: |
@@ -66,7 +66,7 @@ Including Miami's result in Miami's features would leak the answer and make offl
 
 ## Output and verification
 
-[driver_form_features.csv](data/features/driver_form_features.csv) contains season, round, race_date, race_name, circuit_id, driver_id, driver_name, constructor_id and the five features above. It excludes current outcomes. UTF-8 and LF line endings keep bytes stable. [Metadata](data/features/driver_form_metadata.json) records source and output SHA-256 hashes, schema version, UTC generation time, window size, counts and checks. Rebuilding changes the timestamp.
+[driver_form_features.csv](../data/features/driver_form_features.csv) contains season, round, race_date, race_name, circuit_id, driver_id, driver_name, constructor_id and the five features above. It excludes current outcomes. UTF-8 and LF line endings keep bytes stable. [Metadata](../data/features/driver_form_metadata.json) records source and output SHA-256 hashes, schema version, UTC generation time, window size, counts and checks. Rebuilding changes the timestamp.
 
 The builder checks staged files, replaces the CSV, then publishes the manifest. If the manifest rename fails it restores the previous CSV. Run one writer at a time. A crash between renames can leave a mismatched pair. The preview refuses a checksum mismatch. Rebuild from the verified source to recover.
 
@@ -247,8 +247,8 @@ Read fin as average finish, pts as average points, w as wins, pod as podiums,
 n as earlier visits and Gain as average positions gained. A DNF rate of 0.20
 means 20 percent of starts.
 
-[Constructor metadata](data/features/constructor_metadata.json) and
-[circuit metadata](data/features/circuit_metadata.json) record the source and CSV
+[Constructor metadata](../data/features/constructor_metadata.json) and
+[circuit metadata](../data/features/circuit_metadata.json) record the source and CSV
 hashes, generation time, definitions and checks. Each CSV has the same eight
 context fields as driver form. The builders check exact alignment and stage
 each pair on the destination volume. Only the named files are replaced. Run
@@ -265,7 +265,7 @@ each feature, including blanks, before adding new outcomes.
 
 ### Local regression checks
 
-Run these commands from the project root with the feature dependencies, g++ and the [frontend dependencies](frontend/README.md) already installed. Build outputs go under the ignored build directory.
+Run these commands from the project root with the [full test dependencies](../requirements-models.txt), g++ and the [frontend dependencies](../frontend/README.md) already installed. Build outputs go under the ignored build directory.
 
 ```powershell
 python -m unittest discover -s scripts -p "test_*.py" -v
@@ -307,7 +307,7 @@ Keep races together when splitting chronologically.
 These five datasets share the eight driver-race context columns and keep their
 46 measurements separate. Each has 2,344 rows for 115 GPs, 34 drivers, 14
 constructor IDs and 27 circuits from 2022–2026. They use only the
-[historical results](data/historical/driver_race_results.csv).
+[historical results](../data/historical/driver_race_results.csv).
 
 Think of a window as a queue of race entries. For a driver about to race,
 take the last five or ten recorded appearances, then apply the eligibility
@@ -332,7 +332,7 @@ is enough for a minimum, maximum, median or mean.
 
 ### V0.6.4 — Reliability
 
-The [reliability CSV](data/features/reliability_features.csv) uses the 33 statuses
+The [reliability CSV](../data/features/reliability_features.csv) uses the 33 statuses
 reviewed above. Of 2,324 starts, 1,994 were finished or lapped, 10 were DSQs
 and 320 were retirements. Status takes precedence over the display marker for
 reliability. A DSQ breaks a streak and counts toward starts since a DNF, but
@@ -367,7 +367,7 @@ many finishes. There are 169 such rows.
 
 ### V0.6.5 — Starting grid
 
-The [grid CSV](data/features/grid_features.csv) uses 2,310 starts with slots
+The [grid CSV](../data/features/grid_features.csv) uses 2,310 starts with slots
 from 1 through the number of recorded drivers. It excludes 20 non-starts
 and 14 starts with unusable slots. For example, Zhou's zero grid at Imola
 2022 and Bortoleto's P23 in a 22-driver Monaco 2026 field are excluded.
@@ -389,7 +389,7 @@ started on the front row five times and took three P1 starts. His SD was 0.49.
 
 ### V0.6.6 — Racecraft
 
-The [racecraft CSV](data/features/racecraft_features.csv) reuses V0.6.3's
+The [racecraft CSV](../data/features/racecraft_features.csv) reuses V0.6.3's
 `positions_gained` function. Require an eligible grid, a finished or lapped
 status and numeric classification. The change x = grid − finish is positive
 for improvement. Of 1,979 eligible results, 1,075 gained, 582 lost and 322
@@ -412,7 +412,7 @@ gain does not imply five on-track overtakes.
 
 ### V0.6.7 — Teammates
 
-The [teammate CSV](data/features/teammate_features.csv) compares drivers
+The [teammate CSV](../data/features/teammate_features.csv) compares drivers
 within (season, round, constructor_id). There must be exactly two eligible
 drivers for each type of comparison. Finish comparisons require two finished
 or lapped results with numeric classification. Grid comparisons independently
@@ -453,7 +453,7 @@ can favor races where both cars survived, so check how many pairs qualified.
 
 ### V0.6.8 — Consistency
 
-The [consistency CSV](data/features/consistency_features.csv) has two samples.
+The [consistency CSV](../data/features/consistency_features.csv) has two samples.
 Use the same numeric finish rule as teammate comparisons (1,992 eligible,
 352 excluded). Two Lapped rows with R markers count as finishes for reliability
 but lack a usable classification here. Points use all 2,324 starts, including
@@ -525,17 +525,17 @@ cells. The rollback and single-writer guidance above applies to all five pairs.
 
 ## V0.6.9 Integration and validation
 
-The [combined dataset](data/features/combined_features.csv) answers a question about one driver immediately before a particular Grand Prix. The eight builders supply different pieces of that answer. This section follows the row for Lando Norris at Miami 2025 from its identity through the final checks.
+The [combined dataset](../data/features/combined_features.csv) answers a question about one driver immediately before a particular Grand Prix. The eight builders supply different pieces of that answer. This section follows the row for Lando Norris at Miami 2025 from its identity through the final checks.
 
 ### 1. Validate the eight inputs
 
 A driver ID alone matches many races. Season and round alone match every entrant in one race. Taken together, `(season, round, driver_id)` must identify exactly one entry. For Norris that key is `(2025, 6, norris)`. A team change leaves the driver ID intact.
 
-[Input validation](scripts/validate_feature_inputs.py) uses the historical results as the list of expected entries. It checks each CSV and its metadata against the schema and SHA-256 checksums. It rejects duplicate, missing or extra identities, conflicting context, invalid numeric values, unexpected blanks and overlapping feature names. A file can contain the right number of rows and still have a duplicate in place of another driver. Comparing the actual keys catches that error. A checksum detects changed bytes. It cannot establish that a formula is correct.
+[Input validation](../scripts/validate_feature_inputs.py) uses the historical results as the list of expected entries. It checks each CSV and its metadata against the schema and SHA-256 checksums. It rejects duplicate, missing or extra identities, conflicting context, invalid numeric values, unexpected blanks and overlapping feature names. A file can contain the right number of rows and still have a duplicate in place of another driver. Comparing the actual keys catches that error. A checksum detects changed bytes. It cannot establish that a formula is correct.
 
 ### 2. Join one row at a time
 
-[Integration](scripts/build_combined_features.py) starts with the eight context fields from history, sorted by race date and driver ID. Each merge adds only the matching feature columns with Pandas `validate="one_to_one"`. This prevents duplicate matches from multiplying rows. The [manifest](data/features/combined_metadata.json) records column order, source files and hashes. A [separate CSV reader](scripts/verify_combined_features.py) looks up every key and compares the original numeric text and empty fields.
+[Integration](../scripts/build_combined_features.py) starts with the eight context fields from history, sorted by race date and driver ID. Each merge adds only the matching feature columns with Pandas `validate="one_to_one"`. This prevents duplicate matches from multiplying rows. The [manifest](../data/features/combined_metadata.json) records column order, source files and hashes. A [separate CSV reader](../scripts/verify_combined_features.py) looks up every key and compares the original numeric text and empty fields.
 
 | Snapshot measure | Verified value |
 | --- | ---: |
@@ -558,7 +558,7 @@ A recent window moves forward with each appearance. The circuit average expands 
 
 ### 3. Explain the blanks
 
-The [missing-data analysis](data/analysis/missing_data_metadata.json) assigns one reason to each blank using historical eligibility rules. All 9,332 were accounted for, with zero unresolved or unexpected blanks. First recorded driver and constructor visits to circuits account for 3,950 + 2,880 = 6,830 of them.
+The [missing-data analysis](../data/analysis/missing_data_metadata.json) assigns one reason to each blank using historical eligibility rules. All 9,332 were accounted for, with zero unresolved or unexpected blanks. First recorded driver and constructor visits to circuits account for 3,950 + 2,880 = 6,830 of them.
 
 Before Bahrain 2022, Norris's recorded history count is zero and his average is blank. In contrast, his zero points at Miami in 2022 count toward the later Miami average. Replacing a blank with zero would turn missing evidence into an observed score.
 
@@ -573,25 +573,27 @@ Ignoring the diagonal and reversed duplicates gives 68 × 67 / 2 = **2,278 pairs
 
 Across 2,310 shared entries, five-race average points and average finish have Pearson **−0.9105** and Spearman **−0.9459**. More points generally go with a smaller finish number. A strong negative relationship can still indicate overlapping information.
 
-The [pair report](data/analysis/feature_correlation_pairs.csv) flags 24 pairs at an absolute coefficient of 0.90 or higher under either method. Four pairs are undefined because one column is constant on the shared rows, making the denominator zero. Overlapping windows, repeated drivers and shared cars limit interpretation. The archive contains 115 races, so treating all 2,344 rows as independent races would overstate the evidence.
+The [pair report](../data/analysis/feature_correlation_pairs.csv) flags 24 pairs at an absolute coefficient of 0.90 or higher under either method. Four pairs are undefined because one column is constant on the shared rows, making the denominator zero. Overlapping windows, repeated drivers and shared cars limit interpretation. The archive contains 115 races, so treating all 2,344 rows as independent races would overstate the evidence.
 
 ### 5. Read the visualizations
 
-Open the downloaded [offline explorer](data/visualizations/correlation_explorer.html) and search for `avg_points_last_5`. Select its intersection with `team_avg_points_last_5`. The two measures share 2,302 observations. Their Pearson correlation is +0.9096. A driver contributes directly to the team's total, so part of the association follows from the definition.
+Open the downloaded [offline explorer](../data/visualizations/correlation_explorer.html) and search for `avg_points_last_5`. Select its intersection with `team_avg_points_last_5`. The two measures share 2,302 observations. Their Pearson correlation is +0.9096. A driver contributes directly to the team's total, so part of the association follows from the definition.
 
-The [signed matrix](data/visualizations/pearson_heatmap.svg) shows direction. The [group heatmap](data/visualizations/pearson_group_heatmap.png) averages absolute coefficients across distinct feature pairs, including distinct pairs within a group on the diagonal. Check the [coverage chart](data/visualizations/observation_coverage.png) for sample sizes. The [gallery](data/visualizations/README.md) explains the scales, labels and optional Matplotlib exports.
+The [signed matrix](../data/visualizations/pearson_heatmap.svg) shows direction. The [group heatmap](../data/visualizations/pearson_group_heatmap.png) averages absolute coefficients across distinct feature pairs, including distinct pairs within a group on the diagonal. Check the [coverage chart](../data/visualizations/observation_coverage.png) for sample sizes. The [gallery](../data/visualizations/README.md) explains the scales, labels and optional Matplotlib exports.
 
 ### 6. Check the prediction cutoff
 
-The [independent replay](scripts/historical_replay.py) visits each GP chronologically. For the target race, it gives the calculation only the driver, constructor and circuit IDs. It records the GP's results after every entrant has been evaluated. That order prevents a teammate's current finish from entering the other driver's team history.
+The [independent replay](../scripts/historical_replay.py) visits each GP chronologically. For the target race, it gives the calculation only the driver, constructor and circuit IDs. It records the GP's results after every entrant has been evaluated. That order prevents a teammate's current finish from entering the other driver's team history.
 
-The [audit](data/analysis/leakage_audit_summary.json) matched 156,196 cells exactly, including every blank. The largest of 3,196 rounding differences was 1.78 × 10⁻¹⁵, below the absolute tolerance of 10⁻¹². A missing value compared with a number always fails.
+The [audit](../data/analysis/leakage_audit_summary.json) matched 156,196 cells exactly, including every blank. The largest of 3,196 rounding differences was 1.78 × 10⁻¹⁵, below the absolute tolerance of 10⁻¹². A missing value compared with a number always fails.
 
-The [production checks](data/analysis/leakage_test_results.csv) changed current results at all 115 GPs, then altered or removed future races at 19 cutoffs. Earlier features stayed unchanged. For instance, swapping Piastri's Miami win with Russell's third place left Norris's pre-race team average at 36.0. Seven deliberate errors in disposable copies confirmed the audit could detect examples of leakage and incorrect windows.
+The [production checks](../data/analysis/leakage_test_results.csv) changed current results at all 115 GPs, then altered or removed future races at 19 cutoffs. Earlier features stayed unchanged. For instance, swapping Piastri's Miami win with Russell's third place left Norris's pre-race team average at 36.0. Seven deliberate errors in disposable copies confirmed the audit could detect examples of leakage and incorrect windows.
 
 These tests assume the recorded entries were known before the start. The archive lacks dated entry-list snapshots, original publication times and correction histories. Replay cannot prove what a historical observer saw or rule out every possible leak. Model preprocessing has yet to be implemented or tested.
 
 ### Future evaluation
+
+This V0.6.9 proposal counts all archived results. See the [eligible dataset](ML_DATASET.md) and [implemented evaluation](ML_MODEL_DEVELOPMENT.md) for the two exclusions and the final split policy.
 
 | Proposed role | Seasons | Whole GPs | Rows |
 | --- | --- | ---: | ---: |
@@ -605,7 +607,7 @@ Learn any imputation, scaling and feature selection from training data alone. Us
 
 ### Inspect or regenerate
 
-The following commands only read existing inputs. The [analysis notes](data/analysis/README.md) cover the other filters and checks.
+The following commands only read existing inputs. The [analysis notes](../data/analysis/README.md) cover the other filters and checks.
 
 ```powershell
 python scripts/validate_feature_inputs.py

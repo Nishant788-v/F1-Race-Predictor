@@ -52,7 +52,7 @@ PINS = {
     "features/combined_metadata.json": "bd900c558962fe1f2f02d8ecbdedaf45a8a6104caaa290fa394613d9f9d0d804",
     "analysis/leakage_audit_summary.json": "5850067deb79043ab9d6461a4c2cc73ec650ba96736edfc83129434a63d8f9e1",
 }
-# Reviewed event-specific evidence in ML_DATASET.md. No imputed clock times.
+# Reviewed event-specific evidence in docs/ML_DATASET.md. No imputed clock times.
 COVERAGE = {("2024", "3"): "19_williams_one_car", ("2025", "9"): "19_aston_martin_one_car"}
 EVIDENCE = {
     ("2022", "2", "mick_schumacher"): "withdrawn_by_cutoff",

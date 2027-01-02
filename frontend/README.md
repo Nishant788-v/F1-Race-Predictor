@@ -56,9 +56,9 @@ The tests compare the website against repository CSVs and saved reports. For a b
 
 ## Data boundaries and known issues
 
-Use the [snapshot update sequence](../README.md#refresh-data) before building with changed inputs. Production and development use the bundled Paddock by default. Only set `VITE_PADDOCK_URL` for a verified, separately approved feed. The build expects to be served from the origin root. Asset URLs begin with `/`, so hosting under a repository subpath requires changes and retesting.
+Use the [snapshot update sequence](../docs/OPERATIONS.md#refresh-data) before building with changed inputs. Production and development use the bundled Paddock by default. Only set `VITE_PADDOCK_URL` for a verified, separately approved feed. The build expects to be served from the origin root. Asset URLs begin with `/`, so hosting under a repository subpath requires changes and retesting.
 
-Results and feature values are snapshots. Rebuild after refreshing data and keep derived profile extracts aligned with the standings cutoff. The dashboard shows the saved validation results. Run the [repository checks](../README.md#verify-the-snapshot) to verify new inputs. Publication and correction times are unknown. Missing history stays blank. Three archive grid positions conflict with the season files. See [archive notes](RACE_ARCHIVE.md) for the evidence and [terminal mapping](TERMINAL_MIGRATION.md) for the updater boundary.
+Results and feature values are snapshots. Rebuild after refreshing data and keep derived profile extracts aligned with the standings cutoff. The dashboard shows the saved validation results. Run the [repository checks](../docs/OPERATIONS.md#verify-the-snapshot) to verify new inputs. Publication and correction times are unknown. Missing history stays blank. Three archive grid positions conflict with the season files. See [archive notes](RACE_ARCHIVE.md) for the evidence and [terminal mapping](TERMINAL_MIGRATION.md) for the updater boundary.
 
 ## Driver comparison
 

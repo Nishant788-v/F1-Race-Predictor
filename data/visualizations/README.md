@@ -30,7 +30,7 @@ The diagonal compares different features in the same group. The grid block conta
 
 Both plots use the same feature order, group boundaries and colour limits. **Blue** means the two numbers tend to move in opposite directions. **Red** means they tend to move together. The charcoal centre anchors zero, so equally strong positive and negative relationships occupy comparable positions on the scale. Colour does not indicate good or bad performance.
 
-The [label key](feature_labels.csv) maps every axis label to its complete feature ID. A suffix of 5 or 10 gives the history window. SD means standard deviation. Track statistics use earlier appearances at that circuit. The [feature guide](../../FEATURE_ENGINEERING.md) explains the individual eligibility rules.
+The [label key](feature_labels.csv) maps every axis label to its complete feature ID. A suffix of 5 or 10 gives the history window. SD means standard deviation. Track statistics use earlier appearances at that circuit. The [feature guide](../../docs/FEATURE_ENGINEERING.md) explains the individual eligibility rules.
 
 ### Pearson
 
