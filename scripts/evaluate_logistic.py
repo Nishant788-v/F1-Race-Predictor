@@ -12,12 +12,13 @@ from statistics import mean
 import numpy as np
 import pandas as pd
 
-import baseline_engine as engine
-import baseline_metrics as metrics
+from podium.evaluation import baseline_engine as engine
+from podium.snapshots import v071
+from podium.evaluation import baseline_metrics as metrics
 import evaluate_baselines as base
 import logistic_inputs as inputs
-import logistic_model as model
-import ml_dataset as ml
+from podium.evaluation import logistic_model as model
+from podium import ml_dataset as ml
 from analysis_common import publish_reports
 
 OUTPUT = inputs.OUTPUT
@@ -30,7 +31,7 @@ EXAMPLES = ("2023-01", "2024-02", "2024-03", "2024-21", "2025-01", "2025-12")
 
 def choose(scored):
     """Require every development candidate at every GP before selecting any winners."""
-    expected = {f"{year}-{n:02}" for year, size in [(2023, 22), (2024, 24)] for n in range(1, size + 1)}
+    expected = set(v071.DEVELOPMENT)
     if {m["event"] for m in scored} != expected:
         raise ValueError("Selection must use only development")
     records = []
@@ -188,7 +189,7 @@ def run_experiment(races, manifest, x, raw, settings, frozen=None):
 def configuration_hashes():
     return {p.name: ml.common.digest(p.read_bytes().replace(b"\r\n", b"\n"))
             for p in map(Path, [__file__, model.__file__, inputs.__file__, base.__file__,
-                                metrics.__file__, engine.__file__])}
+                                metrics.__file__, engine.__file__, v071.__file__])}
 
 
 def read_freeze(folder):

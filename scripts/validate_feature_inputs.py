@@ -20,7 +20,7 @@ import build_grid_features as grid
 import build_racecraft_features as racecraft
 import build_reliability_features as reliability
 import build_teammate_features as teammate
-import feature_common as common
+from podium.features import common
 from build_historical_dataset import SCHEMA
 
 BUILDERS = (form, constructor, circuit, reliability, grid, racecraft, teammate, consistency)

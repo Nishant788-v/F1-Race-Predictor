@@ -6,16 +6,15 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from statistics import mean
 
-import ml_dataset as ml
-import verify_ml_dataset as verifier
+from podium import ml_dataset as ml
+from podium.validation import dataset as verifier
 
-MANIFEST = "701bb403335a5d5905f2f205ab4fe40882c5ce16b9f4dc36cfba5025b118243b"
+from podium.snapshots import v071
+from podium.snapshots.v071 import MANIFEST as MANIFEST, FORM_EXCEPTIONS
+
 STRENGTHS = (5, 20, 60)
 FAMILIES = ("driver", "constructor")
 UNCERTAIN = {"dns_boundary_uncertain", "dns_timing_unknown", "dns_grid_report"}
-# The source form window includes two excluded withdrawals. Only these two
-# eligible-window means differ in 2022–25. Preserve the archived values too.
-FORM_EXCEPTIONS = {("2023", "17", "stroll"), ("2023", "18", "stroll")}
 
 
 @dataclass(frozen=True)
@@ -44,16 +43,11 @@ class Race:
 
 def load_races(validation=False, directory=ml.OUTPUT):
     # Full integrity checks are the only operation involving the locked partition.
-    manifest = verifier.verify(directory)
-    tables, _, raw = verifier.read_tables(directory)
-    if ml.common.digest(raw) != MANIFEST or raw != ml.json_bytes(manifest):
-        raise ValueError("Unapproved V0.7.1 dataset")
+    manifest, tables = verifier.verified_tables(directory)
     totals = manifest["eligible"]
-    expected = dict(events=115, rows=2342, positive=345, negative=1997, missing=9314)
-    if (any(totals["total"][k] != n for k, n in expected.items())
-            or len(manifest["predictors"]) != 68
-            or [totals["by_partition"][s]["rows"] for s in
-                ("train", "validation", "locked_evaluation")] != [1357, 479, 506]):
+    if (any(totals["total"][k] != n for k, n in v071.ELIGIBLE.items())
+            or len(manifest["predictors"]) != v071.ARCHIVE["feature_count"]
+            or any(totals["by_partition"][p]["rows"] != n for p, n in v071.PARTITION_ROWS.items())):
         raise ValueError("Dataset contract changed")
     events = [e for e in tables["events.csv"] if e["partition"] == "train"
               or (validation and e["partition"] == "validation")]
@@ -62,7 +56,7 @@ def load_races(validation=False, directory=ml.OUTPUT):
         raise ValueError("Locked partition in evaluation")
     folds = list(ml.walk_forward(events))
     order = [(e["season"], e["round"]) for e in events]
-    if folds != [(tuple(order[:i]), order[i]) for i in range(22, 68)]:
+    if folds != [(tuple(order[:i]), order[i]) for i in range(v071.REFERENCE[v071.INITIAL][0], len(v071.TRAIN))]:
         raise ValueError("Unexpected development boundaries")
 
     def relevant(rows):
@@ -90,14 +84,13 @@ def load_races(validation=False, directory=ml.OUTPUT):
             raise ValueError(f"Roster mismatch at {key}")
         races.append(Race(int(key[0]), int(key[1]), e["race_date"], e["race_name"], e["partition"],
                           tuple(rosters[key]), outcomes[key], frozenset(uncertain[key]),
-                          e["coverage"].startswith("19_")))
+                          key in ml.COVERAGE))
     validate_calendar(races, validation)
     return races, manifest
 
 
 def validate_calendar(races, validation):
-    expected = [(s, n) for s, count in [(2022, 22), (2023, 22), (2024, 24), (2025, 24)]
-                if s < 2025 or validation for n in range(1, count + 1)]
+    expected = list(v071.TRAIN + (v071.VALIDATION if validation else ()))
     if [(r.season, r.number) for r in races] != expected:
         raise ValueError("Missing, unordered or locked GP")
     previous = ""
@@ -189,7 +182,7 @@ def replay(races, settings, validation=False, check_form=True):
     history = History()
     prefix, folds, saved = [], [], {}
     for race in races:
-        if (race.season == 2025) == validation and race.season > 2022:
+        if (race.season == 2025) == validation and race.season > int(v071.INITIAL):
             rows = forecast(history, race.roster, settings)
             validate_predictions(race.roster, rows, settings)
             for row in rows:

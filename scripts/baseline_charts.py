@@ -7,7 +7,7 @@ from html import escape
 
 from analysis_common import publish_reports
 from evaluate_baselines import OUTPUT
-from feature_common import digest
+from podium.features.common import digest
 
 INK, LIGHT, MUTED = "#162942", "#dbe2e8", "#526580"
 COLORS = ["#77869b", "#006e7c", "#cf501d", "#5c43ad"]
@@ -168,7 +168,10 @@ def seasons(dev, val):
 
 def uncertainty(dev, val):
     s = Sheet("Paired log-loss differences", "Model minus reference. Bars show 95% whole-GP bootstrap intervals. Negative favours the model.")
-    x = lambda v: 295 + (v + .18) * 1520
+
+    def x(v):
+        return 295 + (v + .18) * 1520
+
     for t in [-.15, -.10, -.05, 0, .05]:
         s.line(x(t), 116, x(t), 390, INK if t == 0 else LIGHT)
         s.text(x(t), 414, f"{t:+.2f}", anchor="middle")

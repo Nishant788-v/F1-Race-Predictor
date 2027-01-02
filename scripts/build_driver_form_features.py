@@ -4,64 +4,19 @@ import argparse
 import hashlib
 import io
 import json
-import os
-import shutil
 from datetime import datetime, timezone
 from pathlib import Path
-from uuid import uuid4
 
-import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "data/historical/driver_race_results.csv"
-OUTPUT = ROOT / "data/features"
+from podium.features.inputs import CONTEXT, KEY, OUTPUT, ROOT, SOURCE, validate_and_sort
+from podium.features.publication import publish_pair
+
 CSV = "driver_form_features.csv"
 META = "driver_form_metadata.json"
 WINDOW = 5
-CONTEXT = ["season", "round", "race_date", "race_name", "circuit_id",
-           "driver_id", "driver_name", "constructor_id"]
 METRICS = ["avg_points_last_5", "avg_finish_last_5", "wins_last_5", "podiums_last_5"]
 COUNT = "prior_races_count"
-KEY = ["season", "round", "driver_id"]
-
-
-def validate_and_sort(frame: pd.DataFrame) -> pd.DataFrame:
-    """Validate the columns used here and normalize shuffled input."""
-    required = CONTEXT + ["points", "finish_position"]
-    missing = sorted(set(required) - set(frame.columns))
-    if missing:
-        raise ValueError(f"Missing columns: {', '.join(missing)}")
-    data = frame[required].copy()
-    if data.empty or data.isna().any().any():
-        raise ValueError("Empty dataset or missing required values")
-    for field in required:
-        text = data[field].astype("str")
-        if text.str.strip().eq("").any():
-            raise ValueError(f"Blank value in {field}")
-    if not data["driver_id"].astype("str").str.fullmatch(r"[a-z][a-z0-9_]*").all():
-        raise ValueError("Invalid driver_id")
-    for field in ["season", "round", "finish_position", "points"]:
-        values = pd.to_numeric(data[field], errors="coerce")
-        if not np.isfinite(values).all() or values.isna().any() or (values < 0).any():
-            raise ValueError(f"Invalid {field}")
-        if field != "points":
-            if (values < 1).any() or (values >= 2**63).any() or (values % 1 != 0).any():
-                raise ValueError(f"Expected positive integers in {field}")
-            values = values.astype("int64")
-        data[field] = values
-    if data.duplicated(KEY).any():
-        raise ValueError("Duplicate season, round and driver_id")
-    dates = pd.to_datetime(data["race_date"], format="%Y-%m-%d", errors="raise")
-    if not dates.dt.year.eq(data["season"]).all():
-        raise ValueError("Race date does not match season")
-    data["race_date"] = dates.dt.strftime("%Y-%m-%d")
-    races = data[CONTEXT[:5]].drop_duplicates().sort_values(["season", "round"])
-    if races.duplicated(["season", "round"]).any():
-        raise ValueError("Conflicting race details for one round")
-    if races["race_date"].duplicated().any() or not races["race_date"].is_monotonic_increasing:
-        raise ValueError("Race dates must increase with round number")
-    return data.sort_values(["race_date", "driver_id"], ignore_index=True)
 
 
 def compute_features(frame: pd.DataFrame) -> pd.DataFrame:
@@ -88,40 +43,7 @@ def compute_features(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def publish(folder: Path, csv_bytes: bytes, metadata: dict) -> None:
-    """Stage both files on the destination volume. Replace the manifest last."""
-    folder.mkdir(parents=True, exist_ok=True)
-    target = folder / CSV
-    # Inherit project permissions on Windows, including after the rename.
-    stage = folder / f".form-{uuid4().hex}"
-    stage.mkdir()
-    try:
-        (stage / CSV).write_bytes(csv_bytes)
-        (stage / META).write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8", newline="\n")
-        if (stage / CSV).read_bytes() != csv_bytes or json.loads(
-            (stage / META).read_text(encoding="utf-8")
-        ) != metadata:
-            raise ValueError("Staged output verification failed")
-        backup = stage / "previous.csv"
-        if target.exists():
-            shutil.copyfile(target, backup)
-        try:
-            os.replace(stage / CSV, target)
-        except OSError:
-            backup.unlink(missing_ok=True)
-            raise
-        try:
-            os.replace(stage / META, folder / META)
-        except OSError:
-            if backup.exists():
-                os.replace(backup, target)
-            else:
-                target.unlink()
-            raise
-        backup.unlink(missing_ok=True)
-    finally:
-        # Retain the previous CSV for recovery if rollback itself failed.
-        if not (stage / "previous.csv").exists():
-            shutil.rmtree(stage)
+    publish_pair(folder, CSV, META, csv_bytes, metadata)
 
 
 def build(source: Path = SOURCE, folder: Path = OUTPUT) -> dict:

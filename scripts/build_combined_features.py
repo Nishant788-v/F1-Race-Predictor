@@ -10,7 +10,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-import feature_common as common
+from podium.features import common
 import validate_feature_inputs as inputs
 from verify_combined_features import verify
 

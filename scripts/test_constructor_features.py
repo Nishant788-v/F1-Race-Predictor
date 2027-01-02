@@ -8,7 +8,7 @@ from statistics import mean
 import pandas as pd
 
 import build_constructor_features as team
-import feature_common as common
+from podium.features import common
 from feature_checks import PairChecks, records
 
 

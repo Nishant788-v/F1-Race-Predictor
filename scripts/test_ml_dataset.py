@@ -14,7 +14,8 @@ from unittest.mock import patch
 import numpy as np
 
 import build_ml_dataset as builder
-import ml_dataset as ml
+from podium import ml_dataset as ml
+from podium.snapshots import v071
 import verify_ml_dataset as verifier
 
 
@@ -24,6 +25,14 @@ def result(position, status="Finished", text=None):
 
 
 class TargetTests(unittest.TestCase):
+    def test_reviewed_calendar_boundaries(self):
+        self.assertEqual((len(v071.TRAIN), len(v071.DEVELOPMENT), len(v071.VALIDATION)), (68, 46, 24))
+        self.assertEqual((v071.DEVELOPMENT[0], v071.DEVELOPMENT[-1]), ("2023-01", "2024-24"))
+        self.assertEqual(set(v071.REFERENCE), set(v071.SPLITS))
+        self.assertEqual(set(v071.FIELD_SIZE), set(v071.SPLITS))
+        self.assertTrue(all(year < 2026 for year, _ in v071.TRAIN + v071.VALIDATION))
+        self.assertEqual(v071.EXCLUDED, {("2022", "2", "mick_schumacher"), ("2023", "15", "stroll")})
+
     def test_classifications(self):
         for status, text in [("Retired", "R"), ("Collision", "4"), ("Engine", "R"),
                              ("Did not start", "W"), ("Withdrew", "W"), ("Disqualified", "4"),
@@ -224,6 +233,17 @@ class ArchiveTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "checksum"):
                 builder.build(data / "ml/v0.7.1", data)
             self.assertFalse((data / "ml").exists())
+
+    def test_recomputed_manifest_cannot_self_approve_changed_calendar_hash(self):
+        # A changed secondary source can have valid rows and a self-consistent manifest.
+        key = "historical/seasons/2024/race_calendar.csv"
+        changed = {**self.source.hashes, key: "a" * 64}
+        self.assertNotEqual(self.source.hashes[key], changed[key])
+        with tempfile.TemporaryDirectory() as folder, patch.object(self.source, "hashes", changed), \
+                patch.object(ml, "source_hashes", return_value=changed):
+            builder.write_tables(Path(folder), self.source)
+            with self.assertRaisesRegex(ValueError, "Unapproved V0.7.1"):
+                verifier.verify(Path(folder), snapshot=self.source)
 
     def test_identical_independent_builds(self):
         with tempfile.TemporaryDirectory() as folder:

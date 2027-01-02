@@ -14,26 +14,27 @@ import sklearn
 import xgboost
 from sklearn.metrics import roc_auc_score
 
-import baseline_engine as engine
-import baseline_metrics as metrics
+from podium.evaluation import baseline_engine as engine
+from podium.snapshots import v071
+from podium.evaluation import baseline_metrics as metrics
 import evaluate_baselines as base
 import evaluate_logistic as lr
 import logistic_inputs as inputs
-import logistic_model as logistic
-import ml_models as models
+from podium.evaluation import logistic_model as logistic
+from podium.evaluation import ml_models as models
 from analysis_common import publish_reports
-from feature_common import digest
-from ml_dataset import json_bytes
+from podium.features.common import digest
+from podium.ml_dataset import json_bytes
 
 OUTPUT = inputs.OUTPUT.parent / "model-comparison-v0.7.3"
 REFERENCES = lr.REFERENCES
-DEVELOPMENT = [f"{s}-{r:02}" for s, n in [(2023, 22), (2024, 24)] for r in range(1, n + 1)]
+DEVELOPMENT = list(v071.DEVELOPMENT)
 DETERMINISTIC = {"predictions.csv", "per_race.csv", "metrics.json", "folds.json", "importance.csv",
                  "fits.csv", "frozen.json", "conditions.json"}
 
 
 def conditions():
-    scripts = [Path(m.__file__) for m in (models, lr, logistic, engine, base, inputs, metrics)]
+    scripts = [Path(m.__file__) for m in (models, lr, logistic, engine, base, inputs, metrics, v071)]
     scripts.append(Path(__file__))
     return dict(version="0.7.3", dataset=engine.MANIFEST, history=inputs.VERSION,
                 code={p.name: digest(p.read_bytes().replace(b"\r\n", b"\n")) for p in scripts},

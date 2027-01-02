@@ -4,16 +4,13 @@ import argparse
 import hashlib
 import io
 import json
-import os
-import shutil
 from datetime import datetime, timezone
-from pathlib import Path
-from uuid import uuid4
 
 import numpy as np
 import pandas as pd
 
-from build_driver_form_features import CONTEXT, KEY, OUTPUT, ROOT, SOURCE, validate_and_sort
+from podium.features.inputs import CONTEXT, KEY as KEY, OUTPUT, ROOT, SOURCE, validate_and_sort
+from podium.features.publication import publish_pair
 
 TEAM_KEY = ["season", "round", "constructor_id"]
 DNS = {"Did not start", "Withdrew"}
@@ -131,43 +128,7 @@ def read_pair(folder, spec):
 
 
 def publish(folder, spec, raw, meta):
-    """Write only this builder's two files. Keep the backup if rollback fails."""
-    if folder.resolve() != folder.absolute():
-        raise ValueError("Use a direct output directory")
-    folder.mkdir(parents=True, exist_ok=True)
-    target, manifest = folder / spec.CSV, folder / spec.META
-    if target.is_symlink() or manifest.is_symlink():
-        raise ValueError("Refusing to replace a symbolic link")
-    if target.exists() or manifest.exists():
-        read_pair(folder, spec)
-    stage = folder / f".features-{uuid4().hex}"
-    stage.mkdir()
-    backup = stage / "previous.csv"
-    try:
-        (stage / spec.CSV).write_bytes(raw)
-        (stage / spec.META).write_text(json.dumps(meta, indent=2) + "\n",
-                                       encoding="utf-8", newline="\n")
-        if read_pair(stage, spec)[1] != meta:
-            raise ValueError("Staged metadata mismatch")
-        if target.exists():
-            shutil.copyfile(target, backup)
-        try:
-            os.replace(stage / spec.CSV, target)
-        except OSError:
-            backup.unlink(missing_ok=True)
-            raise
-        try:
-            os.replace(stage / spec.META, manifest)
-        except OSError:
-            if backup.exists():
-                os.replace(backup, target)
-            else:
-                target.unlink()
-            raise
-        backup.unlink(missing_ok=True)
-    finally:
-        if not backup.exists():
-            shutil.rmtree(stage)
+    publish_pair(folder, spec.CSV, spec.META, raw, meta, validate=lambda path: read_pair(path, spec)[1])
 
 
 def build(spec, source=SOURCE, folder=OUTPUT):

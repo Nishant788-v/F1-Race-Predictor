@@ -12,8 +12,8 @@ from sklearn.pipeline import Pipeline
 from threadpoolctl import threadpool_limits
 from xgboost import XGBClassifier
 
-import baseline_engine as engine
-import logistic_model as logistic
+from podium.evaluation import baseline_engine as engine
+from podium.evaluation import logistic_model as logistic
 
 SEEDS = (73017, 73018, 73019)
 FOREST = dict(n_estimators=100, bootstrap=True, n_jobs=1, class_weight=None,

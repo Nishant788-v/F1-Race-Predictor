@@ -2,7 +2,7 @@
 
 import sys
 
-import feature_common as common
+from podium.features import common
 
 VERSION = "0.6.7"
 CSV = "teammate_features.csv"

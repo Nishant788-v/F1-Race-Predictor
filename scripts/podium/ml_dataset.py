@@ -13,11 +13,15 @@ import analyze_missing_data as missing
 import audit_data_leakage as audit
 import build_combined_features as combined
 import build_historical_dataset as history
-import feature_common as common
+from podium.features import common
 import validate_feature_inputs as inputs
 import verify_combined_features as check
 
-VERSION = "0.7.1"
+from podium.snapshots import v071
+from podium.snapshots.v071 import (
+    COVERAGE, CUTOFF_MINUTES, EVIDENCE, LAPPED_R, MODE, PINS, REFERENCE, SPLITS, VERSION,
+)
+
 DATA = combined.DATA
 OUTPUT = DATA / "ml" / f"v{VERSION}"
 KEY = common.KEY
@@ -36,45 +40,6 @@ HEADERS = {
                           "missing_cells", "missing_reasons"],
 }
 FILES = set(HEADERS) | {"manifest.json"}
-MODE = "retrospective_proxy"
-CUTOFF_MINUTES = 60
-SPLITS = {"2022": "train", "2023": "train", "2024": "train", "2025": "validation",
-          "2026": "locked_evaluation"}
-# GPs, recorded rows, podiums, negatives, missing cells before eligibility filters.
-REFERENCE = {
-    "2022": (22, 440, 66, 374, 5412), "2023": (22, 440, 66, 374, 1003),
-    "2024": (24, 479, 72, 407, 908), "2025": (24, 479, 72, 407, 846),
-    "2026": (23, 506, 69, 437, 1163),
-}
-PINS = {
-    "historical/driver_race_results.csv": "e77ed76aa8de81102094f5db7ab345054a423643537e4d36e88a24a76ccd2554",
-    "features/combined_features.csv": "2fd7c44934744e41b01e1e8d58983857ff464b143f9e8f93200f2d209438c178",
-    "features/combined_metadata.json": "bd900c558962fe1f2f02d8ecbdedaf45a8a6104caaa290fa394613d9f9d0d804",
-    "analysis/leakage_audit_summary.json": "5850067deb79043ab9d6461a4c2cc73ec650ba96736edfc83129434a63d8f9e1",
-}
-# Reviewed event-specific evidence in docs/ML_DATASET.md. No imputed clock times.
-COVERAGE = {("2024", "3"): "19_williams_one_car", ("2025", "9"): "19_aston_martin_one_car"}
-EVIDENCE = {
-    ("2022", "2", "mick_schumacher"): "withdrawn_by_cutoff",
-    ("2023", "14", "tsunoda"): "dns_after_cutoff",
-    ("2023", "15", "stroll"): "withdrawn_by_cutoff",
-    ("2023", "17", "sainz"): "dns_after_cutoff",
-    ("2023", "20", "leclerc"): "dns_after_cutoff",
-    ("2024", "2", "bearman"): "replacement_by_cutoff",
-    ("2024", "12", "gasly"): "dns_after_cutoff",
-    ("2024", "21", "stroll"): "dns_after_cutoff",
-    ("2024", "21", "albon"): "dns_boundary_uncertain",
-    ("2025", "11", "sainz"): "dns_after_cutoff",
-    ("2025", "12", "colapinto"): "dns_after_cutoff",
-    ("2025", "16", "hulkenberg"): "dns_after_cutoff",
-    ("2026", "1", "hulkenberg"): "dns_grid_report",
-    ("2026", "1", "piastri"): "dns_grid_report",
-    ("2026", "2", "piastri"): "dns_grid_report",
-    ("2026", "5", "arvid_lindblad"): "dns_grid_report",
-    ("2026", "20", "bottas"): "dns_grid_report",
-    ("2026", "21", "albon"): "dns_grid_report",
-}
-LAPPED_R = {("2026", "1", "stroll"), ("2026", "7", "albon")}
 
 
 def cutoff(scheduled_start):
@@ -154,7 +119,7 @@ def walk_forward(events):
         key = (event["season"], event["round"])
         if prefix and tuple(map(int, key)) <= tuple(map(int, prefix[-1])):
             raise ValueError("Unordered training events")
-        if event["season"] != "2022":
+        if event["season"] != v071.INITIAL:
             yield tuple(prefix), key
         prefix.append(key)
 
@@ -239,7 +204,7 @@ def review(calendar, groups, blanks, reasons):
     quality, events = {}, []
     for index, (event, race) in enumerate(calendar.items(), 1):
         rows = groups[event]
-        expected = 19 if event in COVERAGE else (22 if event[0] == "2026" else 20)
+        expected = 19 if event in COVERAGE else v071.FIELD_SIZE[event[0]]
         if len(rows) != expected:
             raise Quarantine(f"Unexpected coverage at {event}: {len(rows)}")
         included = 0
@@ -266,19 +231,7 @@ def review(calendar, groups, blanks, reasons):
     return quality, events
 
 
-def load(data=DATA):
-    hashes = source_hashes(data)
-    columns, results = check.index_csv((data / inputs.SOURCE).read_bytes(), "results")
-    if columns != history.SCHEMA:
-        raise ValueError("Unexpected historical schema")
-    features, blanks = validate_features((data / "features" / combined.CSV).read_bytes(), results)
-    calendar, groups = join_calendar(data, results)
-    labels = {}
-    for event, rows in groups.items():
-        try:
-            labels.update(classify_event(rows))
-        except Quarantine as error:
-            raise Quarantine(f"Quarantine GP {event}: {error}") from error
+def validate_sources(data, hashes):
     for path, expected in PINS.items():
         if hashes[path] != expected:
             raise ValueError(f"Unreviewed source checksum change in {path}")
@@ -292,14 +245,28 @@ def load(data=DATA):
             or summary["current"]["mismatches"] or summary["future_mismatches"]):
         raise ValueError("Leakage checks did not pass")
     report = check.verify(data)
-    expected = dict(total_records=2344, races=115, unique_drivers=34, unique_constructors=14,
-                    unique_circuits=27, feature_count=68, cells_checked=159392, missing_cells=9332)
-    for field, value in expected.items():
+    for field, value in v071.ARCHIVE.items():
         if report[field] != value:
             raise ValueError(f"{field}: expected {value}, observed {report[field]}")
     for result in inputs.validate_inputs(data):
         if result.errors:
             raise ValueError(f"{result.dataset}: {result.errors}")
+
+
+def load(data=DATA):
+    hashes = source_hashes(data)
+    columns, results = check.index_csv((data / inputs.SOURCE).read_bytes(), "results")
+    if columns != history.SCHEMA:
+        raise ValueError("Unexpected historical schema")
+    features, blanks = validate_features((data / "features" / combined.CSV).read_bytes(), results)
+    calendar, groups = join_calendar(data, results)
+    labels = {}
+    for event, rows in groups.items():
+        try:
+            labels.update(classify_event(rows))
+        except Quarantine as error:
+            raise Quarantine(f"Quarantine GP {event}: {error}") from error
+    validate_sources(data, hashes)
     frame, _ = inputs.read_source(data / inputs.SOURCE)
     causes, reasons = missing.classify(frame, blanks)
     if any("unexpected" in counts for counts in causes.values()):

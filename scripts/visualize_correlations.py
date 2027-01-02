@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 import build_combined_features as combined
-import feature_common as common
+from podium.features import common
 from analysis_common import publish_reports
 from verify_feature_correlations import verify_saved
 
