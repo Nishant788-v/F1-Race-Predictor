@@ -282,7 +282,7 @@ To repeat the extended temporal audit after dataset generation, run the followin
 import sys
 sys.path.insert(0, "scripts")
 import logistic_inputs as inputs
-from ml_dataset import audit
+from podium.ml_dataset import audit
 rows = inputs.filtered(inputs.source(inputs.ml.OUTPUT, 2025)[0], inputs.EXCLUDED)
 matrix, _ = inputs.rebuild(rows)
 for ids in audit.races(rows):
