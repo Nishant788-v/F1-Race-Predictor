@@ -5,16 +5,16 @@
 - Compare L2 Logistic Regression, Random Forest and CPU XGBoost on the same expanding race windows. Select settings on 2023–24 and freeze them before the 2025 replay. The 2026 evaluation remains locked.
 - Historical entrant lists and publication times are incomplete. The replay cannot establish availability one hour before each scheduled start.
 - Reconcile two pre-cutoff withdrawals in a separately versioned feature history. Preserve the historical archive and V0.7.1 artifacts.
-- Add training-only preprocessing, seed checks, per-GP ledgers, paired intervals, fold diagnostics and an offline review gallery. See [methodology, results and limitations](ML_MODEL_DEVELOPMENT.md).
+- Add training-only preprocessing, seed checks, per-GP ledgers, paired intervals, fold diagnostics and an offline review gallery. See [methodology, results and limitations](docs/ML_MODEL_DEVELOPMENT.md).
 - Keep all predictions, derived datasets and experiment outputs local. The website and its What-if preview remain unchanged.
 
 ## V0.7.2 · Chronological benchmarks
 
-Added [equal-field, driver, constructor and recent-form references](BASELINE_EVALUATION.md), tie-aware podium selection, whole-race bootstrap comparisons and separate development and validation runs.
+Added [equal-field, driver, constructor and recent-form references](docs/BASELINE_EVALUATION.md), tie-aware podium selection, whole-race bootstrap comparisons and separate development and validation runs.
 
 ## V0.7.1 · Retrospective dataset
 
-Added a [versioned podium dataset builder and verifier](ML_DATASET.md) with eligibility decisions, chronological partitions, a 68-feature allowlist and checksummed local artifacts.
+Added a [versioned podium dataset builder and verifier](docs/ML_DATASET.md) with eligibility decisions, chronological partitions, a 68-feature allowlist and checksummed local artifacts.
 
 ## V0.6.10 · 1 January 2027
 
@@ -46,7 +46,7 @@ V0.6.10 brought the 2022–2026 Grand Prix archive, the standings snapshot and p
 
 The 115 GP results cover 2,344 recorded entries. Australia 2024 and Spain 2025 each have 19. Historical GP points exclude sprint and championship adjustments. The official tables and season profile results stop at Qatar 2026, round 22. The archive includes Abu Dhabi, round 23. Some biographies and career totals cover the finale. The editorial material is unsuitable as a historical feature source.
 
-Keep the [grid evidence and classification rules](frontend/RACE_ARCHIVE.md) with the data. Missing values are meaningful. A successful replay cannot establish historical data availability without publication, correction and entry-list records. See [refresh instructions](README.md#refresh-data), the [terminal map](frontend/TERMINAL_MIGRATION.md) and the [future evaluation proposal](V0.7_ROADMAP.md).
+Keep the [grid evidence and classification rules](frontend/RACE_ARCHIVE.md) with the data. Missing values are meaningful. A successful replay cannot establish historical data availability without publication, correction and entry-list records. See [refresh instructions](docs/OPERATIONS.md#refresh-data), the [terminal map](frontend/TERMINAL_MIGRATION.md) and the [original V0.7 proposal](docs/V0.7_ROADMAP.md).
 
 ### Public deployment review
 

@@ -82,7 +82,7 @@ Removing both GPs leaves 113 races and 2,306 raw records. Among eligible rows th
 
 ## Target adjudication
 
-The source is the project's [Jolpica GP results archive](data/historical/driver_race_results.csv), reconciled to season calendars. Sprint sessions are outside scope. A complete GP requires a contiguous set of result ordinals and exactly one validated numeric text for each of P1, P2 and P3 before any roster filter.
+The source is the project's [Jolpica GP results archive](../data/historical/driver_race_results.csv), reconciled to season calendars. Sprint sessions are outside scope. A complete GP requires a contiguous set of result ordinals and exactly one validated numeric text for each of P1, P2 and P3 before any roster filter.
 
 | Result | Decision |
 | --- | --- |
