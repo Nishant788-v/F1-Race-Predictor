@@ -5,16 +5,11 @@ from __future__ import annotations
 import csv
 import io
 import json
-import sys
 import tempfile
 import unittest
 import urllib.error
 from pathlib import Path
 from unittest.mock import patch
-
-SCRIPTS_DIR = Path(__file__).resolve().parent
-if str(SCRIPTS_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS_DIR))
 
 from fetch_race_results import (
     ApiFetchError,

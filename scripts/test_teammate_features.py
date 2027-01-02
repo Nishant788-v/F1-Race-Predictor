@@ -6,7 +6,7 @@ from statistics import mean
 import pandas as pd
 
 import build_teammate_features as builder
-import feature_common as common
+from podium.features import common
 from feature_checks import PerformanceChecks, reference_finish, reference_grid, season_sample
 
 

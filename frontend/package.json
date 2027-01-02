@@ -8,7 +8,10 @@
     "test": "node --test --test-concurrency=1 tests/*.test.mjs",
     "typecheck": "tsc --noEmit --noUnusedLocals --noUnusedParameters && tsc --noEmit -p tsconfig.node.json --tsBuildInfoFile node_modules/.tmp/vite.tsbuildinfo",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format:check": "prettier --check src/pages/FuturePages.tsx src/styles/index.css src/data/analytics.ts eslint.config.js playwright.config.ts e2e",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",
@@ -19,12 +22,19 @@
     "recharts": "^2.15.0"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "autoprefixer": "^10.4.20",
+    "eslint": "10.17.0",
+    "globals": "16.5.0",
     "postcss": "^8.5.1",
+    "prettier": "3.10.3",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.2",
+    "typescript-eslint": "8.79.0",
     "vite": "^6.4.6"
   }
 }

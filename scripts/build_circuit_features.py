@@ -4,7 +4,7 @@ import sys
 
 import pandas as pd
 
-import feature_common as common
+from podium.features import common
 
 VERSION = "0.6.3"
 CSV = "circuit_features.csv"

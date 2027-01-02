@@ -15,7 +15,7 @@ from analysis_common import publish_reports
 from baseline_charts import Sheet, INK, MUTED, LIGHT
 from evaluate_baselines import csv_bytes
 from evaluate_logistic import OUTPUT, EXAMPLES, REFERENCES, read_freeze
-from feature_common import digest
+from podium.features.common import digest
 
 TEAL, ORANGE, PURPLE = "#00695e", "#ba421b", "#6143a4"
 PALETTE = ["#7d8a97", ORANGE, "#476281", PURPLE, TEAL]

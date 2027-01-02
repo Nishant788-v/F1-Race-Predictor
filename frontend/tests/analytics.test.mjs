@@ -23,6 +23,22 @@ const source = parseCsv(file("historical/driver_race_results.csv").toString());
 const season = year => races.filter(r => r.season === year);
 const events = season("2025");
 
+test("Chart history matches Python pre-race form across seasons and partial fields", () => {
+  // Use the recorded archive here. The ML roster has separate withdrawal rules.
+  for (const group of ["drivers", "constructors"]) {
+    for (const subject of field(races, group)) {
+      const points = [];
+      for (const row of progression(races, subject, group, preview)) {
+        if (!row) continue;
+        const window = points.slice(-5);
+        const prior = window.length ? window.reduce((sum, value) => sum + value, 0) / window.length : null;
+        assert.equal(row.form, prior, group + "/" + subject.id + " after " + points.length + " races");
+        points.push(row.points);
+      }
+    }
+  }
+});
+
 test("Every field total and race denominator agrees with the raw classifications by year and circuit", () => {
   for (const group of ["drivers","constructors"]) {
     const key = group === "drivers" ? "driver_id" : "constructor_id";

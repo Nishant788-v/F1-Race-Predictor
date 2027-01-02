@@ -15,5 +15,6 @@ __pycache__/
 
 # Local test caches and operating system metadata
 .pytest_cache/
+.ruff_cache/
 .DS_Store
 Thumbs.db

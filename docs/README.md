@@ -6,6 +6,7 @@
 
 | Goal | Guide |
 | --- | --- |
+| Understand the code and run regressions | [Architecture, snapshot policy and checks](ARCHITECTURE.md) |
 | Run the website or find a page | [Setup and routes](../frontend/README.md) · [Terminal equivalents](../frontend/TERMINAL_MIGRATION.md) |
 | Run the C++ application or check a snapshot | [Local operations](OPERATIONS.md) · [Refresh procedure](OPERATIONS.md#refresh-data) |
 | Understand the archive | [Historical data](HISTORICAL_DATA.md) · [Classification and grid exceptions](../frontend/RACE_ARCHIVE.md) |

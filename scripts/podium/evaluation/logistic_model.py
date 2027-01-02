@@ -13,8 +13,8 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
-import baseline_engine as engine
-import ml_dataset as ml
+from podium.evaluation import baseline_engine as engine
+from podium import ml_dataset as ml
 
 COMPACT = ("avg_points_last_5", "team_avg_points_last_5", "avg_grid_last_5",
            "driver_dnf_rate_last_10", "podiums_last_5", "reliability_prior_starts",

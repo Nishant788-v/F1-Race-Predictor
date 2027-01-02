@@ -6,7 +6,7 @@ Run commands from the repository root. The website, terminal and offline evaluat
 
 ## Reading the snapshots
 
-The Jolpica Grand Prix archive ends at **2026 round 23**. Standings and season profiles use a separate **round 22** snapshot. Earlier years have GP results and points totals, without official historical championship tables. Sprint scores and championship adjustments can affect standings. The archive has no qualifying classifications. [Three conflicting grid entries](../frontend/RACE_ARCHIVE.md#calendar-and-classification-checks) are preserved and excluded from archive position changes. Race-day reports confirm pit-lane starts in those cases.
+The Jolpica Grand Prix archive ends at **2026 round 23**. Standings and season profiles use a separate **round 22** snapshot. See the [snapshot provenance](ARCHITECTURE.md#why-the-two-2026-cutoffs-differ) for the capture dates. Earlier years have GP results and points totals, without official historical championship tables. Sprint scores and championship adjustments can affect standings. The archive has no qualifying classifications. [Three conflicting grid entries](../frontend/RACE_ARCHIVE.md#calendar-and-classification-checks) are preserved and excluded from archive position changes. Race-day reports confirm pit-lane starts in those cases.
 
 ## Explore a race
 
@@ -77,23 +77,18 @@ The verification commands above read saved files. Regeneration writes new files.
 
 Browse local driver and circuit snapshots, search standings or inspect completed races. Option 14 refreshes one season and requires Python on PATH and network access. The terminal retains its V0.4 menu.
 
-To compile and launch the terminal with a C++17 compiler on macOS or Linux, run the following commands.
+Use CMake 3.20 or newer for these commands and a C++17 compiler. Run from the repository root so relative paths resolve to the original catalogues and standings. The commands work in PowerShell and a POSIX shell with a single-configuration generator such as Ninja.
 
 ```sh
-mkdir -p build
-g++ -std=c++17 main.cpp Driver.cpp Circuit.cpp -o build/PodiumPredict
-./build/PodiumPredict
+cmake -S . -B build/terminal -DCMAKE_BUILD_TYPE=Release
+cmake --build build/terminal --config Release
+ctest --test-dir build/terminal -C Release --output-on-failure
+./build/terminal/F1RacePredictor
 ```
 
-On Windows with PowerShell and g++, use the following commands.
+With Visual Studio's multi-configuration generator run `./build/terminal/Release/F1RacePredictor.exe`. For standalone builds without test fixtures configure with `-DBUILD_TESTING=OFF`. See [architecture and checks](ARCHITECTURE.md) for both build modes and the updater's trust boundary.
 
-```powershell
-New-Item -ItemType Directory -Force build | Out-Null
-g++ -std=c++17 main.cpp Driver.cpp Circuit.cpp -o build/PodiumPredict.exe
-.\build\PodiumPredict.exe
-```
-
-[GitHub Actions](../.github/workflows/ci.yml) runs Python and three C++ suites plus a separate website job for the profile extract, type checks, tests and production build. Run the [website checks](../frontend/README.md#verification) and [terminal regression checks](FEATURE_ENGINEERING.md#local-regression-checks) locally before submitting changes.
+[GitHub Actions](../.github/workflows/ci.yml) runs Python and three C++ suites in both build modes, an offline updater smoke test when Python is available and a separate website job for linting, the profile extract, type checks, tests, production build and browser checks. Run the [website checks](../frontend/README.md#verification) and [terminal regression checks](FEATURE_ENGINEERING.md#local-regression-checks) locally before submitting changes.
 
 ## Data rights and attribution
 
@@ -105,10 +100,11 @@ The [Analytics preview](assets/analytics-2025.png) is a screenshot of the local 
 
 | Location | Contents |
 | --- | --- |
-| [scripts/](../scripts/) | API clients, builders, validators, analyses, replay and Python tests |
+| [scripts/](../scripts/) | API clients, command-line tools and Python tests |
+| [scripts/podium/](../scripts/podium/) | Shared feature, snapshot, validation and evaluation modules |
 | [data/historical/](../data/historical/) | Season calendars, classifications and combined results |
 | [data/features/](../data/features/) | Eight feature families, combined CSV and metadata |
 | [data/analysis/](../data/analysis/) | Missing values, correlations and leakage reports |
 | [data/visualizations/](../data/visualizations/) | Charts, feature labels and standalone HTML |
-| [main.cpp](../main.cpp) and [tests/](../tests/) | C++ terminal entry point and regression suites |
+| [cpp/src/main.cpp](../cpp/src/main.cpp) and [cpp/tests/](../cpp/tests/) | C++ terminal entry point and regression suites |
 | [frontend/](../frontend/) | React, TypeScript and Vite interface |

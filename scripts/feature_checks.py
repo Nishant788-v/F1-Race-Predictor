@@ -14,7 +14,7 @@ from unittest.mock import patch
 
 import pandas as pd
 
-import feature_common as common
+from podium.features import common
 
 
 def records(path):

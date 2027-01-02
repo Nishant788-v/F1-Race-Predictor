@@ -58,7 +58,7 @@ A driver observation has one key `(season, round, driver_id)`. Join one-to-one u
 | Teammate | 8 | 378 |
 | Consistency | 10 | 599 |
 
-`scripts/ml_dataset.py` validates the snapshot and defines policy. `scripts/build_ml_dataset.py` projects exact source strings, including zeros and blanks, to a sibling staging directory. `scripts/verify_ml_dataset.py` validates checksums, schemas, row order and all keys, independently derives podium membership from validated classification text, compares every eligible cell and checks splits against race dates. The CLI reloads the original archive. During staging it reuses the validated source and rechecks input hashes. `scripts/test_ml_dataset.py` includes fault injection and whole-archive tests.
+[Dataset preparation](../scripts/podium/ml_dataset.py) applies the [reviewed V0.7.1 policy](../scripts/podium/snapshots/v071.py). `scripts/build_ml_dataset.py` projects exact source strings, including zeros and blanks, to a sibling staging directory. `scripts/verify_ml_dataset.py` runs the [independent verifier](../scripts/podium/validation/dataset.py). It requires the approved manifest digest and validates checksums, schemas, row order and all keys, independently derives podium membership from validated classification text, compares every eligible cell and checks splits against race dates. The CLI reloads the original archive. During staging it reuses the validated source and rechecks input hashes. `scripts/test_ml_dataset.py` includes fault injection and whole-archive tests.
 
 ## Time and entrants
 

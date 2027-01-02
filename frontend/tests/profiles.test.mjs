@@ -71,6 +71,8 @@ test("All form metrics match the corresponding pre-race row, including nulls", (
     const last = entries.filter((r) => +r.number === p.number).at(-1);
     const row = archive.find((r) => r.driver_id === p.id && r.season === p.season && +r.round === last.round);
     const { code, number, round, ...metrics } = p.form;
+    assert.equal(code, p.code);
+    assert.equal(number, p.number);
     assert.equal(round, last.round);
     for (const [key, value] of Object.entries(metrics)) {
       assert.equal(value, row[key] === "" ? null : Number(row[key]));

@@ -6,7 +6,7 @@ import shutil
 from pathlib import Path
 from uuid import uuid4
 
-import ml_dataset as ml
+from podium import ml_dataset as ml
 import verify_ml_dataset as verifier
 
 

@@ -1,20 +1,20 @@
 """Reconcile the recorded and eligible-history definitions without editing the source."""
 
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-import baseline_engine as engine
+from podium.evaluation import baseline_engine as engine
+from podium.snapshots import v071
 import evaluate_baselines as baselines
-import ml_dataset as ml
-import verify_ml_dataset as verifier
+from podium import ml_dataset as ml
+from podium.validation import dataset as verifier
 from analysis_common import publish_reports
 
 OUTPUT = ml.DATA.parent / "build" / "logistic-v0.7.3"
 VERSION = "eligible-history-0.7.3"
 AUDIT = OUTPUT / "audit"
-EXCLUDED = {("2022", "2", "mick_schumacher"), ("2023", "15", "stroll")}
+EXCLUDED = v071.EXCLUDED
 
 
 def source(directory, end):

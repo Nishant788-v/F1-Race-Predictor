@@ -40,7 +40,7 @@ The development ledger preserves **all** fixed candidate forecasts for every GP.
 
 ## Information boundary
 
-1. `baseline_engine.py` runs the full V0.7.1 integrity verifier and checks the approved manifest digest, including source and artifact checksums. Only contract verification spans the full snapshot. The evaluator projects allowed events before constructing race objects. Its calendar check requires exact, contiguous season and round boundaries.
+1. [baseline_engine.py](../scripts/podium/evaluation/baseline_engine.py) runs the full V0.7.1 integrity verifier and checks the approved manifest digest, including source and artifact checksums. Only contract verification spans the full snapshot. The evaluator projects allowed events before constructing race objects. Its calendar check requires exact, contiguous season and round boundaries.
 2. Seed with 22 GPs and 439 eligible driver entries from 2022. Expand by one GP for every round of 2023 and 2024. Save 46 complete forecast fields covering 918 entries. The first 2025 validation prefix contains 68 GPs and 1,357 eligible entries. Expand with each earlier validation GP under frozen settings.
 3. The forecasting function receives only historical counters and a roster. It saves the whole field in memory before resolving results, then advances driver and constructor histories together. The evaluation pass joins labels after the ledger closes. Files are staged after validation. Driver identity follows transfers, while the constructor lookup always uses the current assignment.
 4. No random split, normalization, post-race input or target-event grid is used. The two documented pre-cutoff withdrawals remain excluded. Retain eligible non-starters and retirements. Uncertain DNS flags are reserved for sensitivity analysis.
@@ -68,7 +68,7 @@ Both winners sit at the lower grid boundary. These experiments establish a repro
 
 ## How scores are computed
 
-`baseline_metrics.py` evaluates full races. For each probability method, average driver losses within a race and then average races equally. Rankings and probability sums are also averaged by GP.
+[baseline_metrics.py](../scripts/podium/evaluation/baseline_metrics.py) evaluates full races. For each probability method, average driver losses within a race and then average races equally. Rankings and probability sums are also averaged by GP.
 
 | Metric | Definition and interpretation |
 | --- | --- |

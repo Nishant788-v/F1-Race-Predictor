@@ -4,7 +4,7 @@ import sys
 
 import numpy as np
 
-import feature_common as common
+from podium.features import common
 
 VERSION = "0.6.8"
 CSV = "consistency_features.csv"

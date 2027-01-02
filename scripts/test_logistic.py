@@ -1,6 +1,5 @@
 """Isolation, reproducibility and temporal regression tests for the first fitted model."""
 
-import json
 import math
 import tempfile
 import unittest
@@ -11,13 +10,13 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-import baseline_engine as engine
+from podium.evaluation import baseline_engine as engine
 import build_ml_dataset as builder
 import evaluate_logistic as evaluation
 import logistic_gallery as gallery
 import logistic_inputs as inputs
-import logistic_model as model
-import ml_dataset as ml
+from podium.evaluation import logistic_model as model
+from podium import ml_dataset as ml
 
 
 class FitTests(unittest.TestCase):

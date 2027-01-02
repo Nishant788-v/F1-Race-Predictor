@@ -10,17 +10,17 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-import baseline_engine as engine
-import baseline_metrics as metrics
+from podium.evaluation import baseline_engine as engine
+from podium.evaluation import baseline_metrics as metrics
 import build_ml_dataset as builder
 import compare_models as comparison
 import logistic_inputs as inputs
-import logistic_model as logistic
-import ml_models as models
+from podium.evaluation import logistic_model as logistic
+from podium.evaluation import ml_models as models
 import model_gallery as gallery
 from evaluate_baselines import csv_bytes
-from feature_common import digest
-from ml_dataset import json_bytes
+from podium.features.common import digest
+from podium.ml_dataset import json_bytes
 
 SPECS = [models.BY_NAME[key] for key in ("forest_compact_4", "boost_compact_2")]
 

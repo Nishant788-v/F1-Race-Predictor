@@ -11,9 +11,10 @@ from statistics import mean
 import numpy as np
 import pandas as pd
 
-import baseline_engine as engine
-import baseline_metrics as metrics
-import ml_dataset as ml
+from podium.evaluation import baseline_engine as engine
+from podium.snapshots import v071
+from podium.evaluation import baseline_metrics as metrics
+from podium import ml_dataset as ml
 from analysis_common import publish_reports
 
 OUTPUT = ml.DATA.parent / "build" / "baselines-v0.7.2"
@@ -30,7 +31,7 @@ def csv_bytes(rows):
 
 def select(race_scores):
     """A common fixed grid and a deterministic smaller-k tie break, independently by family."""
-    expected = {f"{s}-{n:02}" for s, count in [(2023, 22), (2024, 24)] for n in range(1, count + 1)}
+    expected = set(v071.DEVELOPMENT)
     if {r["event"] for r in race_scores} != expected:
         raise ValueError("Selection must use only the 46 development GPs")
     scores, settings = {}, {}
@@ -95,7 +96,7 @@ def experiment(races, manifest, frozen=None):
             entry[m + "_loss"] = metrics.loss(y, row[m])
             entry[m + "_brier"] = (y - row[m]) ** 2
         contributions.append(entry)
-    scripts = [Path(__file__), Path(engine.__file__), Path(metrics.__file__)]
+    scripts = [Path(__file__), Path(engine.__file__), Path(metrics.__file__), Path(v071.__file__)]
     metadata = dict(version="0.7.2", stage="validation" if validation else "development",
                     dataset_manifest_sha256=engine.MANIFEST, source_sha256=manifest["source_sha256"],
                     dataset_artifacts=manifest["artifact_sha256"],

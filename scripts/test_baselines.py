@@ -8,11 +8,11 @@ from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
-import baseline_engine as engine
-import baseline_metrics as metrics
+from podium.evaluation import baseline_engine as engine
+from podium.evaluation import baseline_metrics as metrics
 import build_ml_dataset as builder
 import evaluate_baselines as run
-import ml_dataset as ml
+from podium import ml_dataset as ml
 
 
 class MetricTests(unittest.TestCase):

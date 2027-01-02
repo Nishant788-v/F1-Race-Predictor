@@ -11,7 +11,7 @@ import pandas as pd
 import build_circuit_features as circuit
 import build_combined_features as combined
 import build_teammate_features as teammate
-import feature_common as common
+from podium.features import common
 import validate_feature_inputs as inputs
 from analysis_common import publish_reports
 

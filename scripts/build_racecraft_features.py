@@ -3,7 +3,7 @@
 import sys
 
 from build_circuit_features import positions_gained
-import feature_common as common
+from podium.features import common
 
 VERSION = "0.6.6"
 CSV = "racecraft_features.csv"
